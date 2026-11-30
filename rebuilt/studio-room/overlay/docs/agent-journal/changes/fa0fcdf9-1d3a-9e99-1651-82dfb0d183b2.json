@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "fa0fcdf9-1d3a-9e99-1651-82dfb0d183b2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.272Z",
+  "updatedAt": "2026-11-30T10:49:18.272Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 99,
+    "endLine": 109,
+    "occurredAt": null,
+    "text": "### Iteration 3 — Asset cleanup and removal of the separate mobile version\n\n- Request: Proceed with the existing deployment scheme; remove unused assets, optimize images, report size, and remove the separate mobile version and its content.\n- Scope: Product section and public assets only. Original source and signed Toolcraft framework remain unchanged. No new mobile layout, artifact export, or Apply action.\n- Implementation: Mount the existing animated room directly through React lazy/Suspense. Delete the responsive fallback component/CSS, mobile heading markup/styles, and mobile composite image. Keep one native room at every canvas width.\n- Asset audit: Keep exactly the 24 referenced room WebPs and 25 referenced font files. Remove ten unused JPEGs (including the mobile fallback) and 27 unused font-related files. No unrelated Recraft section images were imported.\n- Image optimization: Tested cwebp quality 90/method 6 without resizing. Every candidate was larger, so all 24 original WebPs were retained byte-for-byte without additional quality loss.\n- Size: Public assets decreased from 10,883,311 to 3,128,776 bytes (7,754,535 bytes removed, 71.25%). Images are 1,648,508 bytes; fonts are 1,480,268 bytes. Final dist is 8,321,563 bytes, excluding node_modules and source files; this is the uncompressed deployment output, not initial network transfer.\n- Verification: Three asset/mobile regression tests were observed failing before cleanup and now pass. Eleven focused Vitest tests pass. TypeScript and the base-prefixed Vite production build pass. Local browser has no page errors, broken images, iframes, or mobile fallback; native room remains mounted at both 1920 and 390 canvas widths. No new protected gate receipt is claimed.\n- Decision: Continue Git-linked publication from examples/studio-room on docs-new. The inherited delivery-gate failure remains documented and does not require framework changes for this authorized deployment.\n"
+  },
+  "title": "Iteration 3 — Asset cleanup and removal of the separate mobile version",
+  "request": {
+    "text": "Proceed with the existing deployment scheme; remove unused assets, optimize images, report size, and remove the separate mobile version and its content.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Continue Git-linked publication from examples/studio-room on docs-new. The inherited delivery-gate failure remains documented and does not require framework changes for this authorized deployment.",
+  "result": null,
+  "checks": [
+    "Three asset/mobile regression tests were observed failing before cleanup and now pass. Eleven focused Vitest tests pass. TypeScript and the base-prefixed Vite production build pass. Local browser has no page errors, broken images, iframes, or mobile fallback; native room remains mounted at both 1920 and 390 canvas widths. No new protected gate receipt is claimed."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "96fca26c-39f3-df3e-b324-aaf66ad3768e",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.275Z",
+  "updatedAt": "2026-11-30T10:49:18.275Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 161,
+    "endLine": 168,
+    "occurredAt": null,
+    "text": "### Iteration 7 — Wall fill #F0F4E2\n\n- Request: Change Wall fill to #F0F4E2. Update the existing published app.\n- Scope: The room wall fill default and renderer fallback; outer surface background, images and grid remain as before.\n- Saved-state behavior: Keep the same persistence key/version and every capability-derived slice. The supported additionalValueTargets allowlist persists one revision marker. A runtime-command hook replaces only the previous default #F1F6DE once, with skipped history; custom colors and future deliberate reuse of #F1F6DE remain valid. No direct product storage access or framework change.\n- Verification: Later Tier 2 focused work. Existing values/schema tests updated, 10 passed. The room.wallFill browser regression failed with the old color before implementation, then passed: old-session upgrade, unchanged Depth, real rendered CSS color, custom edit/reload, deliberate old-color edit/reload and Reset to the new default. TypeScript and production build pass. No aggregate gate or performance run.\n- Publication: Commit and push only this product change and its evidence through the existing docs-new production integration. Main checkout receives the same product files.\n"
+  },
+  "title": "Iteration 7 — Wall fill #F0F4E2",
+  "request": {
+    "text": "Change Wall fill to #F0F4E2. Update the existing published app.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [
+    "Later Tier 2 focused work. Existing values/schema tests updated, 10 passed. The room.wallFill browser regression failed with the old color before implementation, then passed: old-session upgrade, unchanged Depth, real rendered CSS color, custom edit/reload, deliberate old-color edit/reload and Reset to the new default. TypeScript and production build pass. No aggregate gate or performance run."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

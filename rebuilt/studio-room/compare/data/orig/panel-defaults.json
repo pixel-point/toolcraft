@@ -1,0 +1,614 @@
+{
+  "exportButtons": [],
+  "panelHeaderButtons": [
+    "Reset controls",
+    "Collapse controls"
+  ],
+  "sections": [
+    {
+      "collapsed": null,
+      "collapsible": false,
+      "controls": [
+        {
+          "id": "settingsTransfer",
+          "label": null,
+          "target": "runtime.settingsTransfer",
+          "buttons": [
+            "Export Settings",
+            "Import Settings"
+          ],
+          "kind": "actions",
+          "help": null
+        },
+        {
+          "id": "infinityCanvas",
+          "label": "Infinity canvas",
+          "target": "canvas.infinity",
+          "kind": "switch",
+          "value": false,
+          "help": null
+        },
+        {
+          "id": "canvasAspectRatio",
+          "label": "Aspect ratio",
+          "target": "canvas.aspectRatio",
+          "kind": "select",
+          "value": "16:9▼",
+          "help": null
+        },
+        {
+          "id": "canvasWidth",
+          "label": "Canvas width",
+          "target": "canvas.size.width",
+          "inputs": [
+            {
+              "name": null,
+              "value": "1920"
+            }
+          ],
+          "kind": "text",
+          "unitText": null,
+          "help": null
+        },
+        {
+          "id": "canvasHeight",
+          "label": "Canvas height",
+          "target": "canvas.size.height",
+          "inputs": [
+            {
+              "name": null,
+              "value": "1080"
+            }
+          ],
+          "kind": "text",
+          "unitText": null,
+          "help": null
+        }
+      ],
+      "id": "runtime.setup",
+      "resettable": false,
+      "title": null
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "depth",
+          "label": "Depth",
+          "target": "room.depth",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0.3,
+          "valueText": "0.3",
+          "help": null
+        },
+        {
+          "id": "vanishing",
+          "label": "Vanishing point",
+          "target": "room.vanishing",
+          "coordinateMode": "screen",
+          "editors": [
+            "Edit Vanishing point value = 0.00, 0.00"
+          ],
+          "kind": "vector",
+          "locks": [],
+          "help": "Vanishing point help"
+        },
+        {
+          "id": "wallFill",
+          "label": "Wall fill",
+          "target": "room.wallFill",
+          "inputs": [
+            {
+              "name": "Wall fill hex",
+              "value": "#F0F4E2"
+            }
+          ],
+          "kind": "color",
+          "unitText": null,
+          "help": null
+        },
+        {
+          "id": "borderColor",
+          "label": "Border color",
+          "target": "room.wallBorder.colorOpacity",
+          "inputs": [
+            {
+              "name": "Border color hex",
+              "value": "#6F7946"
+            },
+            {
+              "name": "Border color opacity",
+              "value": "34"
+            }
+          ],
+          "kind": "colorOpacity",
+          "unitText": "%",
+          "help": null
+        },
+        {
+          "id": "borderWidth",
+          "label": "Border width",
+          "target": "room.wallBorder.width",
+          "kind": "slider",
+          "max": 12,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.5,
+          "value": 1.3,
+          "valueText": "1.3px",
+          "help": null
+        }
+      ],
+      "id": "room",
+      "resettable": true,
+      "title": "Room"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "enabled",
+          "label": "Active",
+          "target": "room.innerGrid.enabled",
+          "kind": "switch",
+          "value": false,
+          "help": "Active help"
+        }
+      ],
+      "id": "inner-grid",
+      "resettable": true,
+      "title": "Inner Grid"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "firstRowScale",
+          "label": "First row scale",
+          "target": "composition.firstRowScale",
+          "kind": "slider",
+          "max": 150,
+          "min": 50,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 100,
+          "valueText": "100%",
+          "help": null
+        },
+        {
+          "id": "secondRowScale",
+          "label": "Second row scale",
+          "target": "composition.secondRowScale",
+          "kind": "slider",
+          "max": 150,
+          "min": 50,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 100,
+          "valueText": "100%",
+          "help": null
+        },
+        {
+          "id": "lineGap",
+          "label": "Line gap",
+          "target": "composition.lineGap",
+          "kind": "slider",
+          "max": 80,
+          "min": -40,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": -12,
+          "valueText": "-12px",
+          "help": null
+        },
+        {
+          "id": "buttonGap",
+          "label": "Button gap",
+          "target": "composition.buttonGap",
+          "kind": "slider",
+          "max": 160,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 6,
+          "valueText": "6px",
+          "help": null
+        }
+      ],
+      "id": "center-composition",
+      "resettable": true,
+      "title": "Center Composition"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "columns",
+          "label": "Columns",
+          "target": "grid.columns",
+          "kind": "slider",
+          "max": 16,
+          "min": 4,
+          "sliderVariant": "discrete",
+          "step": 0.012,
+          "value": 8,
+          "valueText": "8 cols",
+          "help": null
+        },
+        {
+          "id": "rows",
+          "label": "Rows",
+          "target": "grid.rows",
+          "kind": "slider",
+          "max": 8,
+          "min": 2,
+          "sliderVariant": "discrete",
+          "step": 0.006,
+          "value": 4,
+          "valueText": "4 rows",
+          "help": null
+        },
+        {
+          "id": "depthDivisions",
+          "label": "Depth divisions",
+          "target": "grid.depthDivisions",
+          "kind": "slider",
+          "max": 8,
+          "min": 2,
+          "sliderVariant": "discrete",
+          "step": 0.006,
+          "value": 4,
+          "valueText": "4",
+          "help": null
+        },
+        {
+          "id": "color",
+          "label": "Color",
+          "target": "grid.color",
+          "inputs": [
+            {
+              "name": "Color hex",
+              "value": "#6F7946"
+            }
+          ],
+          "kind": "color",
+          "unitText": null,
+          "help": null
+        },
+        {
+          "id": "opacity",
+          "label": "Opacity",
+          "target": "grid.opacity",
+          "kind": "slider",
+          "max": 100,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 34,
+          "valueText": "34%",
+          "help": null
+        },
+        {
+          "id": "thickness",
+          "label": "Thickness",
+          "target": "grid.thickness",
+          "kind": "slider",
+          "max": 4,
+          "min": 0.5,
+          "sliderVariant": "continuous",
+          "step": 0.1,
+          "value": 1.3,
+          "valueText": "1.3px",
+          "help": null
+        }
+      ],
+      "id": "main-grid",
+      "resettable": true,
+      "title": "Main Grid"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "enabled",
+          "label": "Visible",
+          "target": "fineGrid.enabled",
+          "kind": "switch",
+          "value": true,
+          "help": null
+        },
+        {
+          "id": "subdivision",
+          "label": "Subdivision",
+          "target": "fineGrid.subdivision",
+          "kind": "slider",
+          "max": 6,
+          "min": 2,
+          "sliderVariant": "discrete",
+          "step": 0.004,
+          "value": 3,
+          "valueText": "3",
+          "help": null
+        },
+        {
+          "id": "color",
+          "label": "Color",
+          "target": "fineGrid.color",
+          "inputs": [
+            {
+              "name": "Color hex",
+              "value": "#6F7946"
+            }
+          ],
+          "kind": "color",
+          "unitText": null,
+          "help": null
+        },
+        {
+          "id": "opacity",
+          "label": "Opacity",
+          "target": "fineGrid.opacity",
+          "kind": "slider",
+          "max": 100,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 12,
+          "valueText": "12%",
+          "help": null
+        },
+        {
+          "id": "thickness",
+          "label": "Thickness",
+          "target": "fineGrid.thickness",
+          "kind": "slider",
+          "max": 2,
+          "min": 0.5,
+          "sliderVariant": "continuous",
+          "step": 0.1,
+          "value": 0.5,
+          "valueText": "0.5px",
+          "help": null
+        }
+      ],
+      "id": "fine-grid",
+      "resettable": true,
+      "title": "Fine Grid"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "perSurface",
+          "label": "Per surface",
+          "target": "tiles.perSurface",
+          "kind": "slider",
+          "max": 6,
+          "min": 1,
+          "sliderVariant": "discrete",
+          "step": 0.005,
+          "value": 2,
+          "valueText": "2",
+          "help": "Per surface help"
+        },
+        {
+          "id": "interval",
+          "label": "Interval",
+          "target": "tiles.interval",
+          "kind": "slider",
+          "max": 5,
+          "min": 0.4,
+          "sliderVariant": "continuous",
+          "step": 0.1,
+          "value": 1.4,
+          "valueText": "1.4s",
+          "help": null
+        },
+        {
+          "id": "shuffleStyle",
+          "label": "Shuffle style",
+          "target": "tiles.shuffleStyle",
+          "kind": "segmented",
+          "options": [
+            "Swap",
+            "Slide"
+          ],
+          "value": "Swap",
+          "help": null
+        },
+        {
+          "id": "develop",
+          "label": "Develop",
+          "target": "tiles.develop",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0.25,
+          "valueText": "0.25",
+          "help": null
+        },
+        {
+          "id": "hoverLift",
+          "label": "Hover lift",
+          "target": "tiles.hoverLift",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0.25,
+          "valueText": "0.25",
+          "help": null
+        },
+        {
+          "id": "fog",
+          "label": "Fog",
+          "target": "tiles.fog",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0,
+          "valueText": "0",
+          "help": null
+        }
+      ],
+      "id": "tiles",
+      "resettable": true,
+      "title": "Tiles"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "images",
+          "label": null,
+          "target": "tiles.images",
+          "buttons": [
+            "Add image files"
+          ],
+          "kind": "fileDrop",
+          "thumbnails": 24,
+          "help": null
+        }
+      ],
+      "id": "tile-images",
+      "resettable": true,
+      "title": "Tile Images"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "enabled",
+          "label": "Active",
+          "target": "motion.enabled",
+          "kind": "switch",
+          "value": true,
+          "help": null
+        },
+        {
+          "id": "parallax",
+          "label": "Parallax",
+          "target": "motion.parallax",
+          "kind": "slider",
+          "max": 150,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 100,
+          "valueText": "100%",
+          "help": null
+        },
+        {
+          "id": "smoothness",
+          "label": "Smoothness",
+          "target": "motion.smoothness",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0.5,
+          "valueText": "0.5",
+          "help": null
+        },
+        {
+          "id": "scrollNudge",
+          "label": "Scroll nudge",
+          "target": "motion.scrollNudge",
+          "kind": "slider",
+          "max": 1,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 0.01,
+          "value": 0.35,
+          "valueText": "0.35",
+          "help": null
+        }
+      ],
+      "id": "motion",
+      "resettable": true,
+      "title": "Motion"
+    },
+    {
+      "collapsed": "false",
+      "collapsible": true,
+      "controls": [
+        {
+          "id": "enabled",
+          "label": "Active",
+          "target": "trail.enabled",
+          "kind": "switch",
+          "value": true,
+          "help": null
+        },
+        {
+          "id": "amount",
+          "label": "Amount",
+          "target": "trail.amount",
+          "kind": "slider",
+          "max": 3,
+          "min": 1,
+          "sliderVariant": "discrete",
+          "step": 0.002,
+          "value": 2,
+          "valueText": "2",
+          "help": null
+        },
+        {
+          "id": "strength",
+          "label": "Strength",
+          "target": "trail.strength",
+          "kind": "slider",
+          "max": 100,
+          "min": 0,
+          "sliderVariant": "continuous",
+          "step": 1,
+          "value": 40,
+          "valueText": "40%",
+          "help": null
+        },
+        {
+          "id": "fade",
+          "label": "Fade",
+          "target": "trail.fade",
+          "kind": "slider",
+          "max": 2,
+          "min": 0.2,
+          "sliderVariant": "continuous",
+          "step": 0.1,
+          "value": 0.7,
+          "valueText": "0.7s",
+          "help": null
+        }
+      ],
+      "id": "depth-trail",
+      "resettable": true,
+      "title": "Depth Trail"
+    }
+  ],
+  "toolbarButtons": [
+    "Undo",
+    "Redo",
+    "Zoom out",
+    "Zoom in",
+    "Light theme",
+    "Center canvas"
+  ]
+}

@@ -1,0 +1,17 @@
+# resolved versions: examples/studio-room (npm ci, its lockfile) | rebuilt (npm install, lockfile in overlay)
+react                        19.2.8     | 19.3.1
+react-dom                    19.2.8     | 19.3.1
+motion                       11.18.2    | 11.18.2
+@base-ui/react               1.8.0      | 1.9.0
+three                        0.185.1    | 0.185.1
+vite                         8.2.2      | 8.4.0
+vitest                       3.2.7      | 3.2.7
+typescript                   6.0.3      | 6.0.3
+csstype                      3.2.3      | 3.2.4
+@types/react                 19.2.18    | 19.3.3
+tailwindcss                  4.3.3      | 4.3.5
+@tanstack/react-router       1.170.6    | 1.170.6
+react-resizable-panels       4.12.4     | 4.27.0
+@playwright/test             1.63.0     | 1.65.1
+cmdk                         1.1.1      | -
+@emotion/is-prop-valid       -          | 1.4.0

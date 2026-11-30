@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "4146c295-35cf-9fa5-d340-315a0efe1bb3",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.273Z",
+  "updatedAt": "2026-11-30T10:49:18.273Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 117,
+    "endLine": 136,
+    "occurredAt": null,
+    "text": "### Iteration 4 — Grid stacking and visible default attachments\n\n- Request: Images must not sit underneath grid lines; every included image must appear in the uploader.\n- Task type: Later feature work, Tier 3, product CSS and default image media only.\n- User-visible result: Fine/main grids and depth trail paint below tiles; the back wall remains above. All 24 original WebPs appear in the existing Tile Images control and form the only scene image pool.\n- Source/reference checked: User screenshot; native room CSS/renderer; Hero and Fine Details default-media registration. The original Recraft project is not modified.\n- Reference inputs: codex-clipboard-fe8db5ef-32d9-4dd4-be9c-b5ed632f0d13.png (static bug screenshot, not a motion reference).\n- Docs/contracts read: workflow, runtime-boundary, decision-contract, setup-export, media-upload, control-selection, layout, schema-reference, component-rules, renderer-technique, acceptance-testing, core/performance and performance. Used systematic-debugging, brainstorming, writing-plans and agent-browser with inline execution.\n- Contract rules applied: Built-in fileDrop/media.defaultAssets ownership; preserve runtime state and persistence; immutable framework; native reference renderer; focused later-edit verification.\n- View interaction intent: Existing reference-owned camera/parallax is unchanged.\n- Interaction ownership: Existing panel owns image selection, reorder, rotate/flip and removal; no duplicate canvas controls or custom uploader.\n- Decision: Register defaults through the same data-URL catalog pattern as Fine Details; remove the renderer's hidden empty-list fallback. Move original WebP bytes into that catalog and remove duplicate public copies without re-encoding.\n- Alternatives rejected: Custom thumbnail UI, hardcoded fallback images after deletion, clearing existing workspaces, changing storage keys, redesigning controls, or changing the animation.\n- State/output mapping: Schema defaults -> runtime mediaAssets -> existing native media bridge -> room tiles. Empty attached media means no image tiles. Reset restores 24 attachments; normal reload preserves intentionally empty collections and other saved values.\n- Performance intent: ordinary-product-work. Renderer technology, workload limits and animation remain unchanged. No measured performance or aggregate delivery audit was run.\n- Verification: Two focused regressions failed before the fix (0 defaults and grid above tiles), then passed. Thirteen focused Vitest tests, three asset inventory tests, TypeScript and the base-prefixed production build passed. `npm run test:feature -- tiles.images` passed its real browser scenario with protected media-lifecycle evidence: loaded defaults, stacking, pointer reorder, visible rotation/flip output, removal, empty reload, upload, section Reset, restored reload and no page errors.\n- Browser diagnostics: Agent-browser verified current source on 127.0.0.1:3214; screenshot shows all 24 loaded thumbnails and grid-free image faces. A separate manual removal/reload retained 23 attachments; section Reset restored 24. Diagnostic screenshots remain under .toolcraft/browser-artifacts, outside product source.\n- Risks: Previously saved empty media stays empty by the runtime contract; use Reset Tile Images to load the new defaults without resetting other controls. The inherited single-image preview intercepts the remove button's center pointer hit, so the focused test uses its accessible Enter action for the final image; copied framework code is unchanged. Existing signed-file drift remains as documented. This local correction does not claim a new deployment or full-delivery receipt.\n\n"
+  },
+  "title": "Iteration 4 — Grid stacking and visible default attachments",
+  "request": {
+    "text": "Images must not sit underneath grid lines; every included image must appear in the uploader.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Register defaults through the same data-URL catalog pattern as Fine Details; remove the renderer's hidden empty-list fallback. Move original WebP bytes into that catalog and remove duplicate public copies without re-encoding.",
+  "result": "Fine/main grids and depth trail paint below tiles; the back wall remains above. All 24 original WebPs appear in the existing Tile Images control and form the only scene image pool.",
+  "checks": [
+    "Two focused regressions failed before the fix (0 defaults and grid above tiles), then passed. Thirteen focused Vitest tests, three asset inventory tests, TypeScript and the base-prefixed production build passed. `npm run test:feature -- tiles.images` passed its real browser scenario with protected media-lifecycle evidence: loaded defaults, stacking, pointer reorder, visible rotation/flip output, removal, empty reload, upload, section Reset, restored reload and no page errors."
+  ],
+  "risks": [
+    "Previously saved empty media stays empty by the runtime contract; use Reset Tile Images to load the new defaults without resetting other controls. The inherited single-image preview intercepts the remove button's center pointer hit, so the focused test uses its accessible Enter action for the final image; copied framework code is unchanged. Existing signed-file drift remains as documented. This local correction does not claim a new deployment or full-delivery receipt.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

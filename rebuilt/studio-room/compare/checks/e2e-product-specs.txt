@@ -1,0 +1,172 @@
+# Product Playwright specs (e2e/product-studio-room-*.spec.ts), headless Chromium 1243, @playwright/test 1.63.0 on both sides.
+# The Playwright CDN is blocked in this environment, so the rebuilt app ran with 1.63.0 pinned in node_modules only (inside the starter's ^1.51.1 range).
+# TOOLCRAFT_RESOLVED_TEST_PORT was set because the port finder needs an IPv6 loopback that this container lacks.
+
+## ORIGINAL, first run (2 workers)
+  ✓   2 browser: grid.color updates the real Studio Room preview (8.5s)
+  ✓   1 browser: room.vanishing updates the real Studio Room preview (11.8s)
+  ✘   4 browser: room.wallBorder.colorOpacity updates the real Studio Room preview (88ms)
+  ✓   3 browser: fineGrid.color updates the real Studio Room preview (7.4s)
+  ✓   6 browser: fineGrid.enabled updates the real Studio Room preview (7.4s)
+  ✘   7 browser: room.innerGrid.enabled updates the real Studio Room preview (130ms)
+  ✓   8 browser: motion.parallax updates the real Studio Room preview (8.6s)
+  ✓   9 browser: motion.enabled updates the real Studio Room preview (9.6s)
+  ✓  10 browser: tiles.hoverLift updates the real Studio Room preview (9.9s)
+  ✓   5 browser: tile images preserve upload order and transforms (44.9s)
+  ✘  12 browser: motion.smoothness updates the real Studio Room preview (133ms)
+  ✓  11 browser: Canvas height resizes the real Recraft Studio Room (11.4s)
+  ✓  13 browser: composition.firstRowScale updates the real Studio Room preview (8.0s)
+  ✓  15 browser: composition.secondRowScale updates the real Studio Room preview (8.3s)
+  ✓  14 browser: infinity mode restores the exact finite Studio Room size (11.1s)
+  ✓  16 browser: composition.lineGap updates the real Studio Room preview (8.3s)
+  ✓  17 browser: app restores exact canvas and panel workspace slices after reload (9.5s)
+  ✓  18 browser: composition.buttonGap updates the real Studio Room preview (7.6s)
+  ✓  19 browser: motion.scrollNudge updates the real Studio Room preview (8.7s)
+  ✓  20 browser: room.depth updates the real Studio Room preview (7.8s)
+  ✘  22 browser: room.wallBorder.width updates the real Studio Room preview (121ms)
+  ✓  23 browser: room.innerGrid.depth updates the real Studio Room preview (10.4s)
+  ✓  21 browser: tiles.interval updates the real Studio Room preview (17.1s)
+  ✓  24 browser: room.innerGrid.falloff updates the real Studio Room preview (8.4s)
+  ✓  26 browser: room.innerGrid.opacity updates the real Studio Room preview (7.5s)
+  ✓  25 browser: tiles.develop updates the real Studio Room preview (16.9s)
+  ✓  27 browser: grid.columns updates the real Studio Room preview (8.2s)
+  ✓  29 browser: grid.rows updates the real Studio Room preview (6.6s)
+  ✘  28 browser: tiles.shuffleStyle updates the real Studio Room preview (16.6s)
+  ✓  30 browser: grid.depthDivisions updates the real Studio Room preview (7.0s)
+  ✘  32 browser: grid.opacity updates the real Studio Room preview (101ms)
+  ✓  31 browser: trail.enabled updates the real Studio Room preview (10.3s)
+  ✓  33 browser: grid.thickness updates the real Studio Room preview (8.0s)
+  ✓  35 browser: fineGrid.subdivision updates the real Studio Room preview (7.3s)
+  ✓  34 browser: trail.amount updates the real Studio Room preview (8.1s)
+  ✓  36 browser: fineGrid.opacity updates the real Studio Room preview (8.3s)
+  ✓  37 browser: trail.strength updates the real Studio Room preview (11.6s)
+  ✓  38 browser: fineGrid.thickness updates the real Studio Room preview (7.3s)
+  ✘  39 browser: trail.fade updates the real Studio Room preview (9.6s)
+  ✓  40 browser: tiles.perSurface updates the real Studio Room preview (7.9s)
+  ✓  42 browser: tiles.fog updates the real Studio Room preview (7.0s)
+  ✓  41 browser: room.wallFill updates the real Studio Room preview (15.2s)
+  7 failed
+  35 passed (3.4m)
+
+## ORIGINAL, serial re-run of the 7 failures
+  ✓  1 browser: room.wallBorder.colorOpacity updates the real Studio Room preview (9.8s)
+  ✓  2 browser: room.innerGrid.enabled updates the real Studio Room preview (6.2s)
+  ✘  3 browser: motion.smoothness updates the real Studio Room preview (5.6s)
+  ✓  4 browser: room.wallBorder.width updates the real Studio Room preview (5.9s)
+  ✓  5 browser: room.innerGrid.opacity updates the real Studio Room preview (5.9s)
+  ✓  6 browser: grid.opacity updates the real Studio Room preview (5.7s)
+  ✓  7 browser: fineGrid.opacity updates the real Studio Room preview (5.9s)
+  ✓  8 browser: tiles.shuffleStyle updates the real Studio Room preview (14.2s)
+  ✘  9 browser: trail.fade updates the real Studio Room preview (7.4s)
+  2 failed
+  7 passed (1.1m)
+
+## ORIGINAL, clean serial run (stopped after 18 of 42 when the session was asked to stop)
+  ✓   1 browser: room.vanishing updates the real Studio Room preview (9.7s)
+  ✓   2 browser: room.wallBorder.colorOpacity updates the real Studio Room preview (9.1s)
+  ✓   3 browser: grid.color updates the real Studio Room preview (6.4s)
+  ✓   4 browser: fineGrid.color updates the real Studio Room preview (6.6s)
+  ✓   5 browser: fineGrid.enabled updates the real Studio Room preview (6.8s)
+  ✓   6 browser: room.innerGrid.enabled updates the real Studio Room preview (6.8s)
+  ✓   7 browser: tile images preserve upload order and transforms (42.2s)
+  ✓   8 browser: motion.parallax updates the real Studio Room preview (7.6s)
+  ✓   9 browser: motion.enabled updates the real Studio Room preview (8.5s)
+  ✓  10 browser: tiles.hoverLift updates the real Studio Room preview (8.8s)
+  ✓  11 browser: Canvas height resizes the real Recraft Studio Room (10.5s)
+  ✓  12 browser: infinity mode restores the exact finite Studio Room size (8.9s)
+  ✓  13 browser: app restores exact canvas and panel workspace slices after reload (7.4s)
+  ✘  14 browser: motion.smoothness updates the real Studio Room preview (4.9s)
+  ✓  15 browser: composition.firstRowScale updates the real Studio Room preview (5.9s)
+  ✓  16 browser: composition.secondRowScale updates the real Studio Room preview (5.9s)
+  ✓  17 browser: composition.lineGap updates the real Studio Room preview (5.7s)
+  ✓  18 browser: composition.buttonGap updates the real Studio Room preview (6.5s)
+
+## REBUILT (working copy the overlay was taken from), serial run while the comparison driver was also running
+  ✓   1 browser: room.vanishing updates the real Studio Room preview (15.3s)
+  ✓   2 browser: room.wallBorder.colorOpacity updates the real Studio Room preview (13.3s)
+  ✓   3 browser: grid.color updates the real Studio Room preview (8.9s)
+  ✓   4 browser: fineGrid.color updates the real Studio Room preview (9.2s)
+  ✘   5 browser: fineGrid.enabled updates the real Studio Room preview (93ms)
+  ✓   6 browser: room.innerGrid.enabled updates the real Studio Room preview (9.2s)
+  ✓   7 browser: tile images preserve upload order and transforms (40.1s)
+  ✓   8 browser: motion.parallax updates the real Studio Room preview (10.7s)
+  ✓   9 browser: motion.enabled updates the real Studio Room preview (12.0s)
+  ✓  10 browser: tiles.hoverLift updates the real Studio Room preview (9.0s)
+  ✓  11 browser: Canvas height resizes the real Recraft Studio Room (13.2s)
+  ✘  12 browser: infinity mode restores the exact finite Studio Room size (9.8s)
+  ✓  13 browser: app restores exact canvas and panel workspace slices after reload (8.0s)
+  ✘  14 browser: motion.smoothness updates the real Studio Room preview (123ms)
+  ✓  15 browser: composition.firstRowScale updates the real Studio Room preview (9.4s)
+  ✘  16 browser: composition.secondRowScale updates the real Studio Room preview (137ms)
+  ✓  17 browser: composition.lineGap updates the real Studio Room preview (9.2s)
+  ✓  18 browser: composition.buttonGap updates the real Studio Room preview (7.8s)
+  ✘  19 browser: room.depth updates the real Studio Room preview (7.1s)
+  ✓  20 browser: room.wallBorder.width updates the real Studio Room preview (9.2s)
+  ✓  21 browser: room.innerGrid.depth updates the real Studio Room preview (9.9s)
+  ✓  22 browser: room.innerGrid.falloff updates the real Studio Room preview (8.6s)
+  ✓  23 browser: room.innerGrid.opacity updates the real Studio Room preview (8.8s)
+  ✓  24 browser: grid.columns updates the real Studio Room preview (11.0s)
+  ✓  25 browser: grid.rows updates the real Studio Room preview (10.0s)
+  ✓  26 browser: grid.depthDivisions updates the real Studio Room preview (9.4s)
+  ✓  27 browser: grid.opacity updates the real Studio Room preview (9.2s)
+  ✓  28 browser: grid.thickness updates the real Studio Room preview (10.5s)
+  ✘  29 browser: fineGrid.subdivision updates the real Studio Room preview (103ms)
+  ✓  30 browser: fineGrid.opacity updates the real Studio Room preview (10.3s)
+  ✓  31 browser: fineGrid.thickness updates the real Studio Room preview (9.6s)
+  ✓  32 browser: tiles.perSurface updates the real Studio Room preview (8.5s)
+  ✘  33 browser: tiles.fog updates the real Studio Room preview (108ms)
+  ✓  34 browser: motion.scrollNudge updates the real Studio Room preview (6.9s)
+  ✓  35 browser: tiles.interval updates the real Studio Room preview (15.1s)
+  ✓  36 browser: tiles.develop updates the real Studio Room preview (17.9s)
+  ✓  37 browser: tiles.shuffleStyle updates the real Studio Room preview (14.7s)
+  ✓  38 browser: trail.enabled updates the real Studio Room preview (9.7s)
+  ✓  39 browser: trail.amount updates the real Studio Room preview (8.2s)
+  ✘  40 browser: trail.strength updates the real Studio Room preview (94ms)
+  ✘  41 browser: trail.fade updates the real Studio Room preview (7.0s)
+  ✓  42 browser: room.wallFill updates the real Studio Room preview (16.1s)
+  9 failed
+  33 passed (6.9m)
+
+## REBUILT, serial re-run of the 9 failures
+  ✘  1 browser: fineGrid.enabled updates the real Studio Room preview (9.1s)
+  ✘  2 browser: infinity mode restores the exact finite Studio Room size (9.8s)
+  ✘  3 browser: motion.smoothness updates the real Studio Room preview (5.7s)
+  ✓  4 browser: composition.secondRowScale updates the real Studio Room preview (9.3s)
+  ✓  5 browser: room.depth updates the real Studio Room preview (8.2s)
+  ✓  6 browser: fineGrid.subdivision updates the real Studio Room preview (8.8s)
+  ✓  7 browser: tiles.fog updates the real Studio Room preview (8.9s)
+  ✓  8 browser: trail.strength updates the real Studio Room preview (10.4s)
+  ✘  9 browser: trail.fade updates the real Studio Room preview (6.1s)
+  4 failed
+  5 passed (1.3m)
+
+## REBUILT, fineGrid.enabled repeated 3 times
+  ✓  1 browser: fineGrid.enabled updates the real Studio Room preview (10.6s)
+  ✓  2 browser: fineGrid.enabled updates the real Studio Room preview (9.3s)
+  ✓  3 browser: fineGrid.enabled updates the real Studio Room preview (8.4s)
+  3 passed (31.1s)
+
+## REBUILT, the one failure that is new on the latest toolkit
+  2) e2e/toolcraft-product-test.ts:84:3 › browser: infinity mode restores the exact finite Studio Room size 
+
+    Error: Infinity product presentation must not clip its output roots or transport wrappers; the runtime artboard owns finite clipping.
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   "svg: overflow hidden/hidden",
+    +   "DIV: overflow hidden/hidden",
+    +   "SECTION: overflow hidden/hidden",
+    +   "DIV: overflow hidden/hidden",
+    +   "svg: overflow hidden/hidden",
+    +   "svg: overflow hidden/hidden",
+    + ]
+
+       at browser-infinity-canvas-observation.ts:321
+
+      319 |   });
+      320 |   expect(observation.overflow).toBe("visible");

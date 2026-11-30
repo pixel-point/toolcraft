@@ -1,0 +1,8 @@
+# Starter files the Studio Room app does not keep, one path per line, relative to the app root.
+#
+# The starter's neutral browser spec: it expects an empty shell whose canvas accepts uploads.
+# examples/studio-room has no such file; its browser specs are e2e/product-studio-room-*.spec.ts.
+e2e/app-controls.spec.ts
+#
+# Not listed: src/app/app-schema.test.ts. In this app that file is a product test
+# ("Recraft Studio Room schema"), so the overlay replaces the starter's neutral one.

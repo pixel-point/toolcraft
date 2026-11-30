@@ -1,0 +1,772 @@
+{
+  "appId": "toolcraft",
+  "attachments": [
+    {
+      "paths": [
+        "studio-room-01.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-01.webp",
+        "id": "default-studio-room-01",
+        "layerId": "default-media-layer-1",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:ea6c822688b79352cead5268a5439ab6de852d1ca74b0acf092d59c609c0d2ec",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-02.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-02.webp",
+        "id": "default-studio-room-02",
+        "layerId": "default-media-layer-2",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:fb523e099b131a8f7077140580dabe8da0c9714e6c0c743b49912de388819b20",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-03.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-03.webp",
+        "id": "default-studio-room-03",
+        "layerId": "default-media-layer-3",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:5224a9322131a0c000a86816079a575336ec880a8230477595b383594a72ea2c",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-04.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-04.webp",
+        "id": "default-studio-room-04",
+        "layerId": "default-media-layer-4",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:e8478d5dab05d3ccc499419a53328c6eb3cb50730381cc81769bf08e88dab52f",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-05.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-05.webp",
+        "id": "default-studio-room-05",
+        "layerId": "default-media-layer-5",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:d6474c1de5fc3d5bdb80cb0389d7dfe0598c4a827160adc77effa9e97a845787",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-06.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-06.webp",
+        "id": "default-studio-room-06",
+        "layerId": "default-media-layer-6",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:4356cb7a7004d7c4c2a2d2e56a91a15dfee8841e7e5e2e43c261f938bdc7c4df",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-07.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-07.webp",
+        "id": "default-studio-room-07",
+        "layerId": "default-media-layer-7",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:dbafbd515994f33c860203c9dc53472a52d2278cadc2949649b2e7274d89288c",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-08.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-08.webp",
+        "id": "default-studio-room-08",
+        "layerId": "default-media-layer-8",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:a3873b4588e6b12aa03f0587edc3510bee81ff56a1297cad405e5e6087ef58e1",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-09.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-09.webp",
+        "id": "default-studio-room-09",
+        "layerId": "default-media-layer-9",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:e7824096aad857e8291a9d420888eefd4bf6266f0cfc7d0424b6a9d6816f8513",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-10.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-10.webp",
+        "id": "default-studio-room-10",
+        "layerId": "default-media-layer-10",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:ec334aaa639b1c694b1e1c6e8c3fc9b4aa45c4276213fe74eeb25812046006c3",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-11.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-11.webp",
+        "id": "default-studio-room-11",
+        "layerId": "default-media-layer-11",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:b883c5afda26036d3cd09c0ed23f308290a8466b90ff06b50fe8d61edd3209ef",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-12.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-12.webp",
+        "id": "default-studio-room-12",
+        "layerId": "default-media-layer-12",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:366935ea6fa15de0de3258088fb035e5fb84829957be52df7282170b5fe9c658",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-13.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-13.webp",
+        "id": "default-studio-room-13",
+        "layerId": "default-media-layer-13",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:bca3c83d60f5fb39feb0f8a0a05ee3b74b707feb27dac0ec4e37550ea889fd91",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-14.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-14.webp",
+        "id": "default-studio-room-14",
+        "layerId": "default-media-layer-14",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:f371f1d8bee2772aec9ca486be2abc2c0ceb8adf9fe5fee3209f7caf3f4be17e",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-15.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-15.webp",
+        "id": "default-studio-room-15",
+        "layerId": "default-media-layer-15",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:4a4bfc8c6fd26036e8a90e129d02bac5fd4e4e6f5d9793d6f308463a88b71fab",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 755,
+          "unit": "px",
+          "width": 1024
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-16.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-16.webp",
+        "id": "default-studio-room-16",
+        "layerId": "default-media-layer-16",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:e9e0293a544336192fd3dcc2187c3ed74ad10f3a3d6d7d3a4bff7b310327431b",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 1024
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-17.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-17.webp",
+        "id": "default-studio-room-17",
+        "layerId": "default-media-layer-17",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:044b310e320e85d21d9fb50920d6d5bcc30a92487f12bc3e42d6cec613739d50",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 781
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-18.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-18.webp",
+        "id": "default-studio-room-18",
+        "layerId": "default-media-layer-18",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:701c7267992779443b6665028e583d49215a28f6cd6de2b781a0d75f5ff242ed",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 781
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-19.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-19.webp",
+        "id": "default-studio-room-19",
+        "layerId": "default-media-layer-19",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:986f865cfe0db9a9af852395eeb481cf492cba8a15409bc1f1db80248fe5c015",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-20.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-20.webp",
+        "id": "default-studio-room-20",
+        "layerId": "default-media-layer-20",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:4f3e8cf5b77a26d99ad665f014141a54dc0cf35692fd3f4ee66f1f406fa5daa3",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 796
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-21.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-21.webp",
+        "id": "default-studio-room-21",
+        "layerId": "default-media-layer-21",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:ed172ad6c6b27be1e6349f694bdd0f0ca0d256494d7ce31e0fe643a75ab13b27",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 796,
+          "unit": "px",
+          "width": 1024
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-22.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-22.webp",
+        "id": "default-studio-room-22",
+        "layerId": "default-media-layer-22",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:de7d249c3fb5651688a4b27f7d183e98b244580d0f49b02747b1193fb1474af4",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 585
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-23.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-23.webp",
+        "id": "default-studio-room-23",
+        "layerId": "default-media-layer-23",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:5fe372239c79f23435056dd85b0a5a6c8a77063d768f6be1d8c0d53ae72d3e35",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 1024
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    },
+    {
+      "paths": [
+        "studio-room-24.webp"
+      ],
+      "asset": {
+        "assetKind": "image",
+        "fileName": "studio-room-24.webp",
+        "id": "default-studio-room-24",
+        "layerId": "default-media-layer-24",
+        "mimeType": "image/webp",
+        "lifecycle": "ready",
+        "resourceRef": "media:image:sha256:a12e513a5a8a13665b27861bf2de98d665be168c5f755c8f5f4810e3a8fd99f2",
+        "sourceTarget": "tiles.images",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "sourceSize": {
+          "height": 1024,
+          "unit": "px",
+          "width": 1024
+        },
+        "size": {
+          "height": 1080,
+          "unit": "px",
+          "width": 1920
+        }
+      }
+    }
+  ],
+  "canvas": {
+    "aspectRatio": {
+      "height": 9,
+      "mode": "preset",
+      "value": "16:9",
+      "width": 16
+    },
+    "mode": "finite",
+    "size": {
+      "height": 1080,
+      "unit": "px",
+      "width": 1920
+    }
+  },
+  "exportedAt": "2026-11-30T11:17:32.555Z",
+  "source": "toolcraft-settings",
+  "timeline": {
+    "currentTimeSeconds": 0,
+    "durationSeconds": 8,
+    "expanded": false,
+    "isLooping": true,
+    "isPlaying": false
+  },
+  "values": {
+    "canvas.workspaceBackground": "dots",
+    "room.depth": 0.3,
+    "room.vanishing": {
+      "x": 0,
+      "y": 0
+    },
+    "room.wallFill": "#F0F4E2",
+    "room.wallBorder.colorOpacity": {
+      "hex": "#6F7946",
+      "opacity": 34
+    },
+    "room.wallBorder.width": 1.3,
+    "room.innerGrid.enabled": false,
+    "room.innerGrid.depth": 22,
+    "room.innerGrid.falloff": 1.6,
+    "room.innerGrid.opacity": 40,
+    "composition.firstRowScale": 100,
+    "composition.secondRowScale": 100,
+    "composition.lineGap": -12,
+    "composition.buttonGap": 6,
+    "grid.columns": 8,
+    "grid.rows": 4,
+    "grid.depthDivisions": 4,
+    "grid.color": "#6F7946",
+    "grid.opacity": 34,
+    "grid.thickness": 1.3,
+    "fineGrid.enabled": true,
+    "fineGrid.subdivision": 3,
+    "fineGrid.color": "#6F7946",
+    "fineGrid.opacity": 12,
+    "fineGrid.thickness": 0.5,
+    "tiles.perSurface": 2,
+    "tiles.interval": 1.4,
+    "tiles.shuffleStyle": "swap",
+    "tiles.develop": 0.25,
+    "tiles.hoverLift": 0.25,
+    "tiles.fog": 0,
+    "motion.enabled": true,
+    "motion.parallax": 100,
+    "motion.smoothness": 0.5,
+    "motion.scrollNudge": 0.35,
+    "trail.enabled": true,
+    "trail.amount": 2,
+    "trail.strength": 40,
+    "trail.fade": 0.7
+  },
+  "version": 3
+}

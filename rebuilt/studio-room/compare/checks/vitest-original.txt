@@ -1,0 +1,21 @@
+# examples/studio-room (its own lockfile, its own old toolkit): vitest run src
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  4 failed | 76 passed (80)
+      Tests  6 failed | 450 passed (456)
+suites 159 tests total 456 passed 450 failed 6 pending 0 todo 0
+FILE src/app/app-acceptance.base-coverage.test.ts failed 
+  ✗ Toolcraft starter base acceptance coverage requires acceptance coverage for every visible schema control 
+       AssertionError: expected [ Array(1) ] to deeply equal []
+  ✗ Toolcraft starter base acceptance coverage requires generated product apps to publish a control section inventory 
+       AssertionError: expected [ Array(1) ] to deeply equal []
+FILE src/app/app-acceptance.product-worklog.test.ts failed 
+  ✗ Toolcraft product worklog requires product apps to replace the starter worklog with decision evidence 
+       AssertionError: expected [ …(51) ] to deeply equal []
+FILE src/app/app-performance.lifecycle.test.ts failed 
+  ✗ Toolcraft starter performance lifecycle publishes separate functional acceptance and performance gates 
+       AssertionError: expected 'node scripts/gallery-workflow/feature…' to be 'node scripts/run-feature-verification…' // Object.is equality
+  ✗ Toolcraft starter performance lifecycle documents adaptive delivery routing without command-shaped authority 
+       AssertionError: docs/toolcraft/agent-worklog.md: expected '# Toolcraft agent worklog\n\nActive c…' to match /first (?:product )?delivery/i
+FILE src/app/app-schema.test.ts failed 
+  ✗ Recraft Studio Room schema declares the controlled DOM preview inventory and bounded workload 
+       AssertionError: expected [ …(9) ] to have a length of 10 but got 9

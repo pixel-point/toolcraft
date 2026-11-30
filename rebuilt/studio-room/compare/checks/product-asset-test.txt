@@ -1,0 +1,16 @@
+# fresh assembly: node --test scripts/studio-room-assets.test.mjs
+# Subtest: ships only the 24 room images used by the animated scene
+ok 1 - ships only the 24 room images used by the animated scene
+# Subtest: keeps only fonts referenced by the preserved section stylesheet
+ok 2 - keeps only fonts referenced by the preserved section stylesheet
+# Subtest: uses one animated room instead of a separate mobile fallback
+ok 3 - uses one animated room instead of a separate mobile fallback
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.182339
+exit=0

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changeId": "621d3965-4993-c45b-4f62-97cadb64b8ba",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.272Z",
+  "updatedAt": "2026-11-30T10:49:18.272Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 80,
+    "endLine": 98,
+    "occurredAt": null,
+    "text": "### Iteration 2 — Toolcraft gallery deployment\n\n- Request: Replace Contour Field with this Recraft Studio Room, following the existing examples and Git-linked Vercel scheme. Remove Apply and artifact exports; retain Export Settings / Import Settings as in Hero and Fine Details.\n- Task type: Standalone application transfer; ordinary-product-work, no performance audit requested.\n- Verification tier: Tier 4 — first copy into this repository. Run the protected delivery gate once; retain inherited failures as failures rather than modifying signed checks.\n- User-visible result: Native room, original controls and animation, no Website/Apply section and no image/SVG/video export. Settings transfer, Reset, history, and persistence remain runtime-owned.\n- Source/reference checked: /Users/kusnizza/Projects/recraft-apps/studio-room, plus examples/hero deployment settings and the current Hero/Fine Details browser UI. Original source remains untouched.\n- Contract rules applied: Same schema/runtime composition, immutable copied framework, existing native renderer, base-prefixed asset paths, and independently hosted examples/studio-room from docs-new.\n- Decisions: Remove only Apply schema/action registration and its no-op native callback. Preserve scene functions, defaults, layout, typed setting values, and uploaded image handling. Copy only the room's public image collection and the original fonts.\n- Alternatives rejected: External iframe, redesigned UI, artifact export, runtime settings-transfer changes, and weakening integrity checks.\n- State/output mapping: Controls continue to feed createStudioRoomSettingsFromValues and the native PreFooter component immediately. The router already resolves import.meta.env.BASE_URL; section assets now use the same deployment prefix.\n- Timeline/layers/export: Existing autonomous room animation; no added timeline or layers. Image/SVG/video output remains absent; configuration transfer remains enabled.\n- Performance intent: ordinary-product-work. No measured performance, kernel benchmark, or full audit run.\n- Focused verification: 11 tests passed across studio-room-deployment, studio-room-preview.product, and studio-room-values. TypeScript and `npm run build -- --base /demos/studio-room/` passed. Initial Apply assertion was observed failing before the removal.\n- Browser diagnostics: Built bundle at http://127.0.0.1:3213/demos/studio-room/ renders the native scene without iframe or page errors. Settings transfer is present; Apply and artifact export buttons are absent. All image/font requests use the deployment prefix; no completed broken images. Canvas dimensions and Depth were edited through their real controls. Screenshots are external diagnostics, not protected receipts.\n- Known inherited gate failure: Before implementation changes, the integrity checker already rejected copied signed-file drift and source CSS/media-preview boundaries. Source runtime and signed bootstrap files were not modified during this transfer. The user subsequently approved deployment using the same focused build/browser checks as Hero and Fine Details, without repairing the upstream framework.\n- Protected gate result: `pnpm verify:delivery` ran once and exited 1 before build/acceptance. It reported inherited signature drift in five model-import canonical/worker files, index.html, scripts/toolcraft-port.mjs, and src/app/app-identity.ts. No successful delivery receipt was produced; this transfer is not claimed as complete functional certification.\n- Website checks: Proxy resolution, static-asset rewrite order, router base paths, installer catalog/CLI arguments, and the Studio Room canonical identity/1600×1200 JPEG cover checks passed. The public app is not deployed yet; the old live project and user's original checkout remain untouched.\n"
+  },
+  "title": "Iteration 2 — Toolcraft gallery deployment",
+  "request": {
+    "text": "Replace Contour Field with this Recraft Studio Room, following the existing examples and Git-linked Vercel scheme. Remove Apply and artifact exports; retain Export Settings / Import Settings as in Hero and Fine Details.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": "Native room, original controls and animation, no Website/Apply section and no image/SVG/video export. Settings transfer, Reset, history, and persistence remain runtime-owned.",
+  "checks": [],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

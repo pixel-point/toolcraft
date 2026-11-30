@@ -1,0 +1,57 @@
+# diff -rq starter <assembled> -x node_modules -x dist
+Files starter/docs/toolcraft/agent-worklog.md and <assembled>/docs/toolcraft/agent-worklog.md differ
+Files starter/src/app/app-acceptance-data.ts and <assembled>/src/app/app-acceptance-data.ts differ
+Files starter/src/app/app-composition.tsx and <assembled>/src/app/app-composition.tsx differ
+Files starter/src/app/app-performance.ts and <assembled>/src/app/app-performance.ts differ
+Files starter/src/app/app-schema.test.ts and <assembled>/src/app/app-schema.test.ts differ
+Files starter/src/app/app-schema.ts and <assembled>/src/app/app-schema.ts differ
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-center-composition.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-effect-controls.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-geometry-density.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-inner-grid.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-toolcraft-setup.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-unbounded-tile-images.md
+Only in <assembled>/docs/superpowers/plans: 2026-08-25-studio-room-wall-fill.md
+Only in <assembled>/docs/superpowers: specs
+Only in <assembled>/docs: agent-journal
+Only in <assembled>/docs: reference
+Only in <assembled>/e2e: product-studio-room-compound.spec.ts
+Only in <assembled>/e2e: product-studio-room-grid-style.spec.ts
+Only in <assembled>/e2e: product-studio-room-media.spec.ts
+Only in <assembled>/e2e: product-studio-room-pointer-motion.spec.ts
+Only in <assembled>/e2e: product-studio-room-preview.spec.ts
+Only in <assembled>/e2e: product-studio-room-smoothness.spec.ts
+Only in <assembled>/e2e: product-studio-room-static.spec.ts
+Only in <assembled>/e2e: product-studio-room-temporal.spec.ts
+Only in <assembled>/e2e: product-studio-room-trail.spec.ts
+Only in <assembled>/e2e: product-studio-room-wall-fill.spec.ts
+Only in <assembled>/e2e: studio-room-motion-fixture.ts
+Only in <assembled>/e2e: studio-room-spring-observation.ts
+Only in <assembled>/e2e: studio-room-static-cases.ts
+Only in <assembled>/e2e: studio-room-tile-observation.ts
+Only in <assembled>/scripts: studio-room-assets.test.mjs
+Only in <assembled>/src/app: studio-room-default-assets.data.json
+Only in <assembled>/src/app: studio-room-default-assets.test.ts
+Only in <assembled>/src/app: studio-room-default-assets.ts
+Only in <assembled>/src/app: studio-room-deployment.test.ts
+Only in <assembled>/src/app: studio-room-media-selection.test.ts
+Only in <assembled>/src/app: studio-room-media-selection.ts
+Only in <assembled>/src/app: studio-room-native-media.tsx
+Only in <assembled>/src/app: studio-room-native-preview.tsx
+Only in <assembled>/src/app: studio-room-preview-image-derivative.ts
+Only in <assembled>/src/app: studio-room-preview-media-sync.tsx
+Only in <assembled>/src/app: studio-room-preview-pipeline.ts
+Only in <assembled>/src/app: studio-room-preview-protocol.ts
+Only in <assembled>/src/app: studio-room-preview-website-actions.ts
+Only in <assembled>/src/app: studio-room-preview.module.css
+Only in <assembled>/src/app: studio-room-preview.product.test.ts
+Only in <assembled>/src/app: studio-room-preview.tsx
+Only in <assembled>/src/app: studio-room-values.test.ts
+Only in <assembled>/src/app: studio-room-values.ts
+Only in <assembled>/src/app: use-studio-room-wall-fill-default.ts
+Only in <assembled>/src: section
+Only in <assembled>: README.md
+Only in <assembled>: package-lock.json
+Only in <assembled>: public
+Only in <assembled>: vercel.json
+Only in starter/e2e: app-controls.spec.ts

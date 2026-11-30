@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "7e1740c9-29cb-8f3a-d7d8-ef44f10f2f32",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.274Z",
+  "updatedAt": "2026-11-30T10:49:18.274Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 137,
+    "endLine": 151,
+    "occurredAt": null,
+    "text": "### Iteration 5 — Full functional comparison and native integration regressions\n\n- Request: Compare the complete Studio Room functionality against Recraft, investigate the user's grid-over-image screenshot, and keep every original image in the uploader.\n- Verification: Later Tier 3 functional work. Existing prepared default-media and stacking changes were independently checked before new edits; no new deployment, measured performance or delivery receipt is claimed.\n- Reference: Original editor in recraft/recraft-landing/recraft-tools/studio-room, website renderer in recraft-v4-styles, and standalone native original in recraft-apps/studio-room. Static screenshot: /var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-e4147a71-ce15-4642-9c71-8b1cbed8fda4.png. No motion-reference preprocessing applies.\n- Decisions/contracts: systematic-debugging, brainstorming and writing-plans; existing local preflight documents; immutable runtime, built-in media ownership, explicit reference differences and focused browser proof. Preserve previous no-Apply/no-mobile decisions. No source project files changed.\n- Evidence: 44 shared schema controls are identical; 12 original manifest hashes still match. Initial geometry/composition plus 27 static control changes match the running original. Every one of 24 default WebPs is byte-identical to both original asset directories. Seventeen motion/workspace diagnostic checks passed, including XY input, swap/slide, parallax, trails, reduced motion, JSON transfer and history.\n- New fix: Equivalent media snapshots repeatedly cancelled pending transformed-image decoding. The preview now uses a semantic media selector; source/order/dimensions/rotation/flips still invalidate, while runtime-only position and equivalent cloned records do not. Four regression tests cover that boundary.\n- New fix: The native surface stopped every left-button pointer-down and prevented Infinity canvas pan. Only interactive descendants now stop propagation; background pan uses the built-in viewport handler. The real pan/reload/finite-restoration/Undo/Redo scenario failed before this change and passes after it.\n- Proof maintenance: Replaced obsolete iframe selectors in product-owned preview tests with native output measurements; corrected browser observation closure and textbox selection. Persistence acceptance now targets the height actually edited in the scenario. Expanded media proof to Flip V, all rotations and exact transformed-pixel persistence after reload.\n- Verification results: 17 focused Vitest tests, 3 asset inventory tests, typecheck and production build passed. Focused section.height, canvas.infinity, persistence.reload and tiles.images browser scenarios passed with required runtime evidence. No protected framework or generic test harness changed.\n- Deliverable: docs/reference/parity-audit-2026-09-09.md records exact coverage and deliberate differences. Diagnostic scripts, JSON and screenshot are in .toolcraft/browser-artifacts. Corrected product files are synced to primeui-v2/examples/studio-room.\n- Public status: Rechecked the stable deployment; it still has 0 uploader thumbnails and the old grid-above-tiles ordering. Tested current local app remains at http://127.0.0.1:3214. Existing signed-file drift is unchanged; no full certification is implied.\n\n"
+  },
+  "title": "Iteration 5 — Full functional comparison and native integration regressions",
+  "request": {
+    "text": "Compare the complete Studio Room functionality against Recraft, investigate the user's grid-over-image screenshot, and keep every original image in the uploader.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [
+    "Later Tier 3 functional work. Existing prepared default-media and stacking changes were independently checked before new edits; no new deployment, measured performance or delivery receipt is claimed."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

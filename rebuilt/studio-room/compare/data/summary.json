@@ -1,0 +1,2430 @@
+{
+  "pictures": {
+    "01-defaults": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "01-defaults.section.jpg"
+    },
+    "02-state-a-geometry": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "02-state-a-geometry.section.jpg"
+    },
+    "03-state-b-grid-tiles": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "03-state-b-grid-tiles.section.jpg"
+    },
+    "04-state-c-composition": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "04-state-c-composition.section.jpg"
+    },
+    "05-state-d-motion-off": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "05-state-d-motion-off.section.jpg"
+    },
+    "06-after-reset": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "06-after-reset.section.jpg"
+    },
+    "07-after-own-import": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "07-after-own-import.section.jpg"
+    },
+    "10-finite-default": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "10-finite-default.section.jpg"
+    },
+    "11-infinity-on": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 395656,
+      "differingPercent": 19.08063,
+      "differingOver8": 384237,
+      "differingOver32": 381757,
+      "maxChannelDelta": 250,
+      "identical": false,
+      "differenceBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "11-infinity-on.section.jpg"
+    },
+    "12-infinity-after-pan": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 336478,
+      "differingPercent": 16.22676,
+      "differingOver8": 308759,
+      "differingOver32": 295960,
+      "maxChannelDelta": 250,
+      "identical": false,
+      "differenceBounds": {
+        "x": 3,
+        "y": 0,
+        "width": 1917,
+        "height": 1080
+      },
+      "file": "12-infinity-after-pan.section.jpg"
+    },
+    "13-infinity-off": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 66477,
+      "differingPercent": 3.20587,
+      "differingOver8": 53893,
+      "differingOver32": 53151,
+      "maxChannelDelta": 167,
+      "identical": false,
+      "differenceBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "file": "13-infinity-off.section.jpg"
+    },
+    "14-typed-width-1600": {
+      "sameSize": false,
+      "sizeOrig": [
+        1600,
+        1080
+      ],
+      "sizeRebuilt": [
+        1600,
+        900
+      ],
+      "file": "14-typed-width-1600.section.jpg"
+    },
+    "15-typed-height-1200": {
+      "sameSize": false,
+      "sizeOrig": [
+        1600,
+        1200
+      ],
+      "sizeRebuilt": [
+        2134,
+        1200
+      ],
+      "file": "15-typed-height-1200.section.jpg"
+    },
+    "16-workspace-blanc": {
+      "missing": [
+        "orig"
+      ]
+    },
+    "20-pointer-parallax": {
+      "sameSize": true,
+      "size": [
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "differingPixels": 0,
+      "differingPercent": 0.0,
+      "differingOver8": 0,
+      "differingOver32": 0,
+      "maxChannelDelta": 0,
+      "identical": true,
+      "file": "20-pointer-parallax.section.jpg"
+    }
+  },
+  "sceneFacts": {
+    "01-defaults": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "02-state-a-geometry": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "03-state-b-grid-tiles": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "04-state-c-composition": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "05-state-d-motion-off": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "06-after-reset": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "07-after-own-import": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "10-finite-default": [
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "11-infinity-on": [
+      {
+        "path": ".productScene.rect.x",
+        "orig": 1300,
+        "rebuilt": 340
+      },
+      {
+        "path": ".productScene.rect.y",
+        "orig": 650,
+        "rebuilt": 110
+      },
+      {
+        "path": ".productScene.style",
+        "orig": "height: 1080px; left: 0px; top: 0px; width: 1920px;",
+        "rebuilt": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+      },
+      {
+        "path": ".room.x",
+        "orig": 1300,
+        "rebuilt": 340
+      },
+      {
+        "path": ".room.y",
+        "orig": 650,
+        "rebuilt": 110
+      },
+      {
+        "path": ".section.rect.x",
+        "orig": 1300,
+        "rebuilt": 340
+      },
+      {
+        "path": ".section.rect.y",
+        "orig": 650,
+        "rebuilt": 110
+      },
+      {
+        "path": ".tiles.slots[2].pixels",
+        "orig": "420b71c5",
+        "rebuilt": "c69c7865"
+      },
+      {
+        "path": ".tiles.slots[3].pixels",
+        "orig": "420b71c5",
+        "rebuilt": "49696f30"
+      },
+      {
+        "path": ".tiles.slots[4].pixels",
+        "orig": "420b71c5",
+        "rebuilt": "32142359"
+      },
+      {
+        "path": ".tiles.slots[7].pixels",
+        "orig": "420b71c5",
+        "rebuilt": "0e302654"
+      },
+      {
+        "path": ".tiles.slots[8].pixels",
+        "orig": "420b71c5",
+        "rebuilt": "5b656605"
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "12-infinity-after-pan": [
+      {
+        "path": ".canvasSurface.rect.x",
+        "orig": 840,
+        "rebuilt": 1380
+      },
+      {
+        "path": ".canvasSurface.rect.y",
+        "orig": 300,
+        "rebuilt": 690
+      },
+      {
+        "path": ".productScene.rect.x",
+        "orig": 840,
+        "rebuilt": 420
+      },
+      {
+        "path": ".productScene.rect.y",
+        "orig": 300,
+        "rebuilt": 150
+      },
+      {
+        "path": ".productScene.style",
+        "orig": "height: 1080px; left: 0px; top: 0px; width: 1920px;",
+        "rebuilt": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+      },
+      {
+        "path": ".room.x",
+        "orig": 840,
+        "rebuilt": 420
+      },
+      {
+        "path": ".room.y",
+        "orig": 300,
+        "rebuilt": 150
+      },
+      {
+        "path": ".section.rect.x",
+        "orig": 840,
+        "rebuilt": 420
+      },
+      {
+        "path": ".section.rect.y",
+        "orig": 300,
+        "rebuilt": 150
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.offsetX",
+        "orig": "160",
+        "rebuilt": "80"
+      },
+      {
+        "path": ".world.offsetY",
+        "orig": "80",
+        "rebuilt": "40"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(160px, 80px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "13-infinity-off": [
+      {
+        "path": ".canvasSurface.rect.x",
+        "orig": 340,
+        "rebuilt": 420
+      },
+      {
+        "path": ".canvasSurface.rect.y",
+        "orig": 110,
+        "rebuilt": 150
+      },
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 420,
+            "y": 150
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        }
+      },
+      {
+        "path": ".room.x",
+        "orig": 340,
+        "rebuilt": 420
+      },
+      {
+        "path": ".room.y",
+        "orig": 110,
+        "rebuilt": 150
+      },
+      {
+        "path": ".section.rect.x",
+        "orig": 340,
+        "rebuilt": 420
+      },
+      {
+        "path": ".section.rect.y",
+        "orig": 110,
+        "rebuilt": 150
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.offsetX",
+        "orig": "0",
+        "rebuilt": "80"
+      },
+      {
+        "path": ".world.offsetY",
+        "orig": "0",
+        "rebuilt": "40"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "14-typed-width-1600": [
+      {
+        "path": ".backWall.border-top-left-radius",
+        "orig": "30.24px",
+        "rebuilt": "25.2px"
+      },
+      {
+        "path": ".backWall.rect.height",
+        "orig": 679.859,
+        "rebuilt": 566.547
+      },
+      {
+        "path": ".backWall.rect.y",
+        "orig": 200.063,
+        "rebuilt": 166.719
+      },
+      {
+        "path": ".button.rect.y",
+        "orig": 620.484,
+        "rebuilt": 530.484
+      },
+      {
+        "path": ".canvasSurface.rect.height",
+        "orig": 1080,
+        "rebuilt": 900
+      },
+      {
+        "path": ".canvasSurface.rect.y",
+        "orig": 110,
+        "rebuilt": 200
+      },
+      {
+        "path": ".firstRow.rect.y",
+        "orig": 397.484,
+        "rebuilt": 307.484
+      },
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 900,
+            "width": 1600,
+            "x": 500,
+            "y": 200
+          },
+          "status": "ready",
+          "style": "height: 900px; left: -800px; top: -450px; width: 1600px;"
+        }
+      },
+      {
+        "path": ".room.height",
+        "orig": 1080,
+        "rebuilt": 900
+      },
+      {
+        "path": ".room.y",
+        "orig": 110,
+        "rebuilt": 200
+      },
+      {
+        "path": ".secondRow.rect.y",
+        "orig": 486.484,
+        "rebuilt": 396.484
+      },
+      {
+        "path": ".section.rect.height",
+        "orig": 1080,
+        "rebuilt": 900
+      },
+      {
+        "path": ".section.rect.y",
+        "orig": 110,
+        "rebuilt": 200
+      },
+      {
+        "path": ".section.styleHeight",
+        "orig": "1080px",
+        "rebuilt": "900px"
+      },
+      {
+        "path": ".tiles.slots[0].transform",
+        "orig": "matrix3d(0.2, 0, 0, 0, 0.0896302, 0.0556213, 0, 0.000112, 0, 0, 1, 0, 400, 0, 0, 1)",
+        "rebuilt": "matrix3d(0.2, 0, 0, 0, 0.0896302, 0.0463511, 0, 0.000112, 0, 0, 1, 0, 400, 0, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[1].transform",
+        "orig": "matrix3d(0.1597, 0, 0, 0, 0.115514, 0.0716839, 0, 0.0001443, 0, 0, 1, 0, 959.7, 100.035, 0, 1)",
+        "rebuilt": "matrix3d(0.1597, 0, 0, 0, 0.115514, 0.0597366, 0, 0.0001443, 0, 0, 1, 0, 959.7, 83.3625, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[2].transform",
+        "orig": "matrix3d(0.1597, 0, 0, 0, -0.0896302, -0.0653794, 0, -0.000112, 0, 0, 1, 0, 320.9, 979.965, 0, 1)",
+        "rebuilt": "matrix3d(0.1597, 0, 0, 0, -0.0896302, -0.0544829, 0, -0.000112, 0, 0, 1, 0, 320.9, 816.638, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[3].transform",
+        "orig": "matrix3d(0.1194, 0, 0, 0, -0.115514, -0.0842601, 0, -0.0001443, 0, 0, 1, 0, 1038.8, 879.93, 0, 1)",
+        "rebuilt": "matrix3d(0.1194, 0, 0, 0, -0.115514, -0.0702167, 0, -0.0001443, 0, 0, 1, 0, 1038.8, 733.275, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[4].transform",
+        "orig": "matrix3d(0.17985, 0, 0, 0, -0.0805999, -0.0587924, 0, -0.0001007, 0, 0, 1, 0, 800, 1029.98, 0, 1)",
+        "rebuilt": "matrix3d(0.17985, 0, 0, 0, -0.0805999, -0.0489937, 0, -0.0001007, 0, 0, 1, 0, 800, 858.319, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[5].transform",
+        "orig": "matrix3d(0.0888276, 0.0551232, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)",
+        "rebuilt": "matrix3d(0.0888276, 0.045936, 0, 0.000102, 0, 0.225, 0, 0, 0, 0, 1, 0, 0, 225, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[6].transform",
+        "orig": "matrix3d(0.111615, 0.0692643, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 161.2, 540, 0, 1)",
+        "rebuilt": "matrix3d(0.111615, 0.0577202, 0, 0.0001282, 0, 0.183319, 0, 0, 0, 0, 1, 0, 161.2, 450, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[7].transform",
+        "orig": "matrix3d(-0.0745006, -0.0551232, 0, -0.000102, 0, 0.219983, 0, 0, 0, 0, 1, 0, 1438.8, 320.017, 0, 1)",
+        "rebuilt": "matrix3d(-0.0745006, -0.045936, 0, -0.000102, 0, 0.183319, 0, 0, 0, 0, 1, 0, 1438.8, 266.681, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[8].transform",
+        "orig": "matrix3d(-0.0936126, -0.0692643, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1277.6, 540, 0, 1)",
+        "rebuilt": "matrix3d(-0.0936126, -0.0577202, 0, -0.0001282, 0, 0.141637, 0, 0, 0, 0, 1, 0, 1277.6, 450, 0, 1)"
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ],
+    "15-typed-height-1200": [
+      {
+        "path": ".backWall.rect.width",
+        "orig": 955.188,
+        "rebuilt": 1273.391
+      },
+      {
+        "path": ".backWall.rect.x",
+        "orig": 322.391,
+        "rebuilt": 429.797
+      },
+      {
+        "path": ".button.rect.x",
+        "orig": 709,
+        "rebuilt": 975.516
+      },
+      {
+        "path": ".canvasSurface.rect.width",
+        "orig": 1600,
+        "rebuilt": 2133
+      },
+      {
+        "path": ".canvasSurface.rect.x",
+        "orig": 500,
+        "rebuilt": 233.5
+      },
+      {
+        "path": ".firstRow.rect.x",
+        "orig": 466.438,
+        "rebuilt": 732.953
+      },
+      {
+        "path": ".productScene",
+        "orig": null,
+        "rebuilt": {
+          "rect": {
+            "height": 1200,
+            "width": 2133,
+            "x": 233.5,
+            "y": 50
+          },
+          "status": "ready",
+          "style": "height: 1200px; left: -1066.5px; top: -600px; width: 2133px;"
+        }
+      },
+      {
+        "path": ".room.width",
+        "orig": 1600,
+        "rebuilt": 2133
+      },
+      {
+        "path": ".room.x",
+        "orig": 500,
+        "rebuilt": 233.5
+      },
+      {
+        "path": ".secondRow.rect.x",
+        "orig": 468.875,
+        "rebuilt": 735.391
+      },
+      {
+        "path": ".section.rect.width",
+        "orig": 1600,
+        "rebuilt": 2133
+      },
+      {
+        "path": ".section.rect.x",
+        "orig": 500,
+        "rebuilt": 233.5
+      },
+      {
+        "path": ".section.styleWidth",
+        "orig": "1600px",
+        "rebuilt": "2133px"
+      },
+      {
+        "path": ".tiles.slots[0].transform",
+        "orig": "matrix3d(0.2, 0, 0, 0, 0.0896302, 0.0618015, 0, 0.000112, 0, 0, 1, 0, 400, 0, 0, 1)",
+        "rebuilt": "matrix3d(0.266625, 0, 0, 0, 0.119488, 0.0618015, 0, 0.000112, 0, 0, 1, 0, 533.25, 0, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[1].transform",
+        "orig": "matrix3d(0.1597, 0, 0, 0, 0.115514, 0.0796488, 0, 0.0001443, 0, 0, 1, 0, 959.7, 111.15, 0, 1)",
+        "rebuilt": "matrix3d(0.2129, 0, 0, 0, 0.153995, 0.0796488, 0, 0.0001443, 0, 0, 1, 0, 1279.4, 111.15, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[2].transform",
+        "orig": "matrix3d(0.1597, 0, 0, 0, -0.0896302, -0.0726438, 0, -0.000112, 0, 0, 1, 0, 320.9, 1088.85, 0, 1)",
+        "rebuilt": "matrix3d(0.2129, 0, 0, 0, -0.119488, -0.0726438, 0, -0.000112, 0, 0, 1, 0, 427.8, 1088.85, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[3].transform",
+        "orig": "matrix3d(0.1194, 0, 0, 0, -0.115514, -0.0936223, 0, -0.0001443, 0, 0, 1, 0, 1038.8, 977.7, 0, 1)",
+        "rebuilt": "matrix3d(0.159175, 0, 0, 0, -0.153995, -0.0936223, 0, -0.0001443, 0, 0, 1, 0, 1384.85, 977.7, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[4].transform",
+        "orig": "matrix3d(0.17985, 0, 0, 0, -0.0805999, -0.0653249, 0, -0.0001007, 0, 0, 1, 0, 800, 1144.42, 0, 1)",
+        "rebuilt": "matrix3d(0.239763, 0, 0, 0, -0.10745, -0.0653249, 0, -0.0001007, 0, 0, 1, 0, 1066.5, 1144.42, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[5].transform",
+        "orig": "matrix3d(0.0888276, 0.0612481, 0, 0.000102, 0, 0.3, 0, 0, 0, 0, 1, 0, 0, 300, 0, 1)",
+        "rebuilt": "matrix3d(0.118418, 0.0612481, 0, 0.000102, 0, 0.3, 0, 0, 0, 0, 1, 0, 0, 300, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[6].transform",
+        "orig": "matrix3d(0.111615, 0.0769603, 0, 0.0001282, 0, 0.244425, 0, 0, 0, 0, 1, 0, 161.2, 600, 0, 1)",
+        "rebuilt": "matrix3d(0.148797, 0.0769603, 0, 0.0001282, 0, 0.244425, 0, 0, 0, 0, 1, 0, 214.9, 600, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[7].transform",
+        "orig": "matrix3d(-0.0745006, -0.0612481, 0, -0.000102, 0, 0.244425, 0, 0, 0, 0, 1, 0, 1438.8, 355.575, 0, 1)",
+        "rebuilt": "matrix3d(-0.0993186, -0.0612481, 0, -0.000102, 0, 0.244425, 0, 0, 0, 0, 1, 0, 1918.1, 355.575, 0, 1)"
+      },
+      {
+        "path": ".tiles.slots[8].transform",
+        "orig": "matrix3d(-0.0936126, -0.0769603, 0, -0.0001282, 0, 0.18885, 0, 0, 0, 0, 1, 0, 1277.6, 600, 0, 1)",
+        "rebuilt": "matrix3d(-0.124797, -0.0769603, 0, -0.0001282, 0, 0.18885, 0, 0, 0, 0, 1, 0, 1703.2, 600, 0, 1)"
+      },
+      {
+        "path": ".viewport.dots",
+        "orig": false,
+        "rebuilt": true
+      },
+      {
+        "path": ".viewport.panState",
+        "orig": null,
+        "rebuilt": "idle"
+      },
+      {
+        "path": ".world.style",
+        "orig": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+        "rebuilt": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;"
+      }
+    ]
+  },
+  "pagePictures": {
+    "01-defaults": "01-defaults.page.jpg",
+    "10-finite-default": "10-finite-default.page.jpg",
+    "11-infinity-on": "11-infinity-on.page.jpg",
+    "12-infinity-after-pan": "12-infinity-after-pan.page.jpg",
+    "13-infinity-off": "13-infinity-off.page.jpg",
+    "14-typed-width-1600": "14-typed-width-1600.page.jpg",
+    "15-typed-height-1200": "15-typed-height-1200.page.jpg",
+    "16-workspace-blanc": "16-workspace-blanc.page.jpg"
+  },
+  "document": {
+    "orig": {
+      "appTitleMeta": "Recraft Studio Room",
+      "localStorageKeys": [
+        "appearance.theme.v1",
+        "toolcraft:studio-room:state:v2"
+      ],
+      "title": "Recraft Studio Room"
+    },
+    "rebuilt": {
+      "appTitleMeta": "Toolcraft",
+      "localStorageKeys": [
+        "appearance.theme.v1",
+        "toolcraft:toolcraft:state:v2"
+      ],
+      "title": "Toolcraft"
+    }
+  },
+  "errors": {
+    "orig": {
+      "static": [
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at oSe (http://127.0.0.1:4301/assets/app-bootstrap-D84GX5iB.js:66:184216)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at oSe (http://127.0.0.1:4301/assets/app-bootstrap-D84GX5iB.js:66:184216)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at oSe (http://127.0.0.1:4301/assets/app-bootstrap-D84GX5iB.js:66:184216)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at oSe (http://127.0.0.1:4301/assets/app-bootstrap-D84GX5iB.js:66:184216)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at oSe (http://127.0.0.1:4301/assets/app-bootstrap-D84GX5iB.js:66:184216)"
+      ],
+      "canvas": [],
+      "interaction": []
+    },
+    "rebuilt": {
+      "static": [
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+        "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)"
+      ],
+      "canvas": [],
+      "interaction": []
+    }
+  },
+  "values": {
+    "valuesDefaults": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.00, 0.00",
+        "rebuilt": "Vanishing point0.000.00"
+      }
+    ],
+    "valuesStateA": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.60, -0.40",
+        "rebuilt": "Vanishing point0.60-0.40"
+      }
+    ],
+    "valuesStateB": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.60, -0.40",
+        "rebuilt": "Vanishing point0.60-0.40"
+      }
+    ],
+    "valuesStateC": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.60, -0.40",
+        "rebuilt": "Vanishing point0.60-0.40"
+      }
+    ],
+    "valuesAfterReset": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.00, 0.00",
+        "rebuilt": "Vanishing point0.000.00"
+      }
+    ],
+    "valuesAfterOwnImport": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.60, -0.40",
+        "rebuilt": "Vanishing point0.60-0.40"
+      }
+    ],
+    "interactionValues": [
+      {
+        "target": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": "WorkspaceDots\u25bc"
+      },
+      {
+        "target": "room.vanishing",
+        "orig": "Vanishing point-1.00, -1.000.00, 0.00",
+        "rebuilt": "Vanishing point0.000.00"
+      }
+    ]
+  },
+  "vectorPadPress": {
+    "orig": "0.60, -0.40",
+    "rebuilt": "0.60 | -0.40"
+  },
+  "settingsExport": {
+    "orig": {
+      "anchor": {
+        "download": "studio-room-settings.json",
+        "href": "blob:http://127.0.0.1:4301/a69f5a9d-2815-457a-9515-8365a4c87"
+      },
+      "size": 1722,
+      "type": "application/json"
+    },
+    "rebuilt": {
+      "anchor": {
+        "download": "toolcraft-settings.json",
+        "href": "blob:http://127.0.0.1:4303/21e05591-8da0-49b7-a377-366291530"
+      },
+      "size": 19635,
+      "type": "application/json"
+    }
+  },
+  "settingsImportOwn": {
+    "orig": {
+      "alerts": [],
+      "fileInput": {
+        "accept": "application/json,.json",
+        "multiple": false
+      },
+      "notices": []
+    },
+    "rebuilt": {
+      "alerts": [],
+      "fileInput": {
+        "accept": "application/json,.json",
+        "multiple": false
+      },
+      "notices": []
+    }
+  },
+  "settingsImportAcross": {
+    "orig": {
+      "other side's settings-defaults.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's settings-edited.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId and version": {
+        "alerts": [],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": [
+          "room.depth",
+          "room.vanishing",
+          "room.wallFill",
+          "room.wallBorder.colorOpacity",
+          "room.wallBorder.width",
+          "room.innerGrid.enabled",
+          "room.innerGrid.depth",
+          "room.innerGrid.falloff",
+          "room.innerGrid.opacity",
+          "composition.firstRowScale",
+          "composition.secondRowScale",
+          "composition.lineGap",
+          "composition.buttonGap",
+          "grid.columns",
+          "grid.rows",
+          "grid.depthDivisions",
+          "grid.color",
+          "grid.opacity",
+          "grid.thickness",
+          "fineGrid.enabled",
+          "fineGrid.subdivision",
+          "fineGrid.color",
+          "fineGrid.opacity",
+          "fineGrid.thickness",
+          "tiles.perSurface",
+          "tiles.fog"
+        ]
+      },
+      "this side's own edited file with the other side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file with the other side's version": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file, unchanged (control)": {
+        "alerts": [],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      }
+    },
+    "rebuilt": {
+      "other side's settings-defaults.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's settings-edited.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId and version": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file with the other side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file with the other side's version": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file, unchanged (control)": {
+        "alerts": [],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": [
+          "room.depth",
+          "room.vanishing",
+          "room.wallFill",
+          "room.wallBorder.colorOpacity",
+          "room.wallBorder.width",
+          "room.innerGrid.enabled",
+          "room.innerGrid.depth",
+          "room.innerGrid.falloff",
+          "room.innerGrid.opacity",
+          "composition.firstRowScale",
+          "composition.secondRowScale",
+          "composition.lineGap",
+          "composition.buttonGap",
+          "grid.columns",
+          "grid.rows",
+          "grid.depthDivisions",
+          "grid.color",
+          "grid.opacity",
+          "grid.thickness",
+          "fineGrid.enabled",
+          "fineGrid.subdivision",
+          "fineGrid.color",
+          "fineGrid.opacity",
+          "fineGrid.thickness",
+          "tiles.perSurface",
+          "tiles.fog"
+        ]
+      }
+    }
+  },
+  "runtimeOwnedPresence": {
+    "orig": {
+      "backgroundColorControl": false,
+      "backgroundSwitch": false,
+      "canvasElements": 0,
+      "imageExportSection": false,
+      "lockRotationSwitch": false,
+      "renderScale": false,
+      "saveStateAsDefault": false,
+      "timelineSwitch": false,
+      "videoExportSection": false
+    },
+    "rebuilt": {
+      "backgroundColorControl": false,
+      "backgroundSwitch": false,
+      "canvasElements": 0,
+      "imageExportSection": false,
+      "lockRotationSwitch": false,
+      "renderScale": false,
+      "saveStateAsDefault": false,
+      "timelineSwitch": false,
+      "videoExportSection": false
+    }
+  },
+  "reload": {
+    "orig": {
+      "sameFields": true,
+      "sameValues": true,
+      "after": {
+        "aspectRatio": "Custom\u25bc",
+        "height": "1200",
+        "ratioInputs": [],
+        "width": "1600"
+      }
+    },
+    "rebuilt": {
+      "sameFields": true,
+      "sameValues": true,
+      "after": {
+        "aspectRatio": "16:9\u25bc",
+        "height": "1200",
+        "ratioInputs": [],
+        "width": "2133"
+      }
+    }
+  },
+  "panelPicture": "panel-top.jpg",
+  "canvas": {
+    "finiteDefault": {
+      "orig": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "productScene": null,
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": false,
+          "infiniteBackgroundColor": null,
+          "panState": null
+        }
+      },
+      "rebuilt": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        }
+      }
+    },
+    "infinityOn": {
+      "orig": {
+        "fields": {
+          "aspectRatio": null,
+          "height": null,
+          "ratioInputs": [],
+          "width": null
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 1300,
+          "y": 650
+        },
+        "mode": "infinite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 1300,
+            "y": 650
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: 0px; top: 0px; width: 1920px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": false,
+          "infiniteBackgroundColor": null,
+          "panState": null
+        }
+      },
+      "rebuilt": {
+        "fields": {
+          "aspectRatio": null,
+          "height": null,
+          "ratioInputs": [],
+          "width": null
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "mode": "infinite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        }
+      }
+    },
+    "infinityOff": {
+      "orig": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "productScene": null,
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": false,
+          "infiniteBackgroundColor": null,
+          "panState": null
+        }
+      },
+      "rebuilt": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "section": {
+          "height": 1080,
+          "width": 1920,
+          "x": 420,
+          "y": 150
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "80",
+          "offsetY": "40",
+          "style": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 420,
+            "y": 150
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        }
+      }
+    },
+    "typedWidth1600": {
+      "orig": {
+        "fields": {
+          "aspectRatio": "Custom\u25bc",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1600"
+        },
+        "section": {
+          "height": 1080,
+          "width": 1600,
+          "x": 500,
+          "y": 110
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "productScene": null,
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": false,
+          "infiniteBackgroundColor": null,
+          "panState": null
+        }
+      },
+      "rebuilt": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "900",
+          "ratioInputs": [],
+          "width": "1600"
+        },
+        "section": {
+          "height": 900,
+          "width": 1600,
+          "x": 500,
+          "y": 200
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 900,
+            "width": 1600,
+            "x": 500,
+            "y": 200
+          },
+          "status": "ready",
+          "style": "height: 900px; left: -800px; top: -450px; width: 1600px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        }
+      }
+    },
+    "typedHeight1200": {
+      "orig": {
+        "fields": {
+          "aspectRatio": "Custom\u25bc",
+          "height": "1200",
+          "ratioInputs": [],
+          "width": "1600"
+        },
+        "section": {
+          "height": 1200,
+          "width": 1600,
+          "x": 500,
+          "y": 50
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "productScene": null,
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": false,
+          "infiniteBackgroundColor": null,
+          "panState": null
+        }
+      },
+      "rebuilt": {
+        "fields": {
+          "aspectRatio": "16:9\u25bc",
+          "height": "1200",
+          "ratioInputs": [],
+          "width": "2133"
+        },
+        "section": {
+          "height": 1200,
+          "width": 2133,
+          "x": 233.5,
+          "y": 50
+        },
+        "mode": "finite",
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "productScene": {
+          "rect": {
+            "height": 1200,
+            "width": 2133,
+            "x": 233.5,
+            "y": 50
+          },
+          "status": "ready",
+          "style": "height: 1200px; left: -1066.5px; top: -600px; width: 2133px;"
+        },
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        }
+      }
+    },
+    "pan": {
+      "orig": {
+        "worldAfterPlainDrag": {
+          "offsetX": "80",
+          "offsetY": "40",
+          "style": "transform: translate(-50%, -50%) translate(80px, 40px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "worldAfterSpaceDrag": {
+          "offsetX": "160",
+          "offsetY": "80",
+          "style": "transform: translate(-50%, -50%) translate(160px, 80px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "worldBefore": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        },
+        "focusBeforeSpace": "BODY",
+        "afterCenter": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(-50%, -50%) translate(0px, 0px) scale(1); transform-origin: center center;",
+          "zoom": "100"
+        }
+      },
+      "rebuilt": {
+        "worldAfterPlainDrag": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "worldAfterSpaceDrag": {
+          "offsetX": "80",
+          "offsetY": "40",
+          "style": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "worldBefore": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "focusBeforeSpace": "Canvas viewport",
+        "afterCenter": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        }
+      }
+    },
+    "workspace": {
+      "orig": {
+        "present": false,
+        "options": null
+      },
+      "rebuilt": {
+        "present": true,
+        "options": [
+          "Blanc",
+          "Dots"
+        ]
+      }
+    },
+    "persistedKeys": {
+      "orig": {
+        "appearance.theme.v1": 4,
+        "toolcraft:studio-room:state:v2": 9077
+      },
+      "rebuilt": {
+        "appearance.theme.v1": 4,
+        "toolcraft:toolcraft:state:v2": 11543
+      }
+    }
+  },
+  "interaction": {
+    "orig": {
+      "restWall": {
+        "transform": "none",
+        "rect": {
+          "height": 679.859,
+          "width": 1146.234,
+          "x": 386.875,
+          "y": 200.063
+        }
+      },
+      "pointerWall": {
+        "transform": "matrix(1, 0, 0, 1, 139.776, -43.2)",
+        "rect": {
+          "height": 679.859,
+          "width": 1146.234,
+          "x": 526.651,
+          "y": 156.862
+        }
+      },
+      "pointerSettled": true,
+      "tileImageTransforms": [
+        "none",
+        "matrix(1.00176, 0, 0, 1.00176, 0, 0)",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "matrix(1.00861, 0, 0, 1.00861, 0, 0)",
+        "none"
+      ],
+      "tileSlotTransforms": [
+        "matrix3d(0.24, 0, 0, 0, 0.146415, 0.0436113, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)",
+        "matrix3d(0.19164, 0, 0, 0, 0.188698, 0.0562056, 0, 0.0001443, 0, 0, 1, 0, 1221.53, 78.435, 0, 1)",
+        "matrix3d(0.19164, 0, 0, 0, -0.146415, -0.0533694, 0, -0.000112, 0, 0, 1, 0, 454.968, 958.365, 0, 1)",
+        "matrix3d(0.14328, 0, 0, 0, -0.188698, -0.0687817, 0, -0.0001443, 0, 0, 1, 0, 1386.34, 836.73, 0, 1)",
+        "matrix3d(0.21582, 0, 0, 0, -0.131664, -0.0479924, 0, -0.0001007, 0, 0, 1, 0, 994.944, 1019.18, 0, 1)",
+        "matrix3d(0.145104, 0.0432208, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)",
+        "matrix3d(0.182329, 0.0543084, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 263.328, 518.4, 0, 1)",
+        "matrix3d(-0.127912, -0.0432208, 0, -0.000102, 0, 0.219982, 0, 0, 0, 0, 1, 0, 1796.45, 298.418, 0, 1)",
+        "matrix3d(-0.160726, -0.0543084, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1672.9, 496.8, 0, 1)"
+      ],
+      "link": {
+        "href": "https://www.recraft.ai/auth/login?callbackUrl=%2F",
+        "target": null
+      }
+    },
+    "rebuilt": {
+      "restWall": {
+        "transform": "none",
+        "rect": {
+          "height": 679.859,
+          "width": 1146.234,
+          "x": 386.875,
+          "y": 200.063
+        }
+      },
+      "pointerWall": {
+        "transform": "matrix(1, 0, 0, 1, 139.776, -43.2)",
+        "rect": {
+          "height": 679.859,
+          "width": 1146.234,
+          "x": 526.651,
+          "y": 156.862
+        }
+      },
+      "pointerSettled": true,
+      "tileImageTransforms": [
+        "none",
+        "matrix(1.00176, 0, 0, 1.00176, 0, 0)",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "matrix(1.00861, 0, 0, 1.00861, 0, 0)",
+        "none"
+      ],
+      "tileSlotTransforms": [
+        "matrix3d(0.24, 0, 0, 0, 0.146415, 0.0436113, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)",
+        "matrix3d(0.19164, 0, 0, 0, 0.188698, 0.0562056, 0, 0.0001443, 0, 0, 1, 0, 1221.53, 78.435, 0, 1)",
+        "matrix3d(0.19164, 0, 0, 0, -0.146415, -0.0533694, 0, -0.000112, 0, 0, 1, 0, 454.968, 958.365, 0, 1)",
+        "matrix3d(0.14328, 0, 0, 0, -0.188698, -0.0687817, 0, -0.0001443, 0, 0, 1, 0, 1386.34, 836.73, 0, 1)",
+        "matrix3d(0.21582, 0, 0, 0, -0.131664, -0.0479924, 0, -0.0001007, 0, 0, 1, 0, 994.944, 1019.18, 0, 1)",
+        "matrix3d(0.145104, 0.0432208, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)",
+        "matrix3d(0.182329, 0.0543084, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 263.328, 518.4, 0, 1)",
+        "matrix3d(-0.127912, -0.0432208, 0, -0.000102, 0, 0.219982, 0, 0, 0, 0, 1, 0, 1796.45, 298.418, 0, 1)",
+        "matrix3d(-0.160726, -0.0543084, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1672.9, 496.8, 0, 1)"
+      ],
+      "link": {
+        "href": "https://www.recraft.ai/auth/login?callbackUrl=%2F",
+        "target": null
+      }
+    },
+    "difference": []
+  },
+  "panelAsRendered": {
+    "sections": {
+      "orig": [
+        {
+          "id": "runtime.setup",
+          "title": null,
+          "collapsible": false,
+          "resettable": false,
+          "controls": [
+            "runtime.settingsTransfer",
+            "canvas.infinity",
+            "canvas.aspectRatio",
+            "canvas.size.width",
+            "canvas.size.height"
+          ]
+        },
+        {
+          "id": "room",
+          "title": "Room",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "room.depth",
+            "room.vanishing",
+            "room.wallFill",
+            "room.wallBorder.colorOpacity",
+            "room.wallBorder.width"
+          ]
+        },
+        {
+          "id": "inner-grid",
+          "title": "Inner Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "room.innerGrid.enabled"
+          ]
+        },
+        {
+          "id": "center-composition",
+          "title": "Center Composition",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "composition.firstRowScale",
+            "composition.secondRowScale",
+            "composition.lineGap",
+            "composition.buttonGap"
+          ]
+        },
+        {
+          "id": "main-grid",
+          "title": "Main Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "grid.columns",
+            "grid.rows",
+            "grid.depthDivisions",
+            "grid.color",
+            "grid.opacity",
+            "grid.thickness"
+          ]
+        },
+        {
+          "id": "fine-grid",
+          "title": "Fine Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "fineGrid.enabled",
+            "fineGrid.subdivision",
+            "fineGrid.color",
+            "fineGrid.opacity",
+            "fineGrid.thickness"
+          ]
+        },
+        {
+          "id": "tiles",
+          "title": "Tiles",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "tiles.perSurface",
+            "tiles.interval",
+            "tiles.shuffleStyle",
+            "tiles.develop",
+            "tiles.hoverLift",
+            "tiles.fog"
+          ]
+        },
+        {
+          "id": "tile-images",
+          "title": "Tile Images",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "tiles.images"
+          ]
+        },
+        {
+          "id": "motion",
+          "title": "Motion",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "motion.enabled",
+            "motion.parallax",
+            "motion.smoothness",
+            "motion.scrollNudge"
+          ]
+        },
+        {
+          "id": "depth-trail",
+          "title": "Depth Trail",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "trail.enabled",
+            "trail.amount",
+            "trail.strength",
+            "trail.fade"
+          ]
+        }
+      ],
+      "rebuilt": [
+        {
+          "id": "runtime.defaults",
+          "title": null,
+          "collapsible": false,
+          "resettable": false,
+          "controls": [
+            "runtime.settingsTransfer"
+          ]
+        },
+        {
+          "id": "runtime.setup",
+          "title": "Settings",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "canvas.infinity",
+            "canvas.workspaceBackground",
+            "canvas.aspectRatio",
+            "canvas.size.width",
+            "canvas.size.height"
+          ]
+        },
+        {
+          "id": "room",
+          "title": "Room",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "room.depth",
+            "room.vanishing",
+            "room.wallFill",
+            "room.wallBorder.colorOpacity",
+            "room.wallBorder.width"
+          ]
+        },
+        {
+          "id": "inner-grid",
+          "title": "Inner Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "room.innerGrid.enabled"
+          ]
+        },
+        {
+          "id": "center-composition",
+          "title": "Center Composition",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "composition.firstRowScale",
+            "composition.secondRowScale",
+            "composition.lineGap",
+            "composition.buttonGap"
+          ]
+        },
+        {
+          "id": "main-grid",
+          "title": "Main Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "grid.columns",
+            "grid.rows",
+            "grid.depthDivisions",
+            "grid.color",
+            "grid.opacity",
+            "grid.thickness"
+          ]
+        },
+        {
+          "id": "fine-grid",
+          "title": "Fine Grid",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "fineGrid.enabled",
+            "fineGrid.subdivision",
+            "fineGrid.color",
+            "fineGrid.opacity",
+            "fineGrid.thickness"
+          ]
+        },
+        {
+          "id": "tiles",
+          "title": "Tiles",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "tiles.perSurface",
+            "tiles.interval",
+            "tiles.shuffleStyle",
+            "tiles.develop",
+            "tiles.hoverLift",
+            "tiles.fog"
+          ]
+        },
+        {
+          "id": "tile-images",
+          "title": "Tile Images",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "tiles.images"
+          ]
+        },
+        {
+          "id": "motion",
+          "title": "Motion",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "motion.enabled",
+            "motion.parallax",
+            "motion.smoothness",
+            "motion.scrollNudge"
+          ]
+        },
+        {
+          "id": "depth-trail",
+          "title": "Depth Trail",
+          "collapsible": true,
+          "resettable": true,
+          "controls": [
+            "trail.enabled",
+            "trail.amount",
+            "trail.strength",
+            "trail.fade"
+          ]
+        }
+      ]
+    },
+    "controlDifferences": [
+      {
+        "path": "canvas.aspectRatio.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.infinity.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.size.height.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.size.width.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": {
+          "section": "runtime.setup",
+          "sectionTitle": "Settings",
+          "id": "workspaceBackground",
+          "label": "Workspace",
+          "kind": "select",
+          "value": "Dots\u25bc",
+          "help": null
+        }
+      },
+      {
+        "path": "room.vanishing.editors.length",
+        "orig": 1,
+        "rebuilt": 2
+      },
+      {
+        "path": "room.vanishing.editors[0]",
+        "orig": "Edit Vanishing point value = 0.00, 0.00",
+        "rebuilt": "Edit Vanishing point X value = 0.00"
+      },
+      {
+        "path": "room.vanishing.locks.length",
+        "orig": 0,
+        "rebuilt": 2
+      },
+      {
+        "path": "runtime.settingsTransfer.buttons[0]",
+        "orig": "Export Settings",
+        "rebuilt": "Import Settings"
+      },
+      {
+        "path": "runtime.settingsTransfer.buttons[1]",
+        "orig": "Import Settings",
+        "rebuilt": "Export Settings"
+      },
+      {
+        "path": "runtime.settingsTransfer.section",
+        "orig": "runtime.setup",
+        "rebuilt": "runtime.defaults"
+      }
+    ],
+    "exportButtons": {
+      "orig": [],
+      "rebuilt": []
+    },
+    "toolbarButtons": {
+      "orig": [
+        "Undo",
+        "Redo",
+        "Zoom out",
+        "Zoom in",
+        "Light theme",
+        "Center canvas"
+      ],
+      "rebuilt": [
+        "Undo",
+        "Redo",
+        "Zoom out",
+        "Zoom in",
+        "Light theme",
+        "Center canvas"
+      ]
+    },
+    "panelHeaderButtons": {
+      "orig": [
+        "Reset controls",
+        "Collapse controls"
+      ],
+      "rebuilt": [
+        "Reset controls",
+        "Collapse controls"
+      ]
+    },
+    "motionOffDifferences": [
+      {
+        "path": "canvas.aspectRatio.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.infinity.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.size.height.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.size.width.sectionTitle",
+        "orig": null,
+        "rebuilt": "Settings"
+      },
+      {
+        "path": "canvas.workspaceBackground",
+        "orig": "<absent>",
+        "rebuilt": {
+          "section": "runtime.setup",
+          "sectionTitle": "Settings",
+          "id": "workspaceBackground",
+          "label": "Workspace",
+          "kind": "select",
+          "value": "Dots\u25bc",
+          "help": null
+        }
+      },
+      {
+        "path": "room.vanishing.editors.length",
+        "orig": 1,
+        "rebuilt": 2
+      },
+      {
+        "path": "room.vanishing.editors[0]",
+        "orig": "Edit Vanishing point value = 0.60, -0.40",
+        "rebuilt": "Edit Vanishing point X value = 0.60"
+      },
+      {
+        "path": "room.vanishing.locks.length",
+        "orig": 0,
+        "rebuilt": 2
+      },
+      {
+        "path": "runtime.settingsTransfer.buttons[0]",
+        "orig": "Export Settings",
+        "rebuilt": "Import Settings"
+      },
+      {
+        "path": "runtime.settingsTransfer.buttons[1]",
+        "orig": "Import Settings",
+        "rebuilt": "Export Settings"
+      },
+      {
+        "path": "runtime.settingsTransfer.section",
+        "orig": "runtime.setup",
+        "rebuilt": "runtime.defaults"
+      }
+    ],
+    "motionOffVisibleTargets": {
+      "orig": [
+        "runtime.settingsTransfer",
+        "canvas.infinity",
+        "canvas.aspectRatio",
+        "canvas.size.width",
+        "canvas.size.height",
+        "room.depth",
+        "room.vanishing",
+        "room.wallFill",
+        "room.wallBorder.colorOpacity",
+        "room.wallBorder.width",
+        "room.innerGrid.enabled",
+        "room.innerGrid.depth",
+        "room.innerGrid.falloff",
+        "room.innerGrid.opacity",
+        "composition.firstRowScale",
+        "composition.secondRowScale",
+        "composition.lineGap",
+        "composition.buttonGap",
+        "grid.columns",
+        "grid.rows",
+        "grid.depthDivisions",
+        "grid.color",
+        "grid.opacity",
+        "grid.thickness",
+        "fineGrid.enabled",
+        "tiles.perSurface",
+        "tiles.fog",
+        "tiles.images",
+        "motion.enabled"
+      ],
+      "rebuilt": [
+        "runtime.settingsTransfer",
+        "canvas.infinity",
+        "canvas.workspaceBackground",
+        "canvas.aspectRatio",
+        "canvas.size.width",
+        "canvas.size.height",
+        "room.depth",
+        "room.vanishing",
+        "room.wallFill",
+        "room.wallBorder.colorOpacity",
+        "room.wallBorder.width",
+        "room.innerGrid.enabled",
+        "room.innerGrid.depth",
+        "room.innerGrid.falloff",
+        "room.innerGrid.opacity",
+        "composition.firstRowScale",
+        "composition.secondRowScale",
+        "composition.lineGap",
+        "composition.buttonGap",
+        "grid.columns",
+        "grid.rows",
+        "grid.depthDivisions",
+        "grid.color",
+        "grid.opacity",
+        "grid.thickness",
+        "fineGrid.enabled",
+        "tiles.perSurface",
+        "tiles.fog",
+        "tiles.images",
+        "motion.enabled"
+      ]
+    }
+  }
+}

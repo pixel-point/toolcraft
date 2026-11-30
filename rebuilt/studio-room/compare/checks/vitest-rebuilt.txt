@@ -1,0 +1,25 @@
+# fresh assembly (assemble.sh + npm install): vitest run src
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 105 passed | 9 skipped (117)
+      Tests  4 failed | 723 passed | 9 skipped (736)
+suites 227 tests total 736 passed 723 failed 4 pending 9 todo 0
+FILE src/app/app-acceptance.base-coverage.test.ts failed 
+  ✗ Toolcraft starter base acceptance coverage requires acceptance coverage for every visible schema control 
+       AssertionError: expected [ Array(1) ] to deeply equal []
+  ✗ Toolcraft starter base acceptance coverage requires generated product apps to publish a control section inventory 
+       AssertionError: expected [ Array(1) ] to deeply equal []
+FILE src/app/app-acceptance.product-worklog.test.ts failed 
+  ✗ Toolcraft product worklog requires product apps to replace the starter worklog with decision evidence 
+       AssertionError: expected [ …(45) ] to deeply equal []
+FILE src/app/app-schema.test.ts failed 
+  ✗ Recraft Studio Room schema declares the controlled DOM preview inventory and bounded workload 
+       AssertionError: expected [ …(9) ] to have a length of 10 but got 9
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/app-schema.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/feedback-canvas-lifecycle.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-contract.test.ts : 1 VGPU contract fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-generation-attribute.test.ts : 1 VGPU generation reader fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-operation.test.ts : 1 VGPU operation fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-performance.test.ts : 1 VGPU performance fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-settlement.test.ts : 1 VGPU settlement fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback.node.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback.test.ts : 1 VGPU fixture source is inert before product installation

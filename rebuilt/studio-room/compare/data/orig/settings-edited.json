@@ -1,0 +1,73 @@
+{
+  "appId": "studio-room",
+  "canvas": {
+    "aspectRatio": {
+      "height": 9,
+      "mode": "preset",
+      "value": "16:9",
+      "width": 16
+    },
+    "mode": "finite",
+    "size": {
+      "height": 1080,
+      "unit": "px",
+      "width": 1920
+    }
+  },
+  "exportedAt": "2026-11-30T11:19:10.423Z",
+  "source": "toolcraft-settings",
+  "timeline": {
+    "currentTimeSeconds": 0,
+    "durationSeconds": 8,
+    "expanded": false,
+    "isLooping": true,
+    "isPlaying": false
+  },
+  "values": {
+    "room.depth": 0.62,
+    "room.vanishing": {
+      "x": 0.6,
+      "y": -0.4
+    },
+    "room.wallFill": "#123456",
+    "room.wallBorder.colorOpacity": {
+      "hex": "#FF0000",
+      "opacity": 80
+    },
+    "room.wallBorder.width": 6,
+    "room.innerGrid.enabled": true,
+    "room.innerGrid.depth": 45,
+    "room.innerGrid.falloff": 0.8,
+    "room.innerGrid.opacity": 90,
+    "composition.firstRowScale": 70,
+    "composition.secondRowScale": 135,
+    "composition.lineGap": 30,
+    "composition.buttonGap": 90,
+    "grid.columns": 12,
+    "grid.rows": 6,
+    "grid.depthDivisions": 6,
+    "grid.color": "#D93674",
+    "grid.opacity": 80,
+    "grid.thickness": 2.5,
+    "fineGrid.enabled": false,
+    "fineGrid.subdivision": 5,
+    "fineGrid.color": "#0055FF",
+    "fineGrid.opacity": 45,
+    "fineGrid.thickness": 1.2,
+    "tiles.perSurface": 4,
+    "tiles.interval": 1.4,
+    "tiles.shuffleStyle": "swap",
+    "tiles.develop": 0.25,
+    "tiles.hoverLift": 0.25,
+    "tiles.fog": 0.6,
+    "motion.enabled": true,
+    "motion.parallax": 100,
+    "motion.smoothness": 0.5,
+    "motion.scrollNudge": 0.35,
+    "trail.enabled": true,
+    "trail.amount": 2,
+    "trail.strength": 40,
+    "trail.fade": 0.7
+  },
+  "version": 2
+}

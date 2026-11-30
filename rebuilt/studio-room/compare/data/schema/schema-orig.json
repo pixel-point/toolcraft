@@ -1,0 +1,1268 @@
+{
+  "identity": {
+    "id": "studio-room",
+    "title": "Recraft Studio Room"
+  },
+  "canvas": {
+    "enabled": true,
+    "size": {
+      "height": 1080,
+      "unit": "px",
+      "width": 1920
+    },
+    "sizing": {
+      "mode": "editable-output"
+    },
+    "draggable": true,
+    "renderScale": {
+      "defaultValue": 2,
+      "max": 2,
+      "min": 1,
+      "step": 0.25,
+      "enabled": false
+    },
+    "sizeSource": "app",
+    "upload": false
+  },
+  "toolbar": {
+    "history": true,
+    "radar": true,
+    "theme": true,
+    "zoom": true
+  },
+  "persistence": {
+    "additionalValueTargets": [
+      "studioRoom.wallFillDefaultRevision"
+    ],
+    "include": [
+      "canvas",
+      "media",
+      "panels",
+      "values"
+    ],
+    "key": "toolcraft:studio-room:state:v2",
+    "storage": "localStorage",
+    "version": 2
+  },
+  "settingsTransfer": {
+    "additionalValueTargets": [],
+    "appId": "studio-room",
+    "enabled": true,
+    "fileName": "studio-room-settings.json",
+    "mode": "auto"
+  },
+  "panels": {
+    "controlsTitle": "Controls",
+    "layers": null,
+    "timeline": null
+  },
+  "export": {
+    "png": {
+      "background": "include"
+    }
+  },
+  "modulePlan": null,
+  "assembly": {
+    "capabilities": [
+      "canvas.editableSize",
+      "canvas.infinity",
+      "canvas.draggable",
+      "panels.draggable",
+      "panels.snap",
+      "panels.doubleClickReset",
+      "controls.panel",
+      "controls.defaults",
+      "history.undoRedo",
+      "toolbar.history",
+      "toolbar.radar",
+      "toolbar.theme",
+      "toolbar.zoom"
+    ],
+    "commands": [
+      "canvas.setSize",
+      "canvas.panBy",
+      "canvas.setOffset",
+      "canvas.setViewport",
+      "media.delete",
+      "media.import",
+      "media.importBatch",
+      "media.reorder",
+      "media.transform",
+      "panels.setOffset",
+      "panels.setHidden",
+      "panels.update",
+      "panels.resetOffset",
+      "controls.apply",
+      "controls.reset",
+      "controls.resetTargets",
+      "controls.setValue",
+      "panels.setSectionCollapsed",
+      "history.redo",
+      "history.undo",
+      "canvas.center",
+      "canvas.zoomIn",
+      "canvas.zoomOut",
+      "canvas.zoomReset"
+    ],
+    "components": [
+      "canvas",
+      "controlsPanel",
+      "toolbar"
+    ]
+  },
+  "mediaDefaultAssets": [
+    {
+      "assetKind": "image",
+      "dataUrl": "<64275 chars>",
+      "fileName": "studio-room-01.webp",
+      "id": "default-studio-room-01",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<80035 chars>",
+      "fileName": "studio-room-02.webp",
+      "id": "default-studio-room-02",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<140471 chars>",
+      "fileName": "studio-room-03.webp",
+      "id": "default-studio-room-03",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<103703 chars>",
+      "fileName": "studio-room-04.webp",
+      "id": "default-studio-room-04",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<116887 chars>",
+      "fileName": "studio-room-05.webp",
+      "id": "default-studio-room-05",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<222735 chars>",
+      "fileName": "studio-room-06.webp",
+      "id": "default-studio-room-06",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<92615 chars>",
+      "fileName": "studio-room-07.webp",
+      "id": "default-studio-room-07",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<99767 chars>",
+      "fileName": "studio-room-08.webp",
+      "id": "default-studio-room-08",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<117135 chars>",
+      "fileName": "studio-room-09.webp",
+      "id": "default-studio-room-09",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<65283 chars>",
+      "fileName": "studio-room-10.webp",
+      "id": "default-studio-room-10",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<135351 chars>",
+      "fileName": "studio-room-11.webp",
+      "id": "default-studio-room-11",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<120215 chars>",
+      "fileName": "studio-room-12.webp",
+      "id": "default-studio-room-12",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<85443 chars>",
+      "fileName": "studio-room-13.webp",
+      "id": "default-studio-room-13",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<37279 chars>",
+      "fileName": "studio-room-14.webp",
+      "id": "default-studio-room-14",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<41551 chars>",
+      "fileName": "studio-room-15.webp",
+      "id": "default-studio-room-15",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<76959 chars>",
+      "fileName": "studio-room-16.webp",
+      "id": "default-studio-room-16",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<125147 chars>",
+      "fileName": "studio-room-17.webp",
+      "id": "default-studio-room-17",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<119363 chars>",
+      "fileName": "studio-room-18.webp",
+      "id": "default-studio-room-18",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<74483 chars>",
+      "fileName": "studio-room-19.webp",
+      "id": "default-studio-room-19",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<65555 chars>",
+      "fileName": "studio-room-20.webp",
+      "id": "default-studio-room-20",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<36127 chars>",
+      "fileName": "studio-room-21.webp",
+      "id": "default-studio-room-21",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<22051 chars>",
+      "fileName": "studio-room-22.webp",
+      "id": "default-studio-room-22",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<65175 chars>",
+      "fileName": "studio-room-23.webp",
+      "id": "default-studio-room-23",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    },
+    {
+      "assetKind": "image",
+      "dataUrl": "<90987 chars>",
+      "fileName": "studio-room-24.webp",
+      "id": "default-studio-room-24",
+      "mimeType": "image/webp",
+      "sourceTarget": "tiles.images"
+    }
+  ],
+  "compositionKeys": [
+    "canvasContent",
+    "renderDefaultCanvasMedia",
+    "sceneBoundsProvider",
+    "schema"
+  ],
+  "compositionFlags": {
+    "renderDefaultCanvasMedia": false,
+    "hasSceneBoundsProvider": true,
+    "hasExportRenderer": false,
+    "hasOnPanelAction": false,
+    "hasPipelineRegistration": false,
+    "modelPresentation": null,
+    "sceneBoundsAt1920x1080": [
+      {
+        "height": 1080,
+        "width": 1920,
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "runtime.setup",
+      "layout": "standalone",
+      "layoutGroups": [
+        {
+          "columns": 2,
+          "controls": [
+            "canvasWidth",
+            "canvasHeight"
+          ],
+          "layout": "inline"
+        }
+      ],
+      "title": "Setup",
+      "controls": {
+        "settingsTransfer": {
+          "label": false,
+          "target": "runtime.settingsTransfer",
+          "type": "settingsTransfer",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "infinityCanvas": {
+          "defaultValue": false,
+          "label": "Infinity canvas",
+          "orderRole": "input",
+          "target": "canvas.infinity",
+          "type": "switch",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "canvasAspectRatio": {
+          "defaultValue": {
+            "height": 9,
+            "mode": "preset",
+            "value": "16:9",
+            "width": 16
+          },
+          "label": "Aspect ratio",
+          "orderRole": "input",
+          "performanceReason": "Aspect ratio changes output dimensions and renderer workload.",
+          "performanceRole": "workload",
+          "target": "canvas.aspectRatio",
+          "type": "aspectRatio",
+          "applicability": {
+            "all": [
+              {
+                "equals": false,
+                "target": "canvas.infinity"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "canvasWidth": {
+          "defaultValue": 1920,
+          "label": "Canvas width",
+          "orderRole": "input",
+          "performanceReason": "Canvas width changes output dimensions and renderer workload.",
+          "performanceRole": "workload",
+          "target": "canvas.size.width",
+          "type": "text",
+          "applicability": {
+            "all": [
+              {
+                "equals": false,
+                "target": "canvas.infinity"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "canvasHeight": {
+          "defaultValue": 1080,
+          "label": "Canvas height",
+          "orderRole": "input",
+          "performanceReason": "Canvas height changes output dimensions and renderer workload.",
+          "performanceRole": "workload",
+          "target": "canvas.size.height",
+          "type": "text",
+          "applicability": {
+            "all": [
+              {
+                "equals": false,
+                "target": "canvas.infinity"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "room",
+      "layout": "standalone",
+      "title": "Room",
+      "controls": {
+        "depth": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.3,
+          "label": "Depth",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "room.depth",
+          "type": "slider",
+          "variant": "continuous",
+          "orderRole": "primary",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "vanishing": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "coordinateMode": "screen",
+          "defaultValue": {
+            "x": 0,
+            "y": 0
+          },
+          "description": "Offsets the vanishing point while all room surfaces stay aligned.",
+          "label": "Vanishing point",
+          "target": "room.vanishing",
+          "type": "vector",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "wallFill": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": "#F0F4E2",
+          "label": "Wall fill",
+          "target": "room.wallFill",
+          "type": "color",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "borderColor": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": {
+            "hex": "#6F7946",
+            "opacity": 34
+          },
+          "label": "Border color",
+          "orderRole": "color",
+          "target": "room.wallBorder.colorOpacity",
+          "type": "colorOpacity",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "borderWidth": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 1.3,
+          "label": "Border width",
+          "max": 12,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.5,
+          "target": "room.wallBorder.width",
+          "type": "slider",
+          "unit": "px",
+          "variant": "continuous",
+          "orderRole": "strength",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "inner-grid",
+      "layout": "standalone",
+      "title": "Inner Grid",
+      "controls": {
+        "enabled": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": false,
+          "label": "Active",
+          "target": "room.innerGrid.enabled",
+          "type": "switch",
+          "description": "Inherits the Main Grid color, thickness, columns, and rows inside the panel; the Fine Grid is not continued.",
+          "orderRole": "mode",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "depth": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 22,
+          "label": "Depth",
+          "max": 60,
+          "min": 5,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "room.innerGrid.depth",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "description": "Measures the continuation's reach inward from the panel edges as a percentage of the panel's smaller side.",
+          "orderRole": "strength",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "room.innerGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "falloff": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 1.6,
+          "label": "Falloff",
+          "max": 4,
+          "min": 0.5,
+          "sliderValueKind": "continuous",
+          "step": 0.1,
+          "target": "room.innerGrid.falloff",
+          "type": "slider",
+          "variant": "continuous",
+          "description": "Shapes how the inherited Main Grid continuation softens from all four panel edges.",
+          "orderRole": "strength",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "room.innerGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "opacity": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 40,
+          "label": "Opacity",
+          "max": 100,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "room.innerGrid.opacity",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "description": "Dims only the inherited Main Grid continuation layer without affecting either outer grid.",
+          "orderRole": "strength",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "room.innerGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "center-composition",
+      "title": "Center Composition",
+      "controls": {
+        "firstRowScale": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 100,
+          "label": "First row scale",
+          "max": 150,
+          "min": 50,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "composition.firstRowScale",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "secondRowScale": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 100,
+          "label": "Second row scale",
+          "max": 150,
+          "min": 50,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "composition.secondRowScale",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "lineGap": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": -12,
+          "label": "Line gap",
+          "max": 80,
+          "min": -40,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "composition.lineGap",
+          "type": "slider",
+          "unit": "px",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "buttonGap": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 6,
+          "label": "Button gap",
+          "max": 160,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "composition.buttonGap",
+          "type": "slider",
+          "unit": "px",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "main-grid",
+      "title": "Main Grid",
+      "controls": {
+        "columns": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 8,
+          "label": "Columns",
+          "max": 16,
+          "min": 4,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "grid.columns",
+          "type": "slider",
+          "unit": "cols",
+          "variant": "discrete",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          },
+          "markerCount": 13
+        },
+        "rows": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 4,
+          "label": "Rows",
+          "max": 8,
+          "min": 2,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "grid.rows",
+          "type": "slider",
+          "unit": "rows",
+          "variant": "discrete",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          },
+          "markerCount": 7
+        },
+        "depthDivisions": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 4,
+          "label": "Depth divisions",
+          "max": 8,
+          "min": 2,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "grid.depthDivisions",
+          "type": "slider",
+          "variant": "discrete",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          },
+          "markerCount": 7
+        },
+        "color": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": "#6F7946",
+          "label": "Color",
+          "target": "grid.color",
+          "type": "color",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "opacity": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 34,
+          "label": "Opacity",
+          "max": 100,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "grid.opacity",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "thickness": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 1.3,
+          "label": "Thickness",
+          "max": 4,
+          "min": 0.5,
+          "sliderValueKind": "continuous",
+          "step": 0.1,
+          "target": "grid.thickness",
+          "type": "slider",
+          "unit": "px",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "fine-grid",
+      "title": "Fine Grid",
+      "controls": {
+        "enabled": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": true,
+          "label": "Visible",
+          "target": "fineGrid.enabled",
+          "type": "switch",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "subdivision": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 3,
+          "label": "Subdivision",
+          "max": 6,
+          "min": 2,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "fineGrid.subdivision",
+          "type": "slider",
+          "variant": "discrete",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "fineGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          },
+          "markerCount": 5
+        },
+        "color": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": "#6F7946",
+          "label": "Color",
+          "target": "fineGrid.color",
+          "type": "color",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "fineGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "opacity": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 12,
+          "label": "Opacity",
+          "max": 100,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "fineGrid.opacity",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "fineGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "thickness": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.5,
+          "label": "Thickness",
+          "max": 2,
+          "min": 0.5,
+          "sliderValueKind": "continuous",
+          "step": 0.1,
+          "target": "fineGrid.thickness",
+          "type": "slider",
+          "unit": "px",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "fineGrid.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "tiles",
+      "title": "Tiles",
+      "controls": {
+        "perSurface": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 2,
+          "label": "Per surface",
+          "max": 6,
+          "min": 1,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "tiles.perSurface",
+          "type": "slider",
+          "variant": "discrete",
+          "description": "Tiles never share edges, so high densities may place fewer when the grid is small.",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          },
+          "markerCount": 6
+        },
+        "interval": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 1.4,
+          "label": "Interval",
+          "max": 5,
+          "min": 0.4,
+          "sliderValueKind": "continuous",
+          "step": 0.1,
+          "target": "tiles.interval",
+          "type": "slider",
+          "unit": "s",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "shuffleStyle": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": "swap",
+          "label": "Shuffle style",
+          "options": [
+            {
+              "label": "Swap",
+              "value": "swap"
+            },
+            {
+              "label": "Slide",
+              "value": "slide"
+            }
+          ],
+          "target": "tiles.shuffleStyle",
+          "type": "segmented",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "develop": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.25,
+          "label": "Develop",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "tiles.develop",
+          "type": "slider",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "hoverLift": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.25,
+          "label": "Hover lift",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "tiles.hoverLift",
+          "type": "slider",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "fog": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0,
+          "label": "Fog",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "tiles.fog",
+          "type": "slider",
+          "variant": "continuous",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "tile-images",
+      "title": "Tile Images",
+      "controls": {
+        "images": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "assetKind": "image",
+          "label": "Images",
+          "multiple": true,
+          "target": "tiles.images",
+          "type": "fileDrop",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "motion",
+      "title": "Motion",
+      "controls": {
+        "enabled": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": true,
+          "label": "Active",
+          "target": "motion.enabled",
+          "type": "switch",
+          "applicability": {
+            "mode": "always",
+            "origin": "explicit"
+          }
+        },
+        "parallax": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 100,
+          "label": "Parallax",
+          "max": 150,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "motion.parallax",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "smoothness": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.5,
+          "label": "Smoothness",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "motion.smoothness",
+          "type": "slider",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "scrollNudge": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.35,
+          "label": "Scroll nudge",
+          "max": 1,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 0.01,
+          "target": "motion.scrollNudge",
+          "type": "slider",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        }
+      }
+    },
+    {
+      "id": "depth-trail",
+      "title": "Depth Trail",
+      "controls": {
+        "enabled": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": true,
+          "label": "Active",
+          "target": "trail.enabled",
+          "type": "switch",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "amount": {
+          "performanceReason": "This value changes the amount of room geometry or media processed by the preview.",
+          "performanceRole": "workload",
+          "defaultValue": 2,
+          "label": "Amount",
+          "max": 3,
+          "min": 1,
+          "sliderValueKind": "discrete",
+          "step": 1,
+          "target": "trail.amount",
+          "type": "slider",
+          "variant": "discrete",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              },
+              {
+                "equals": true,
+                "target": "trail.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          },
+          "markerCount": 3
+        },
+        "strength": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 40,
+          "label": "Strength",
+          "max": 100,
+          "min": 0,
+          "sliderValueKind": "continuous",
+          "step": 1,
+          "target": "trail.strength",
+          "type": "slider",
+          "unit": "%",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              },
+              {
+                "equals": true,
+                "target": "trail.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        },
+        "fade": {
+          "performanceReason": "The website-owned Studio Room preview must update live while this value changes.",
+          "performanceRole": "responsiveness",
+          "defaultValue": 0.7,
+          "label": "Fade",
+          "max": 2,
+          "min": 0.2,
+          "sliderValueKind": "continuous",
+          "step": 0.1,
+          "target": "trail.fade",
+          "type": "slider",
+          "unit": "s",
+          "variant": "continuous",
+          "applicability": {
+            "all": [
+              {
+                "equals": true,
+                "target": "motion.enabled"
+              },
+              {
+                "equals": true,
+                "target": "trail.enabled"
+              }
+            ],
+            "mode": "conditional",
+            "origin": "explicit"
+          }
+        }
+      }
+    }
+  ]
+}

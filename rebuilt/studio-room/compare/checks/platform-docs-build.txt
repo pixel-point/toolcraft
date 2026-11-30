@@ -1,0 +1,35 @@
+# fresh assembly: node scripts/check-toolcraft-integrity.mjs --platform-only
+Toolcraft integrity check passed (877 files).
+exit=0
+
+# fresh assembly: node scripts/check-toolcraft-docs.mjs
+Toolcraft local docs check passed.
+exit=0
+
+# fresh assembly: npx vite build (tail)
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2            18.99 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2     25.96 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2            48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2        85.06 kB
+dist/assets/model-import.worker.bundle-DetbR0hV.js         1,254.90 kB
+dist/assets/index-DKZ05nux.css                                 0.70 kB │ gzip:     0.38 kB
+dist/assets/pre-footer-room-J45FBEEm.css                       1.52 kB │ gzip:     0.63 kB
+dist/assets/app-bootstrap-Cd3KUjiD.css                       435.63 kB │ gzip:    49.92 kB
+dist/assets/index-wc6ecOrp.js                                  4.40 kB │ gzip:     2.00 kB
+dist/assets/orientation-gizmo-layer-Bubregwo.js                6.48 kB │ gzip:     2.64 kB
+dist/assets/pre-footer-room-D8Z7-xaP.js                       27.40 kB │ gzip:    10.09 kB
+dist/assets/three-model-render-adapter-B_o6wfWx.js           351.33 kB │ gzip:    85.83 kB
+dist/assets/src-DIcGNelf.js                                  637.74 kB │ gzip:   160.37 kB
+dist/assets/app-bootstrap-tAUBPvX1.js                      4,632.18 kB │ gzip: 2,316.51 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.75s
+exit=0
+
+# fresh assembly: npm install
+added 155 packages in 7s
+install exit=0

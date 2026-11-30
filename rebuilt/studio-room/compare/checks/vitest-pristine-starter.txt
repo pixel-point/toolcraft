@@ -1,0 +1,13 @@
+# pristine starter (npm install): vitest run src
+ Test Files  103 passed | 9 skipped (112)
+      Tests  711 passed | 9 skipped (720)
+suites 217 tests total 720 passed 711 failed 0 pending 9 todo 0
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/app-schema.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/feedback-canvas-lifecycle.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-contract.test.ts : 1 VGPU contract fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-generation-attribute.test.ts : 1 VGPU generation reader fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-operation.test.ts : 1 VGPU operation fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-performance.test.ts : 1 VGPU performance fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback-settlement.test.ts : 1 VGPU settlement fixture source is inert before installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback.node.test.ts : 1 VGPU fixture source is inert before product installation
+SKIPPED in e2e/fixtures/vgpu-physical-feedback/src/app/vgpu-physical-feedback.test.ts : 1 VGPU fixture source is inert before product installation

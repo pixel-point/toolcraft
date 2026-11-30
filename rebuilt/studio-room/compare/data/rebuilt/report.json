@@ -1,0 +1,3951 @@
+{
+  "errors": {
+    "static": [
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)",
+      "console.error: Could not import Toolcraft settings. Error: Invalid Toolcraft settings payload.\n    at P3e (http://127.0.0.1:4303/assets/app-bootstrap-tAUBPvX1.js:27:210257)"
+    ],
+    "canvas": [],
+    "interaction": []
+  },
+  "side": "rebuilt",
+  "steps": {
+    "ready": true,
+    "document": {
+      "appTitleMeta": "Toolcraft",
+      "localStorageKeys": [
+        "appearance.theme.v1",
+        "toolcraft:toolcraft:state:v2"
+      ],
+      "title": "Toolcraft"
+    },
+    "panelDefaults": {
+      "exportButtons": [],
+      "panelHeaderButtons": [
+        "Reset controls",
+        "Collapse controls"
+      ],
+      "sections": [
+        {
+          "collapsed": null,
+          "collapsible": false,
+          "controls": [
+            {
+              "id": "settingsTransfer",
+              "label": null,
+              "target": "runtime.settingsTransfer",
+              "buttons": [
+                "Import Settings",
+                "Export Settings"
+              ],
+              "kind": "actions",
+              "help": null
+            }
+          ],
+          "id": "runtime.defaults",
+          "resettable": false,
+          "title": null
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "infinityCanvas",
+              "label": "Infinity canvas",
+              "target": "canvas.infinity",
+              "kind": "switch",
+              "value": false,
+              "help": null
+            },
+            {
+              "id": "workspaceBackground",
+              "label": "Workspace",
+              "target": "canvas.workspaceBackground",
+              "kind": "select",
+              "value": "Dots▼",
+              "help": null
+            },
+            {
+              "id": "canvasAspectRatio",
+              "label": "Aspect ratio",
+              "target": "canvas.aspectRatio",
+              "kind": "select",
+              "value": "16:9▼",
+              "help": null
+            },
+            {
+              "id": "canvasWidth",
+              "label": "Canvas width",
+              "target": "canvas.size.width",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1920"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "canvasHeight",
+              "label": "Canvas height",
+              "target": "canvas.size.height",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1080"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            }
+          ],
+          "id": "runtime.setup",
+          "resettable": true,
+          "title": "Settings"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "depth",
+              "label": "Depth",
+              "target": "room.depth",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.3,
+              "valueText": "0.3",
+              "help": null
+            },
+            {
+              "id": "vanishing",
+              "label": "Vanishing point",
+              "target": "room.vanishing",
+              "coordinateMode": "screen",
+              "editors": [
+                "Edit Vanishing point X value = 0.00",
+                "Edit Vanishing point Y value = 0.00"
+              ],
+              "kind": "vector",
+              "locks": [
+                "Lock Vanishing point X axis",
+                "Lock Vanishing point Y axis"
+              ],
+              "help": "Vanishing point help"
+            },
+            {
+              "id": "wallFill",
+              "label": "Wall fill",
+              "target": "room.wallFill",
+              "inputs": [
+                {
+                  "name": "Wall fill hex",
+                  "value": "#F0F4E2"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "borderColor",
+              "label": "Border color",
+              "target": "room.wallBorder.colorOpacity",
+              "inputs": [
+                {
+                  "name": "Border color hex",
+                  "value": "#6F7946"
+                },
+                {
+                  "name": "Border color opacity",
+                  "value": "34"
+                }
+              ],
+              "kind": "colorOpacity",
+              "unitText": "%",
+              "help": null
+            },
+            {
+              "id": "borderWidth",
+              "label": "Border width",
+              "target": "room.wallBorder.width",
+              "kind": "slider",
+              "max": 12,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.5,
+              "value": 1.3,
+              "valueText": "1.3px",
+              "help": null
+            }
+          ],
+          "id": "room",
+          "resettable": true,
+          "title": "Room"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "room.innerGrid.enabled",
+              "kind": "switch",
+              "value": false,
+              "help": "Active help"
+            }
+          ],
+          "id": "inner-grid",
+          "resettable": true,
+          "title": "Inner Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "firstRowScale",
+              "label": "First row scale",
+              "target": "composition.firstRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "secondRowScale",
+              "label": "Second row scale",
+              "target": "composition.secondRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "lineGap",
+              "label": "Line gap",
+              "target": "composition.lineGap",
+              "kind": "slider",
+              "max": 80,
+              "min": -40,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": -12,
+              "valueText": "-12px",
+              "help": null
+            },
+            {
+              "id": "buttonGap",
+              "label": "Button gap",
+              "target": "composition.buttonGap",
+              "kind": "slider",
+              "max": 160,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 6,
+              "valueText": "6px",
+              "help": null
+            }
+          ],
+          "id": "center-composition",
+          "resettable": true,
+          "title": "Center Composition"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "columns",
+              "label": "Columns",
+              "target": "grid.columns",
+              "kind": "slider",
+              "max": 16,
+              "min": 4,
+              "sliderVariant": "discrete",
+              "step": 0.012,
+              "value": 8,
+              "valueText": "8 cols",
+              "help": null
+            },
+            {
+              "id": "rows",
+              "label": "Rows",
+              "target": "grid.rows",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 4,
+              "valueText": "4 rows",
+              "help": null
+            },
+            {
+              "id": "depthDivisions",
+              "label": "Depth divisions",
+              "target": "grid.depthDivisions",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 4,
+              "valueText": "4",
+              "help": null
+            },
+            {
+              "id": "color",
+              "label": "Color",
+              "target": "grid.color",
+              "inputs": [
+                {
+                  "name": "Color hex",
+                  "value": "#6F7946"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "grid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 34,
+              "valueText": "34%",
+              "help": null
+            },
+            {
+              "id": "thickness",
+              "label": "Thickness",
+              "target": "grid.thickness",
+              "kind": "slider",
+              "max": 4,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 1.3,
+              "valueText": "1.3px",
+              "help": null
+            }
+          ],
+          "id": "main-grid",
+          "resettable": true,
+          "title": "Main Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Visible",
+              "target": "fineGrid.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "subdivision",
+              "label": "Subdivision",
+              "target": "fineGrid.subdivision",
+              "kind": "slider",
+              "max": 6,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.004,
+              "value": 3,
+              "valueText": "3",
+              "help": null
+            },
+            {
+              "id": "color",
+              "label": "Color",
+              "target": "fineGrid.color",
+              "inputs": [
+                {
+                  "name": "Color hex",
+                  "value": "#6F7946"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "fineGrid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 12,
+              "valueText": "12%",
+              "help": null
+            },
+            {
+              "id": "thickness",
+              "label": "Thickness",
+              "target": "fineGrid.thickness",
+              "kind": "slider",
+              "max": 2,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.5,
+              "valueText": "0.5px",
+              "help": null
+            }
+          ],
+          "id": "fine-grid",
+          "resettable": true,
+          "title": "Fine Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "perSurface",
+              "label": "Per surface",
+              "target": "tiles.perSurface",
+              "kind": "slider",
+              "max": 6,
+              "min": 1,
+              "sliderVariant": "discrete",
+              "step": 0.005,
+              "value": 2,
+              "valueText": "2",
+              "help": "Per surface help"
+            },
+            {
+              "id": "interval",
+              "label": "Interval",
+              "target": "tiles.interval",
+              "kind": "slider",
+              "max": 5,
+              "min": 0.4,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 1.4,
+              "valueText": "1.4s",
+              "help": null
+            },
+            {
+              "id": "shuffleStyle",
+              "label": "Shuffle style",
+              "target": "tiles.shuffleStyle",
+              "kind": "segmented",
+              "options": [
+                "Swap",
+                "Slide"
+              ],
+              "value": "Swap",
+              "help": null
+            },
+            {
+              "id": "develop",
+              "label": "Develop",
+              "target": "tiles.develop",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.25,
+              "valueText": "0.25",
+              "help": null
+            },
+            {
+              "id": "hoverLift",
+              "label": "Hover lift",
+              "target": "tiles.hoverLift",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.25,
+              "valueText": "0.25",
+              "help": null
+            },
+            {
+              "id": "fog",
+              "label": "Fog",
+              "target": "tiles.fog",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0,
+              "valueText": "0",
+              "help": null
+            }
+          ],
+          "id": "tiles",
+          "resettable": true,
+          "title": "Tiles"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "images",
+              "label": null,
+              "target": "tiles.images",
+              "buttons": [
+                "Add image files"
+              ],
+              "kind": "fileDrop",
+              "thumbnails": 24,
+              "help": null
+            }
+          ],
+          "id": "tile-images",
+          "resettable": true,
+          "title": "Tile Images"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "motion.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "parallax",
+              "label": "Parallax",
+              "target": "motion.parallax",
+              "kind": "slider",
+              "max": 150,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "smoothness",
+              "label": "Smoothness",
+              "target": "motion.smoothness",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.5,
+              "valueText": "0.5",
+              "help": null
+            },
+            {
+              "id": "scrollNudge",
+              "label": "Scroll nudge",
+              "target": "motion.scrollNudge",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.35,
+              "valueText": "0.35",
+              "help": null
+            }
+          ],
+          "id": "motion",
+          "resettable": true,
+          "title": "Motion"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "trail.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "amount",
+              "label": "Amount",
+              "target": "trail.amount",
+              "kind": "slider",
+              "max": 3,
+              "min": 1,
+              "sliderVariant": "discrete",
+              "step": 0.002,
+              "value": 2,
+              "valueText": "2",
+              "help": null
+            },
+            {
+              "id": "strength",
+              "label": "Strength",
+              "target": "trail.strength",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 40,
+              "valueText": "40%",
+              "help": null
+            },
+            {
+              "id": "fade",
+              "label": "Fade",
+              "target": "trail.fade",
+              "kind": "slider",
+              "max": 2,
+              "min": 0.2,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.7,
+              "valueText": "0.7s",
+              "help": null
+            }
+          ],
+          "id": "depth-trail",
+          "resettable": true,
+          "title": "Depth Trail"
+        }
+      ],
+      "toolbarButtons": [
+        "Undo",
+        "Redo",
+        "Zoom out",
+        "Zoom in",
+        "Light theme",
+        "Center canvas"
+      ]
+    },
+    "runtimeOwnedPresence": {
+      "backgroundColorControl": false,
+      "backgroundSwitch": false,
+      "canvasElements": 0,
+      "imageExportSection": false,
+      "lockRotationSwitch": false,
+      "renderScale": false,
+      "saveStateAsDefault": false,
+      "timelineSwitch": false,
+      "videoExportSection": false
+    },
+    "valuesDefaults": {
+      "room.depth": 0.3,
+      "room.vanishing": "Vanishing point0.000.00",
+      "room.wallFill": "#F0F4E2",
+      "room.wallBorder.colorOpacity": "#6F7946",
+      "room.wallBorder.width": 1.3,
+      "room.innerGrid.enabled": false,
+      "room.innerGrid.depth": "<absent>",
+      "room.innerGrid.falloff": "<absent>",
+      "room.innerGrid.opacity": "<absent>",
+      "composition.firstRowScale": 100,
+      "composition.secondRowScale": 100,
+      "composition.lineGap": -12,
+      "composition.buttonGap": 6,
+      "grid.columns": 8,
+      "grid.rows": 4,
+      "grid.depthDivisions": 4,
+      "grid.color": "#6F7946",
+      "grid.opacity": 34,
+      "grid.thickness": 1.3,
+      "fineGrid.enabled": true,
+      "fineGrid.subdivision": 3,
+      "fineGrid.color": "#6F7946",
+      "fineGrid.opacity": 12,
+      "fineGrid.thickness": 0.5,
+      "tiles.perSurface": 2,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "exportDefaults": {
+      "anchor": {
+        "download": "toolcraft-settings.json",
+        "href": "blob:http://127.0.0.1:4303/21e05591-8da0-49b7-a377-366291530"
+      },
+      "size": 19635,
+      "type": "application/json"
+    },
+    "vectorPadAt_0_8__0_3": "0.60 | -0.40",
+    "panelStateA": {
+      "exportButtons": [],
+      "panelHeaderButtons": [
+        "Reset controls",
+        "Collapse controls"
+      ],
+      "sections": [
+        {
+          "collapsed": null,
+          "collapsible": false,
+          "controls": [
+            {
+              "id": "settingsTransfer",
+              "label": null,
+              "target": "runtime.settingsTransfer",
+              "buttons": [
+                "Import Settings",
+                "Export Settings"
+              ],
+              "kind": "actions",
+              "help": null
+            }
+          ],
+          "id": "runtime.defaults",
+          "resettable": false,
+          "title": null
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "infinityCanvas",
+              "label": "Infinity canvas",
+              "target": "canvas.infinity",
+              "kind": "switch",
+              "value": false,
+              "help": null
+            },
+            {
+              "id": "workspaceBackground",
+              "label": "Workspace",
+              "target": "canvas.workspaceBackground",
+              "kind": "select",
+              "value": "Dots▼",
+              "help": null
+            },
+            {
+              "id": "canvasAspectRatio",
+              "label": "Aspect ratio",
+              "target": "canvas.aspectRatio",
+              "kind": "select",
+              "value": "16:9▼",
+              "help": null
+            },
+            {
+              "id": "canvasWidth",
+              "label": "Canvas width",
+              "target": "canvas.size.width",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1920"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "canvasHeight",
+              "label": "Canvas height",
+              "target": "canvas.size.height",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1080"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            }
+          ],
+          "id": "runtime.setup",
+          "resettable": true,
+          "title": "Settings"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "depth",
+              "label": "Depth",
+              "target": "room.depth",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.62,
+              "valueText": "0.62",
+              "help": null
+            },
+            {
+              "id": "vanishing",
+              "label": "Vanishing point",
+              "target": "room.vanishing",
+              "coordinateMode": "screen",
+              "editors": [
+                "Edit Vanishing point X value = 0.60",
+                "Edit Vanishing point Y value = -0.40"
+              ],
+              "kind": "vector",
+              "locks": [
+                "Lock Vanishing point X axis",
+                "Lock Vanishing point Y axis"
+              ],
+              "help": "Vanishing point help"
+            },
+            {
+              "id": "wallFill",
+              "label": "Wall fill",
+              "target": "room.wallFill",
+              "inputs": [
+                {
+                  "name": "Wall fill hex",
+                  "value": "#123456"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "borderColor",
+              "label": "Border color",
+              "target": "room.wallBorder.colorOpacity",
+              "inputs": [
+                {
+                  "name": "Border color hex",
+                  "value": "#FF0000"
+                },
+                {
+                  "name": "Border color opacity",
+                  "value": "80"
+                }
+              ],
+              "kind": "colorOpacity",
+              "unitText": "%",
+              "help": null
+            },
+            {
+              "id": "borderWidth",
+              "label": "Border width",
+              "target": "room.wallBorder.width",
+              "kind": "slider",
+              "max": 12,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.5,
+              "value": 6,
+              "valueText": "6px",
+              "help": null
+            }
+          ],
+          "id": "room",
+          "resettable": true,
+          "title": "Room"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "room.innerGrid.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": "Active help"
+            },
+            {
+              "id": "depth",
+              "label": "Depth",
+              "target": "room.innerGrid.depth",
+              "kind": "slider",
+              "max": 60,
+              "min": 5,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 45,
+              "valueText": "45%",
+              "help": "Depth help"
+            },
+            {
+              "id": "falloff",
+              "label": "Falloff",
+              "target": "room.innerGrid.falloff",
+              "kind": "slider",
+              "max": 4,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.8,
+              "valueText": "0.8",
+              "help": "Falloff help"
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "room.innerGrid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 90,
+              "valueText": "90%",
+              "help": "Opacity help"
+            }
+          ],
+          "id": "inner-grid",
+          "resettable": true,
+          "title": "Inner Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "firstRowScale",
+              "label": "First row scale",
+              "target": "composition.firstRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "secondRowScale",
+              "label": "Second row scale",
+              "target": "composition.secondRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "lineGap",
+              "label": "Line gap",
+              "target": "composition.lineGap",
+              "kind": "slider",
+              "max": 80,
+              "min": -40,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": -12,
+              "valueText": "-12px",
+              "help": null
+            },
+            {
+              "id": "buttonGap",
+              "label": "Button gap",
+              "target": "composition.buttonGap",
+              "kind": "slider",
+              "max": 160,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 6,
+              "valueText": "6px",
+              "help": null
+            }
+          ],
+          "id": "center-composition",
+          "resettable": true,
+          "title": "Center Composition"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "columns",
+              "label": "Columns",
+              "target": "grid.columns",
+              "kind": "slider",
+              "max": 16,
+              "min": 4,
+              "sliderVariant": "discrete",
+              "step": 0.012,
+              "value": 8,
+              "valueText": "8 cols",
+              "help": null
+            },
+            {
+              "id": "rows",
+              "label": "Rows",
+              "target": "grid.rows",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 4,
+              "valueText": "4 rows",
+              "help": null
+            },
+            {
+              "id": "depthDivisions",
+              "label": "Depth divisions",
+              "target": "grid.depthDivisions",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 4,
+              "valueText": "4",
+              "help": null
+            },
+            {
+              "id": "color",
+              "label": "Color",
+              "target": "grid.color",
+              "inputs": [
+                {
+                  "name": "Color hex",
+                  "value": "#6F7946"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "grid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 34,
+              "valueText": "34%",
+              "help": null
+            },
+            {
+              "id": "thickness",
+              "label": "Thickness",
+              "target": "grid.thickness",
+              "kind": "slider",
+              "max": 4,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 1.3,
+              "valueText": "1.3px",
+              "help": null
+            }
+          ],
+          "id": "main-grid",
+          "resettable": true,
+          "title": "Main Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Visible",
+              "target": "fineGrid.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "subdivision",
+              "label": "Subdivision",
+              "target": "fineGrid.subdivision",
+              "kind": "slider",
+              "max": 6,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.004,
+              "value": 3,
+              "valueText": "3",
+              "help": null
+            },
+            {
+              "id": "color",
+              "label": "Color",
+              "target": "fineGrid.color",
+              "inputs": [
+                {
+                  "name": "Color hex",
+                  "value": "#6F7946"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "fineGrid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 12,
+              "valueText": "12%",
+              "help": null
+            },
+            {
+              "id": "thickness",
+              "label": "Thickness",
+              "target": "fineGrid.thickness",
+              "kind": "slider",
+              "max": 2,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.5,
+              "valueText": "0.5px",
+              "help": null
+            }
+          ],
+          "id": "fine-grid",
+          "resettable": true,
+          "title": "Fine Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "perSurface",
+              "label": "Per surface",
+              "target": "tiles.perSurface",
+              "kind": "slider",
+              "max": 6,
+              "min": 1,
+              "sliderVariant": "discrete",
+              "step": 0.005,
+              "value": 2,
+              "valueText": "2",
+              "help": "Per surface help"
+            },
+            {
+              "id": "interval",
+              "label": "Interval",
+              "target": "tiles.interval",
+              "kind": "slider",
+              "max": 5,
+              "min": 0.4,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 1.4,
+              "valueText": "1.4s",
+              "help": null
+            },
+            {
+              "id": "shuffleStyle",
+              "label": "Shuffle style",
+              "target": "tiles.shuffleStyle",
+              "kind": "segmented",
+              "options": [
+                "Swap",
+                "Slide"
+              ],
+              "value": "Swap",
+              "help": null
+            },
+            {
+              "id": "develop",
+              "label": "Develop",
+              "target": "tiles.develop",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.25,
+              "valueText": "0.25",
+              "help": null
+            },
+            {
+              "id": "hoverLift",
+              "label": "Hover lift",
+              "target": "tiles.hoverLift",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.25,
+              "valueText": "0.25",
+              "help": null
+            },
+            {
+              "id": "fog",
+              "label": "Fog",
+              "target": "tiles.fog",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0,
+              "valueText": "0",
+              "help": null
+            }
+          ],
+          "id": "tiles",
+          "resettable": true,
+          "title": "Tiles"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "images",
+              "label": null,
+              "target": "tiles.images",
+              "buttons": [
+                "Add image files"
+              ],
+              "kind": "fileDrop",
+              "thumbnails": 24,
+              "help": null
+            }
+          ],
+          "id": "tile-images",
+          "resettable": true,
+          "title": "Tile Images"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "motion.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "parallax",
+              "label": "Parallax",
+              "target": "motion.parallax",
+              "kind": "slider",
+              "max": 150,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 100,
+              "valueText": "100%",
+              "help": null
+            },
+            {
+              "id": "smoothness",
+              "label": "Smoothness",
+              "target": "motion.smoothness",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.5,
+              "valueText": "0.5",
+              "help": null
+            },
+            {
+              "id": "scrollNudge",
+              "label": "Scroll nudge",
+              "target": "motion.scrollNudge",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.35,
+              "valueText": "0.35",
+              "help": null
+            }
+          ],
+          "id": "motion",
+          "resettable": true,
+          "title": "Motion"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "trail.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": null
+            },
+            {
+              "id": "amount",
+              "label": "Amount",
+              "target": "trail.amount",
+              "kind": "slider",
+              "max": 3,
+              "min": 1,
+              "sliderVariant": "discrete",
+              "step": 0.002,
+              "value": 2,
+              "valueText": "2",
+              "help": null
+            },
+            {
+              "id": "strength",
+              "label": "Strength",
+              "target": "trail.strength",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 40,
+              "valueText": "40%",
+              "help": null
+            },
+            {
+              "id": "fade",
+              "label": "Fade",
+              "target": "trail.fade",
+              "kind": "slider",
+              "max": 2,
+              "min": 0.2,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.7,
+              "valueText": "0.7s",
+              "help": null
+            }
+          ],
+          "id": "depth-trail",
+          "resettable": true,
+          "title": "Depth Trail"
+        }
+      ],
+      "toolbarButtons": [
+        "Undo",
+        "Redo",
+        "Zoom out",
+        "Zoom in",
+        "Light theme",
+        "Center canvas"
+      ]
+    },
+    "valuesStateA": {
+      "room.depth": 0.62,
+      "room.vanishing": "Vanishing point0.60-0.40",
+      "room.wallFill": "#123456",
+      "room.wallBorder.colorOpacity": "#FF0000",
+      "room.wallBorder.width": 6,
+      "room.innerGrid.enabled": true,
+      "room.innerGrid.depth": 45,
+      "room.innerGrid.falloff": 0.8,
+      "room.innerGrid.opacity": 90,
+      "composition.firstRowScale": 100,
+      "composition.secondRowScale": 100,
+      "composition.lineGap": -12,
+      "composition.buttonGap": 6,
+      "grid.columns": 8,
+      "grid.rows": 4,
+      "grid.depthDivisions": 4,
+      "grid.color": "#6F7946",
+      "grid.opacity": 34,
+      "grid.thickness": 1.3,
+      "fineGrid.enabled": true,
+      "fineGrid.subdivision": 3,
+      "fineGrid.color": "#6F7946",
+      "fineGrid.opacity": 12,
+      "fineGrid.thickness": 0.5,
+      "tiles.perSurface": 2,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "valuesStateB": {
+      "room.depth": 0.62,
+      "room.vanishing": "Vanishing point0.60-0.40",
+      "room.wallFill": "#123456",
+      "room.wallBorder.colorOpacity": "#FF0000",
+      "room.wallBorder.width": 6,
+      "room.innerGrid.enabled": true,
+      "room.innerGrid.depth": 45,
+      "room.innerGrid.falloff": 0.8,
+      "room.innerGrid.opacity": 90,
+      "composition.firstRowScale": 100,
+      "composition.secondRowScale": 100,
+      "composition.lineGap": -12,
+      "composition.buttonGap": 6,
+      "grid.columns": 12,
+      "grid.rows": 6,
+      "grid.depthDivisions": 6,
+      "grid.color": "#D93674",
+      "grid.opacity": 80,
+      "grid.thickness": 2.5,
+      "fineGrid.enabled": true,
+      "fineGrid.subdivision": 5,
+      "fineGrid.color": "#0055FF",
+      "fineGrid.opacity": 45,
+      "fineGrid.thickness": 1.2,
+      "tiles.perSurface": 4,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0.6,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "valuesStateC": {
+      "room.depth": 0.62,
+      "room.vanishing": "Vanishing point0.60-0.40",
+      "room.wallFill": "#123456",
+      "room.wallBorder.colorOpacity": "#FF0000",
+      "room.wallBorder.width": 6,
+      "room.innerGrid.enabled": true,
+      "room.innerGrid.depth": 45,
+      "room.innerGrid.falloff": 0.8,
+      "room.innerGrid.opacity": 90,
+      "composition.firstRowScale": 70,
+      "composition.secondRowScale": 135,
+      "composition.lineGap": 30,
+      "composition.buttonGap": 90,
+      "grid.columns": 12,
+      "grid.rows": 6,
+      "grid.depthDivisions": 6,
+      "grid.color": "#D93674",
+      "grid.opacity": 80,
+      "grid.thickness": 2.5,
+      "fineGrid.enabled": false,
+      "fineGrid.subdivision": "<absent>",
+      "fineGrid.color": "<absent>",
+      "fineGrid.opacity": "<absent>",
+      "fineGrid.thickness": "<absent>",
+      "tiles.perSurface": 4,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0.6,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "panelMotionOff": {
+      "exportButtons": [],
+      "panelHeaderButtons": [
+        "Reset controls",
+        "Collapse controls"
+      ],
+      "sections": [
+        {
+          "collapsed": null,
+          "collapsible": false,
+          "controls": [
+            {
+              "id": "settingsTransfer",
+              "label": null,
+              "target": "runtime.settingsTransfer",
+              "buttons": [
+                "Import Settings",
+                "Export Settings"
+              ],
+              "kind": "actions",
+              "help": null
+            }
+          ],
+          "id": "runtime.defaults",
+          "resettable": false,
+          "title": null
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "infinityCanvas",
+              "label": "Infinity canvas",
+              "target": "canvas.infinity",
+              "kind": "switch",
+              "value": false,
+              "help": null
+            },
+            {
+              "id": "workspaceBackground",
+              "label": "Workspace",
+              "target": "canvas.workspaceBackground",
+              "kind": "select",
+              "value": "Dots▼",
+              "help": null
+            },
+            {
+              "id": "canvasAspectRatio",
+              "label": "Aspect ratio",
+              "target": "canvas.aspectRatio",
+              "kind": "select",
+              "value": "16:9▼",
+              "help": null
+            },
+            {
+              "id": "canvasWidth",
+              "label": "Canvas width",
+              "target": "canvas.size.width",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1920"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "canvasHeight",
+              "label": "Canvas height",
+              "target": "canvas.size.height",
+              "inputs": [
+                {
+                  "name": null,
+                  "value": "1080"
+                }
+              ],
+              "kind": "text",
+              "unitText": null,
+              "help": null
+            }
+          ],
+          "id": "runtime.setup",
+          "resettable": true,
+          "title": "Settings"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "depth",
+              "label": "Depth",
+              "target": "room.depth",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.62,
+              "valueText": "0.62",
+              "help": null
+            },
+            {
+              "id": "vanishing",
+              "label": "Vanishing point",
+              "target": "room.vanishing",
+              "coordinateMode": "screen",
+              "editors": [
+                "Edit Vanishing point X value = 0.60",
+                "Edit Vanishing point Y value = -0.40"
+              ],
+              "kind": "vector",
+              "locks": [
+                "Lock Vanishing point X axis",
+                "Lock Vanishing point Y axis"
+              ],
+              "help": "Vanishing point help"
+            },
+            {
+              "id": "wallFill",
+              "label": "Wall fill",
+              "target": "room.wallFill",
+              "inputs": [
+                {
+                  "name": "Wall fill hex",
+                  "value": "#123456"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "borderColor",
+              "label": "Border color",
+              "target": "room.wallBorder.colorOpacity",
+              "inputs": [
+                {
+                  "name": "Border color hex",
+                  "value": "#FF0000"
+                },
+                {
+                  "name": "Border color opacity",
+                  "value": "80"
+                }
+              ],
+              "kind": "colorOpacity",
+              "unitText": "%",
+              "help": null
+            },
+            {
+              "id": "borderWidth",
+              "label": "Border width",
+              "target": "room.wallBorder.width",
+              "kind": "slider",
+              "max": 12,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.5,
+              "value": 6,
+              "valueText": "6px",
+              "help": null
+            }
+          ],
+          "id": "room",
+          "resettable": true,
+          "title": "Room"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "room.innerGrid.enabled",
+              "kind": "switch",
+              "value": true,
+              "help": "Active help"
+            },
+            {
+              "id": "depth",
+              "label": "Depth",
+              "target": "room.innerGrid.depth",
+              "kind": "slider",
+              "max": 60,
+              "min": 5,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 45,
+              "valueText": "45%",
+              "help": "Depth help"
+            },
+            {
+              "id": "falloff",
+              "label": "Falloff",
+              "target": "room.innerGrid.falloff",
+              "kind": "slider",
+              "max": 4,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 0.8,
+              "valueText": "0.8",
+              "help": "Falloff help"
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "room.innerGrid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 90,
+              "valueText": "90%",
+              "help": "Opacity help"
+            }
+          ],
+          "id": "inner-grid",
+          "resettable": true,
+          "title": "Inner Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "firstRowScale",
+              "label": "First row scale",
+              "target": "composition.firstRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 70,
+              "valueText": "70%",
+              "help": null
+            },
+            {
+              "id": "secondRowScale",
+              "label": "Second row scale",
+              "target": "composition.secondRowScale",
+              "kind": "slider",
+              "max": 150,
+              "min": 50,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 135,
+              "valueText": "135%",
+              "help": null
+            },
+            {
+              "id": "lineGap",
+              "label": "Line gap",
+              "target": "composition.lineGap",
+              "kind": "slider",
+              "max": 80,
+              "min": -40,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 30,
+              "valueText": "30px",
+              "help": null
+            },
+            {
+              "id": "buttonGap",
+              "label": "Button gap",
+              "target": "composition.buttonGap",
+              "kind": "slider",
+              "max": 160,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 90,
+              "valueText": "90px",
+              "help": null
+            }
+          ],
+          "id": "center-composition",
+          "resettable": true,
+          "title": "Center Composition"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "columns",
+              "label": "Columns",
+              "target": "grid.columns",
+              "kind": "slider",
+              "max": 16,
+              "min": 4,
+              "sliderVariant": "discrete",
+              "step": 0.012,
+              "value": 12,
+              "valueText": "12 cols",
+              "help": null
+            },
+            {
+              "id": "rows",
+              "label": "Rows",
+              "target": "grid.rows",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 6,
+              "valueText": "6 rows",
+              "help": null
+            },
+            {
+              "id": "depthDivisions",
+              "label": "Depth divisions",
+              "target": "grid.depthDivisions",
+              "kind": "slider",
+              "max": 8,
+              "min": 2,
+              "sliderVariant": "discrete",
+              "step": 0.006,
+              "value": 6,
+              "valueText": "6",
+              "help": null
+            },
+            {
+              "id": "color",
+              "label": "Color",
+              "target": "grid.color",
+              "inputs": [
+                {
+                  "name": "Color hex",
+                  "value": "#D93674"
+                }
+              ],
+              "kind": "color",
+              "unitText": null,
+              "help": null
+            },
+            {
+              "id": "opacity",
+              "label": "Opacity",
+              "target": "grid.opacity",
+              "kind": "slider",
+              "max": 100,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 1,
+              "value": 80,
+              "valueText": "80%",
+              "help": null
+            },
+            {
+              "id": "thickness",
+              "label": "Thickness",
+              "target": "grid.thickness",
+              "kind": "slider",
+              "max": 4,
+              "min": 0.5,
+              "sliderVariant": "continuous",
+              "step": 0.1,
+              "value": 2.5,
+              "valueText": "2.5px",
+              "help": null
+            }
+          ],
+          "id": "main-grid",
+          "resettable": true,
+          "title": "Main Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Visible",
+              "target": "fineGrid.enabled",
+              "kind": "switch",
+              "value": false,
+              "help": null
+            }
+          ],
+          "id": "fine-grid",
+          "resettable": true,
+          "title": "Fine Grid"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "perSurface",
+              "label": "Per surface",
+              "target": "tiles.perSurface",
+              "kind": "slider",
+              "max": 6,
+              "min": 1,
+              "sliderVariant": "discrete",
+              "step": 0.005,
+              "value": 4,
+              "valueText": "4",
+              "help": "Per surface help"
+            },
+            {
+              "id": "fog",
+              "label": "Fog",
+              "target": "tiles.fog",
+              "kind": "slider",
+              "max": 1,
+              "min": 0,
+              "sliderVariant": "continuous",
+              "step": 0.01,
+              "value": 0.6,
+              "valueText": "0.6",
+              "help": null
+            }
+          ],
+          "id": "tiles",
+          "resettable": true,
+          "title": "Tiles"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "images",
+              "label": null,
+              "target": "tiles.images",
+              "buttons": [
+                "Add image files"
+              ],
+              "kind": "fileDrop",
+              "thumbnails": 24,
+              "help": null
+            }
+          ],
+          "id": "tile-images",
+          "resettable": true,
+          "title": "Tile Images"
+        },
+        {
+          "collapsed": "false",
+          "collapsible": true,
+          "controls": [
+            {
+              "id": "enabled",
+              "label": "Active",
+              "target": "motion.enabled",
+              "kind": "switch",
+              "value": false,
+              "help": null
+            }
+          ],
+          "id": "motion",
+          "resettable": true,
+          "title": "Motion"
+        }
+      ],
+      "toolbarButtons": [
+        "Undo",
+        "Redo",
+        "Zoom out",
+        "Zoom in",
+        "Light theme",
+        "Center canvas"
+      ]
+    },
+    "resetButton": [
+      "Reset controls",
+      "Reset Settings section",
+      "Reset Room section",
+      "Reset Inner Grid section",
+      "Reset Center Composition section",
+      "Reset Main Grid section",
+      "Reset Fine Grid section",
+      "Reset Tiles section",
+      "Reset Tile Images section",
+      "Reset Motion section",
+      "Reset Depth Trail section"
+    ],
+    "valuesAfterReset": {
+      "room.depth": 0.3,
+      "room.vanishing": "Vanishing point0.000.00",
+      "room.wallFill": "#F0F4E2",
+      "room.wallBorder.colorOpacity": "#6F7946",
+      "room.wallBorder.width": 1.3,
+      "room.innerGrid.enabled": false,
+      "room.innerGrid.depth": "<absent>",
+      "room.innerGrid.falloff": "<absent>",
+      "room.innerGrid.opacity": "<absent>",
+      "composition.firstRowScale": 100,
+      "composition.secondRowScale": 100,
+      "composition.lineGap": -12,
+      "composition.buttonGap": 6,
+      "grid.columns": 8,
+      "grid.rows": 4,
+      "grid.depthDivisions": 4,
+      "grid.color": "#6F7946",
+      "grid.opacity": 34,
+      "grid.thickness": 1.3,
+      "fineGrid.enabled": true,
+      "fineGrid.subdivision": 3,
+      "fineGrid.color": "#6F7946",
+      "fineGrid.opacity": 12,
+      "fineGrid.thickness": 0.5,
+      "tiles.perSurface": 2,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "importOwnEdited": {
+      "alerts": [],
+      "fileInput": {
+        "accept": "application/json,.json",
+        "multiple": false
+      },
+      "notices": []
+    },
+    "valuesAfterOwnImport": {
+      "room.depth": 0.62,
+      "room.vanishing": "Vanishing point0.60-0.40",
+      "room.wallFill": "#123456",
+      "room.wallBorder.colorOpacity": "#FF0000",
+      "room.wallBorder.width": 6,
+      "room.innerGrid.enabled": true,
+      "room.innerGrid.depth": 45,
+      "room.innerGrid.falloff": 0.8,
+      "room.innerGrid.opacity": 90,
+      "composition.firstRowScale": 70,
+      "composition.secondRowScale": 135,
+      "composition.lineGap": 30,
+      "composition.buttonGap": 90,
+      "grid.columns": 12,
+      "grid.rows": 6,
+      "grid.depthDivisions": 6,
+      "grid.color": "#D93674",
+      "grid.opacity": 80,
+      "grid.thickness": 2.5,
+      "fineGrid.enabled": false,
+      "fineGrid.subdivision": "<absent>",
+      "fineGrid.color": "<absent>",
+      "fineGrid.opacity": "<absent>",
+      "fineGrid.thickness": "<absent>",
+      "tiles.perSurface": 4,
+      "tiles.interval": 1.4,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 0.25,
+      "tiles.fog": 0.6,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0.35,
+      "trail.enabled": true,
+      "trail.amount": 2,
+      "trail.strength": 40,
+      "trail.fade": 0.7,
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    },
+    "crossImport": {
+      "other side's settings-defaults.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's settings-edited.json, unchanged": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "other side's edited file with this side's appId and version": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file with the other side's appId": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file with the other side's version": {
+        "alerts": [
+          "Could not import settings JSON."
+        ],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": []
+      },
+      "this side's own edited file, unchanged (control)": {
+        "alerts": [],
+        "fileInput": {
+          "accept": "application/json,.json",
+          "multiple": false
+        },
+        "notices": [],
+        "changedTargets": [
+          "room.depth",
+          "room.vanishing",
+          "room.wallFill",
+          "room.wallBorder.colorOpacity",
+          "room.wallBorder.width",
+          "room.innerGrid.enabled",
+          "room.innerGrid.depth",
+          "room.innerGrid.falloff",
+          "room.innerGrid.opacity",
+          "composition.firstRowScale",
+          "composition.secondRowScale",
+          "composition.lineGap",
+          "composition.buttonGap",
+          "grid.columns",
+          "grid.rows",
+          "grid.depthDivisions",
+          "grid.color",
+          "grid.opacity",
+          "grid.thickness",
+          "fineGrid.enabled",
+          "fineGrid.subdivision",
+          "fineGrid.color",
+          "fineGrid.opacity",
+          "fineGrid.thickness",
+          "tiles.perSurface",
+          "tiles.fog"
+        ]
+      }
+    },
+    "canvas": {
+      "finiteDefault": {
+        "fields": {
+          "aspectRatio": "16:9▼",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "scene": {
+          "backWall": {
+            "background-color": "rgb(240, 244, 226)",
+            "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+            "border-left-width": "1px",
+            "border-top-left-radius": "30.24px",
+            "transform": "none",
+            "rect": {
+              "height": 679.859,
+              "width": 1146.234,
+              "x": 386.875,
+              "y": 200.063
+            },
+            "vars": {
+              "--back-wall-left": "20.150000000000002%",
+              "--back-wall-top": "18.525%",
+              "--back-wall-width": "59.699999999999996%",
+              "--back-wall-height": "62.949999999999996%"
+            }
+          },
+          "button": {
+            "margin-top": "6px",
+            "font-size": "22px",
+            "rect": {
+              "height": 62,
+              "width": 181.953,
+              "x": 869.016,
+              "y": 620.484
+            }
+          },
+          "canvasElementsInScene": 0,
+          "canvasMode": "finite",
+          "canvasSurface": {
+            "overflow": "hidden",
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 340,
+              "y": 110
+            }
+          },
+          "firstRow": {
+            "font-size": "96px",
+            "gap": "27.102px",
+            "rect": {
+              "height": 101,
+              "width": 667.078,
+              "x": 626.453,
+              "y": 397.484
+            }
+          },
+          "fonts": {
+            "status": "loaded",
+            "used": [
+              "Geist",
+              "abcGravityCondensedBoldItalic",
+              "abcGravityCondensed",
+              "abcGravityExpandedItalic"
+            ]
+          },
+          "grids": {
+            "fine": {
+              "opacity": "0.12",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "0.5px",
+              "lines": 48,
+              "rects": 8
+            },
+            "main": {
+              "opacity": "0.34",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "1.3px",
+              "lines": 20,
+              "rects": 3
+            }
+          },
+          "innerGrid": null,
+          "productScene": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 340,
+              "y": 110
+            },
+            "status": "ready",
+            "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+          },
+          "room": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "secondRow": {
+            "font-size": "128px",
+            "margin-top": "-12px",
+            "rect": {
+              "height": 128,
+              "width": 662.188,
+              "x": 628.891,
+              "y": 486.484
+            }
+          },
+          "section": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 340,
+              "y": 110
+            },
+            "styleHeight": "1080px",
+            "styleWidth": "1920px"
+          },
+          "tiles": {
+            "count": 9,
+            "slots": [
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "59cda6e8",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.24, 0, 0, 0, 0.107556, 0.0556213, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "b2c95e9e",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, 0.138617, 0.0716839, 0, 0.0001443, 0, 0, 1, 0, 1151.64, 100.035, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "c69c7865",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, -0.107556, -0.0653794, 0, -0.000112, 0, 0, 1, 0, 385.08, 979.965, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "49696f30",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.14328, 0, 0, 0, -0.138617, -0.0842601, 0, -0.0001443, 0, 0, 1, 0, 1246.56, 879.93, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "32142359",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.21582, 0, 0, 0, -0.0967199, -0.0587924, 0, -0.0001007, 0, 0, 1, 0, 960, 1029.98, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "e7b173fb",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.106593, 0.0551232, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "61d3e8f4",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.133938, 0.0692643, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 193.44, 540, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "0e302654",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0894007, -0.0551232, 0, -0.000102, 0, 0.219983, 0, 0, 0, 0, 1, 0, 1726.56, 320.017, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "5b656605",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.112335, -0.0692643, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1533.12, 540, 0, 1)"
+              }
+            ]
+          },
+          "trail": [],
+          "viewport": {
+            "background": "oklch(0.145 0 0)",
+            "cursor": "default",
+            "dots": true,
+            "infiniteBackgroundColor": null,
+            "panState": "idle"
+          },
+          "world": {
+            "offsetX": "0",
+            "offsetY": "0",
+            "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+            "zoom": "100"
+          }
+        }
+      },
+      "infinityOn": {
+        "fields": {
+          "aspectRatio": null,
+          "height": null,
+          "ratioInputs": [],
+          "width": null
+        },
+        "panel": [
+          {
+            "collapsed": null,
+            "collapsible": false,
+            "controls": [
+              {
+                "id": "settingsTransfer",
+                "label": null,
+                "target": "runtime.settingsTransfer",
+                "buttons": [
+                  "Import Settings",
+                  "Export Settings"
+                ],
+                "kind": "actions",
+                "help": null
+              }
+            ],
+            "id": "runtime.defaults",
+            "resettable": false,
+            "title": null
+          },
+          {
+            "collapsed": "false",
+            "collapsible": true,
+            "controls": [
+              {
+                "id": "infinityCanvas",
+                "label": "Infinity canvas",
+                "target": "canvas.infinity",
+                "kind": "switch",
+                "value": true,
+                "help": null
+              },
+              {
+                "id": "workspaceBackground",
+                "label": "Workspace",
+                "target": "canvas.workspaceBackground",
+                "kind": "select",
+                "value": "Dots▼",
+                "help": null
+              }
+            ],
+            "id": "runtime.setup",
+            "resettable": true,
+            "title": "Settings"
+          }
+        ],
+        "scene": {
+          "backWall": {
+            "background-color": "rgb(240, 244, 226)",
+            "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+            "border-left-width": "1px",
+            "border-top-left-radius": "30.24px",
+            "transform": "none",
+            "rect": {
+              "height": 679.859,
+              "width": 1146.234,
+              "x": 386.875,
+              "y": 200.063
+            },
+            "vars": {
+              "--back-wall-left": "20.150000000000002%",
+              "--back-wall-top": "18.525%",
+              "--back-wall-width": "59.699999999999996%",
+              "--back-wall-height": "62.949999999999996%"
+            }
+          },
+          "button": {
+            "margin-top": "6px",
+            "font-size": "22px",
+            "rect": {
+              "height": 62,
+              "width": 181.953,
+              "x": 869.016,
+              "y": 620.484
+            }
+          },
+          "canvasElementsInScene": 0,
+          "canvasMode": "infinite",
+          "canvasSurface": {
+            "overflow": "visible",
+            "rect": {
+              "height": 0,
+              "width": 0,
+              "x": 1300,
+              "y": 650
+            }
+          },
+          "firstRow": {
+            "font-size": "96px",
+            "gap": "27.102px",
+            "rect": {
+              "height": 101,
+              "width": 667.078,
+              "x": 626.453,
+              "y": 397.484
+            }
+          },
+          "fonts": {
+            "status": "loaded",
+            "used": [
+              "Geist",
+              "abcGravityCondensedBoldItalic",
+              "abcGravityCondensed",
+              "abcGravityExpandedItalic"
+            ]
+          },
+          "grids": {
+            "fine": {
+              "opacity": "0.12",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "0.5px",
+              "lines": 48,
+              "rects": 8
+            },
+            "main": {
+              "opacity": "0.34",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "1.3px",
+              "lines": 20,
+              "rects": 3
+            }
+          },
+          "innerGrid": null,
+          "productScene": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 340,
+              "y": 110
+            },
+            "status": "ready",
+            "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+          },
+          "room": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "secondRow": {
+            "font-size": "128px",
+            "margin-top": "-12px",
+            "rect": {
+              "height": 128,
+              "width": 662.188,
+              "x": 628.891,
+              "y": 486.484
+            }
+          },
+          "section": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 340,
+              "y": 110
+            },
+            "styleHeight": "1080px",
+            "styleWidth": "1920px"
+          },
+          "tiles": {
+            "count": 9,
+            "slots": [
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "59cda6e8",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.24, 0, 0, 0, 0.107556, 0.0556213, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "b2c95e9e",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, 0.138617, 0.0716839, 0, 0.0001443, 0, 0, 1, 0, 1151.64, 100.035, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "c69c7865",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, -0.107556, -0.0653794, 0, -0.000112, 0, 0, 1, 0, 385.08, 979.965, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "49696f30",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.14328, 0, 0, 0, -0.138617, -0.0842601, 0, -0.0001443, 0, 0, 1, 0, 1246.56, 879.93, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "32142359",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.21582, 0, 0, 0, -0.0967199, -0.0587924, 0, -0.0001007, 0, 0, 1, 0, 960, 1029.98, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "e7b173fb",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.106593, 0.0551232, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "61d3e8f4",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.133938, 0.0692643, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 193.44, 540, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "0e302654",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0894007, -0.0551232, 0, -0.000102, 0, 0.219983, 0, 0, 0, 0, 1, 0, 1726.56, 320.017, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "5b656605",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.112335, -0.0692643, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1533.12, 540, 0, 1)"
+              }
+            ]
+          },
+          "trail": [],
+          "viewport": {
+            "background": "oklch(0.145 0 0)",
+            "cursor": "default",
+            "dots": true,
+            "infiniteBackgroundColor": null,
+            "panState": "idle"
+          },
+          "world": {
+            "offsetX": "0",
+            "offsetY": "0",
+            "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+            "zoom": "100"
+          }
+        }
+      },
+      "focusBeforeSpace": "Canvas viewport",
+      "pan": {
+        "worldAfterPlainDrag": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "worldAfterSpaceDrag": {
+          "offsetX": "80",
+          "offsetY": "40",
+          "style": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        },
+        "worldBefore": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        }
+      },
+      "infinityOff": {
+        "fields": {
+          "aspectRatio": "16:9▼",
+          "height": "1080",
+          "ratioInputs": [],
+          "width": "1920"
+        },
+        "scene": {
+          "backWall": {
+            "background-color": "rgb(240, 244, 226)",
+            "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+            "border-left-width": "1px",
+            "border-top-left-radius": "30.24px",
+            "transform": "none",
+            "rect": {
+              "height": 679.859,
+              "width": 1146.234,
+              "x": 386.875,
+              "y": 200.063
+            },
+            "vars": {
+              "--back-wall-left": "20.150000000000002%",
+              "--back-wall-top": "18.525%",
+              "--back-wall-width": "59.699999999999996%",
+              "--back-wall-height": "62.949999999999996%"
+            }
+          },
+          "button": {
+            "margin-top": "6px",
+            "font-size": "22px",
+            "rect": {
+              "height": 62,
+              "width": 181.953,
+              "x": 869.016,
+              "y": 620.484
+            }
+          },
+          "canvasElementsInScene": 0,
+          "canvasMode": "finite",
+          "canvasSurface": {
+            "overflow": "hidden",
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 420,
+              "y": 150
+            }
+          },
+          "firstRow": {
+            "font-size": "96px",
+            "gap": "27.102px",
+            "rect": {
+              "height": 101,
+              "width": 667.078,
+              "x": 626.453,
+              "y": 397.484
+            }
+          },
+          "fonts": {
+            "status": "loaded",
+            "used": [
+              "Geist",
+              "abcGravityCondensedBoldItalic",
+              "abcGravityCondensed",
+              "abcGravityExpandedItalic"
+            ]
+          },
+          "grids": {
+            "fine": {
+              "opacity": "0.12",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "0.5px",
+              "lines": 48,
+              "rects": 8
+            },
+            "main": {
+              "opacity": "0.34",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "1.3px",
+              "lines": 20,
+              "rects": 3
+            }
+          },
+          "innerGrid": null,
+          "productScene": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 420,
+              "y": 150
+            },
+            "status": "ready",
+            "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+          },
+          "room": {
+            "height": 1080,
+            "width": 1920,
+            "x": 420,
+            "y": 150
+          },
+          "secondRow": {
+            "font-size": "128px",
+            "margin-top": "-12px",
+            "rect": {
+              "height": 128,
+              "width": 662.188,
+              "x": 628.891,
+              "y": 486.484
+            }
+          },
+          "section": {
+            "rect": {
+              "height": 1080,
+              "width": 1920,
+              "x": 420,
+              "y": 150
+            },
+            "styleHeight": "1080px",
+            "styleWidth": "1920px"
+          },
+          "tiles": {
+            "count": 9,
+            "slots": [
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "59cda6e8",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.24, 0, 0, 0, 0.107556, 0.0556213, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "b2c95e9e",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, 0.138617, 0.0716839, 0, 0.0001443, 0, 0, 1, 0, 1151.64, 100.035, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "c69c7865",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.19164, 0, 0, 0, -0.107556, -0.0653794, 0, -0.000112, 0, 0, 1, 0, 385.08, 979.965, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "49696f30",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.14328, 0, 0, 0, -0.138617, -0.0842601, 0, -0.0001443, 0, 0, 1, 0, 1246.56, 879.93, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "32142359",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.21582, 0, 0, 0, -0.0967199, -0.0587924, 0, -0.0001007, 0, 0, 1, 0, 960, 1029.98, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "e7b173fb",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.106593, 0.0551232, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "61d3e8f4",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.133938, 0.0692643, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 193.44, 540, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "0e302654",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0894007, -0.0551232, 0, -0.000102, 0, 0.219983, 0, 0, 0, 0, 1, 0, 1726.56, 320.017, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "5b656605",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.112335, -0.0692643, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1533.12, 540, 0, 1)"
+              }
+            ]
+          },
+          "trail": [],
+          "viewport": {
+            "background": "oklch(0.145 0 0)",
+            "cursor": "default",
+            "dots": true,
+            "infiniteBackgroundColor": null,
+            "panState": "idle"
+          },
+          "world": {
+            "offsetX": "80",
+            "offsetY": "40",
+            "style": "transform: translate(80px, 40px) scale(1); transform-origin: 0px 0px;",
+            "zoom": "100"
+          }
+        }
+      },
+      "afterCenter": {
+        "offsetX": "0",
+        "offsetY": "0",
+        "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+        "zoom": "100"
+      },
+      "typedWidth1600": {
+        "fields": {
+          "aspectRatio": "16:9▼",
+          "height": "900",
+          "ratioInputs": [],
+          "width": "1600"
+        },
+        "scene": {
+          "backWall": {
+            "background-color": "rgb(240, 244, 226)",
+            "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+            "border-left-width": "1px",
+            "border-top-left-radius": "25.2px",
+            "transform": "none",
+            "rect": {
+              "height": 566.547,
+              "width": 955.188,
+              "x": 322.391,
+              "y": 166.719
+            },
+            "vars": {
+              "--back-wall-left": "20.150000000000002%",
+              "--back-wall-top": "18.525%",
+              "--back-wall-width": "59.699999999999996%",
+              "--back-wall-height": "62.949999999999996%"
+            }
+          },
+          "button": {
+            "margin-top": "6px",
+            "font-size": "22px",
+            "rect": {
+              "height": 62,
+              "width": 181.953,
+              "x": 709,
+              "y": 530.484
+            }
+          },
+          "canvasElementsInScene": 0,
+          "canvasMode": "finite",
+          "canvasSurface": {
+            "overflow": "hidden",
+            "rect": {
+              "height": 900,
+              "width": 1600,
+              "x": 500,
+              "y": 200
+            }
+          },
+          "firstRow": {
+            "font-size": "96px",
+            "gap": "27.102px",
+            "rect": {
+              "height": 101,
+              "width": 667.078,
+              "x": 466.438,
+              "y": 307.484
+            }
+          },
+          "fonts": {
+            "status": "loaded",
+            "used": [
+              "Geist",
+              "abcGravityCondensedBoldItalic",
+              "abcGravityCondensed",
+              "abcGravityExpandedItalic"
+            ]
+          },
+          "grids": {
+            "fine": {
+              "opacity": "0.12",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "0.5px",
+              "lines": 48,
+              "rects": 8
+            },
+            "main": {
+              "opacity": "0.34",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "1.3px",
+              "lines": 20,
+              "rects": 3
+            }
+          },
+          "innerGrid": null,
+          "productScene": {
+            "rect": {
+              "height": 900,
+              "width": 1600,
+              "x": 500,
+              "y": 200
+            },
+            "status": "ready",
+            "style": "height: 900px; left: -800px; top: -450px; width: 1600px;"
+          },
+          "room": {
+            "height": 900,
+            "width": 1600,
+            "x": 500,
+            "y": 200
+          },
+          "secondRow": {
+            "font-size": "128px",
+            "margin-top": "-12px",
+            "rect": {
+              "height": 128,
+              "width": 662.188,
+              "x": 468.875,
+              "y": 396.484
+            }
+          },
+          "section": {
+            "rect": {
+              "height": 900,
+              "width": 1600,
+              "x": 500,
+              "y": 200
+            },
+            "styleHeight": "900px",
+            "styleWidth": "1600px"
+          },
+          "tiles": {
+            "count": 9,
+            "slots": [
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "59cda6e8",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.2, 0, 0, 0, 0.0896302, 0.0463511, 0, 0.000112, 0, 0, 1, 0, 400, 0, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "b2c95e9e",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.1597, 0, 0, 0, 0.115514, 0.0597366, 0, 0.0001443, 0, 0, 1, 0, 959.7, 83.3625, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "c69c7865",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.1597, 0, 0, 0, -0.0896302, -0.0544829, 0, -0.000112, 0, 0, 1, 0, 320.9, 816.638, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "49696f30",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.1194, 0, 0, 0, -0.115514, -0.0702167, 0, -0.0001443, 0, 0, 1, 0, 1038.8, 733.275, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "32142359",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.17985, 0, 0, 0, -0.0805999, -0.0489937, 0, -0.0001007, 0, 0, 1, 0, 800, 858.319, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "e7b173fb",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.0888276, 0.045936, 0, 0.000102, 0, 0.225, 0, 0, 0, 0, 1, 0, 0, 225, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "61d3e8f4",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.111615, 0.0577202, 0, 0.0001282, 0, 0.183319, 0, 0, 0, 0, 1, 0, 161.2, 450, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "0e302654",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0745006, -0.045936, 0, -0.000102, 0, 0.183319, 0, 0, 0, 0, 1, 0, 1438.8, 266.681, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "5b656605",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0936126, -0.0577202, 0, -0.0001282, 0, 0.141637, 0, 0, 0, 0, 1, 0, 1277.6, 450, 0, 1)"
+              }
+            ]
+          },
+          "trail": [],
+          "viewport": {
+            "background": "oklch(0.145 0 0)",
+            "cursor": "default",
+            "dots": true,
+            "infiniteBackgroundColor": null,
+            "panState": "idle"
+          },
+          "world": {
+            "offsetX": "0",
+            "offsetY": "0",
+            "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+            "zoom": "100"
+          }
+        }
+      },
+      "typedHeight1200": {
+        "fields": {
+          "aspectRatio": "16:9▼",
+          "height": "1200",
+          "ratioInputs": [],
+          "width": "2133"
+        },
+        "scene": {
+          "backWall": {
+            "background-color": "rgb(240, 244, 226)",
+            "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+            "border-left-width": "1px",
+            "border-top-left-radius": "33.6px",
+            "transform": "none",
+            "rect": {
+              "height": 755.391,
+              "width": 1273.391,
+              "x": 429.797,
+              "y": 222.297
+            },
+            "vars": {
+              "--back-wall-left": "20.150000000000002%",
+              "--back-wall-top": "18.525%",
+              "--back-wall-width": "59.699999999999996%",
+              "--back-wall-height": "62.949999999999996%"
+            }
+          },
+          "button": {
+            "margin-top": "6px",
+            "font-size": "22px",
+            "rect": {
+              "height": 62,
+              "width": 181.953,
+              "x": 975.516,
+              "y": 680.484
+            }
+          },
+          "canvasElementsInScene": 0,
+          "canvasMode": "finite",
+          "canvasSurface": {
+            "overflow": "hidden",
+            "rect": {
+              "height": 1200,
+              "width": 2133,
+              "x": 233.5,
+              "y": 50
+            }
+          },
+          "firstRow": {
+            "font-size": "96px",
+            "gap": "27.102px",
+            "rect": {
+              "height": 101,
+              "width": 667.078,
+              "x": 732.953,
+              "y": 457.484
+            }
+          },
+          "fonts": {
+            "status": "loaded",
+            "used": [
+              "Geist",
+              "abcGravityCondensedBoldItalic",
+              "abcGravityCondensed",
+              "abcGravityExpandedItalic"
+            ]
+          },
+          "grids": {
+            "fine": {
+              "opacity": "0.12",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "0.5px",
+              "lines": 48,
+              "rects": 8
+            },
+            "main": {
+              "opacity": "0.34",
+              "stroke": "rgb(111, 121, 70)",
+              "stroke-width": "1.3px",
+              "lines": 20,
+              "rects": 3
+            }
+          },
+          "innerGrid": null,
+          "productScene": {
+            "rect": {
+              "height": 1200,
+              "width": 2133,
+              "x": 233.5,
+              "y": 50
+            },
+            "status": "ready",
+            "style": "height: 1200px; left: -1066.5px; top: -600px; width: 2133px;"
+          },
+          "room": {
+            "height": 1200,
+            "width": 2133,
+            "x": 233.5,
+            "y": 50
+          },
+          "secondRow": {
+            "font-size": "128px",
+            "margin-top": "-12px",
+            "rect": {
+              "height": 128,
+              "width": 662.188,
+              "x": 735.391,
+              "y": 546.484
+            }
+          },
+          "section": {
+            "rect": {
+              "height": 1200,
+              "width": 2133,
+              "x": 233.5,
+              "y": 50
+            },
+            "styleHeight": "1200px",
+            "styleWidth": "2133px"
+          },
+          "tiles": {
+            "count": 9,
+            "slots": [
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "59cda6e8",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.266625, 0, 0, 0, 0.119488, 0.0618015, 0, 0.000112, 0, 0, 1, 0, 533.25, 0, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "b2c95e9e",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.2129, 0, 0, 0, 0.153995, 0.0796488, 0, 0.0001443, 0, 0, 1, 0, 1279.4, 111.15, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "c69c7865",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.2129, 0, 0, 0, -0.119488, -0.0726438, 0, -0.000112, 0, 0, 1, 0, 427.8, 1088.85, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "49696f30",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.159175, 0, 0, 0, -0.153995, -0.0936223, 0, -0.0001443, 0, 0, 1, 0, 1384.85, 977.7, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "32142359",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.239763, 0, 0, 0, -0.10745, -0.0653249, 0, -0.0001007, 0, 0, 1, 0, 1066.5, 1144.42, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "e7b173fb",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.118418, 0.0612481, 0, 0.000102, 0, 0.3, 0, 0, 0, 0, 1, 0, 0, 300, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "61d3e8f4",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(0.148797, 0.0769603, 0, 0.0001282, 0, 0.244425, 0, 0, 0, 0, 1, 0, 214.9, 600, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "0e302654",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.0993186, -0.0612481, 0, -0.000102, 0, 0.244425, 0, 0, 0, 0, 1, 0, 1918.1, 355.575, 0, 1)"
+              },
+              {
+                "images": 1,
+                "opacity": "1",
+                "pixels": "5b656605",
+                "imageTransform": "none",
+                "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+                "transform": "matrix3d(-0.124797, -0.0769603, 0, -0.0001282, 0, 0.18885, 0, 0, 0, 0, 1, 0, 1703.2, 600, 0, 1)"
+              }
+            ]
+          },
+          "trail": [],
+          "viewport": {
+            "background": "oklch(0.145 0 0)",
+            "cursor": "default",
+            "dots": true,
+            "infiniteBackgroundColor": null,
+            "panState": "idle"
+          },
+          "world": {
+            "offsetX": "0",
+            "offsetY": "0",
+            "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+            "zoom": "100"
+          }
+        }
+      },
+      "workspacePresent": true,
+      "workspaceOptions": [
+        "Blanc",
+        "Dots"
+      ],
+      "persisted": {
+        "appearance.theme.v1": 4,
+        "toolcraft:toolcraft:state:v2": 11543
+      },
+      "reload": {
+        "after": {
+          "fields": {
+            "aspectRatio": "16:9▼",
+            "height": "1200",
+            "ratioInputs": [],
+            "width": "2133"
+          },
+          "values": {
+            "room.depth": 0.3,
+            "room.vanishing": "Vanishing point0.000.00",
+            "room.wallFill": "#F0F4E2",
+            "room.wallBorder.colorOpacity": "#6F7946",
+            "room.wallBorder.width": 1.3,
+            "room.innerGrid.enabled": false,
+            "room.innerGrid.depth": "<absent>",
+            "room.innerGrid.falloff": "<absent>",
+            "room.innerGrid.opacity": "<absent>",
+            "composition.firstRowScale": 100,
+            "composition.secondRowScale": 100,
+            "composition.lineGap": -12,
+            "composition.buttonGap": 6,
+            "grid.columns": 8,
+            "grid.rows": 4,
+            "grid.depthDivisions": 4,
+            "grid.color": "#6F7946",
+            "grid.opacity": 34,
+            "grid.thickness": 1.3,
+            "fineGrid.enabled": true,
+            "fineGrid.subdivision": 3,
+            "fineGrid.color": "#6F7946",
+            "fineGrid.opacity": 12,
+            "fineGrid.thickness": 0.5,
+            "tiles.perSurface": 2,
+            "tiles.interval": 1.4,
+            "tiles.shuffleStyle": "Swap",
+            "tiles.develop": 0.25,
+            "tiles.hoverLift": 0.25,
+            "tiles.fog": 0,
+            "motion.enabled": true,
+            "motion.parallax": 100,
+            "motion.smoothness": 0.5,
+            "motion.scrollNudge": 0.35,
+            "trail.enabled": true,
+            "trail.amount": 2,
+            "trail.strength": 40,
+            "trail.fade": 0.7,
+            "canvas.infinity": false,
+            "canvas.workspaceBackground": "WorkspaceBlanc▼",
+            "canvas.aspectRatio": "Aspect ratio16:9▼",
+            "canvas.size.width": "2133",
+            "canvas.size.height": "1200"
+          }
+        },
+        "before": {
+          "fields": {
+            "aspectRatio": "16:9▼",
+            "height": "1200",
+            "ratioInputs": [],
+            "width": "2133"
+          },
+          "values": {
+            "room.depth": 0.3,
+            "room.vanishing": "Vanishing point0.000.00",
+            "room.wallFill": "#F0F4E2",
+            "room.wallBorder.colorOpacity": "#6F7946",
+            "room.wallBorder.width": 1.3,
+            "room.innerGrid.enabled": false,
+            "room.innerGrid.depth": "<absent>",
+            "room.innerGrid.falloff": "<absent>",
+            "room.innerGrid.opacity": "<absent>",
+            "composition.firstRowScale": 100,
+            "composition.secondRowScale": 100,
+            "composition.lineGap": -12,
+            "composition.buttonGap": 6,
+            "grid.columns": 8,
+            "grid.rows": 4,
+            "grid.depthDivisions": 4,
+            "grid.color": "#6F7946",
+            "grid.opacity": 34,
+            "grid.thickness": 1.3,
+            "fineGrid.enabled": true,
+            "fineGrid.subdivision": 3,
+            "fineGrid.color": "#6F7946",
+            "fineGrid.opacity": 12,
+            "fineGrid.thickness": 0.5,
+            "tiles.perSurface": 2,
+            "tiles.interval": 1.4,
+            "tiles.shuffleStyle": "Swap",
+            "tiles.develop": 0.25,
+            "tiles.hoverLift": 0.25,
+            "tiles.fog": 0,
+            "motion.enabled": true,
+            "motion.parallax": 100,
+            "motion.smoothness": 0.5,
+            "motion.scrollNudge": 0.35,
+            "trail.enabled": true,
+            "trail.amount": 2,
+            "trail.strength": 40,
+            "trail.fade": 0.7,
+            "canvas.infinity": false,
+            "canvas.workspaceBackground": "WorkspaceBlanc▼",
+            "canvas.aspectRatio": "Aspect ratio16:9▼",
+            "canvas.size.width": "2133",
+            "canvas.size.height": "1200"
+          }
+        }
+      }
+    },
+    "interaction": {
+      "rest": {
+        "backWall": {
+          "background-color": "rgb(240, 244, 226)",
+          "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+          "border-left-width": "1px",
+          "border-top-left-radius": "30.24px",
+          "transform": "none",
+          "rect": {
+            "height": 679.859,
+            "width": 1146.234,
+            "x": 386.875,
+            "y": 200.063
+          },
+          "vars": {
+            "--back-wall-left": "20.150000000000002%",
+            "--back-wall-top": "18.525%",
+            "--back-wall-width": "59.699999999999996%",
+            "--back-wall-height": "62.949999999999996%"
+          }
+        },
+        "button": {
+          "margin-top": "6px",
+          "font-size": "22px",
+          "rect": {
+            "height": 62,
+            "width": 181.953,
+            "x": 869.016,
+            "y": 620.484
+          }
+        },
+        "canvasElementsInScene": 0,
+        "canvasMode": "finite",
+        "canvasSurface": {
+          "overflow": "hidden",
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          }
+        },
+        "firstRow": {
+          "font-size": "96px",
+          "gap": "27.102px",
+          "rect": {
+            "height": 101,
+            "width": 667.078,
+            "x": 626.453,
+            "y": 397.484
+          }
+        },
+        "fonts": {
+          "status": "loaded",
+          "used": [
+            "Geist",
+            "abcGravityCondensedBoldItalic",
+            "abcGravityCondensed",
+            "abcGravityExpandedItalic"
+          ]
+        },
+        "grids": {
+          "fine": {
+            "opacity": "0.12",
+            "stroke": "rgb(111, 121, 70)",
+            "stroke-width": "0.5px",
+            "lines": 48,
+            "rects": 8
+          },
+          "main": {
+            "opacity": "0.34",
+            "stroke": "rgb(111, 121, 70)",
+            "stroke-width": "1.3px",
+            "lines": 20,
+            "rects": 3
+          }
+        },
+        "innerGrid": null,
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        },
+        "room": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "secondRow": {
+          "font-size": "128px",
+          "margin-top": "-12px",
+          "rect": {
+            "height": 128,
+            "width": 662.188,
+            "x": 628.891,
+            "y": 486.484
+          }
+        },
+        "section": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "styleHeight": "1080px",
+          "styleWidth": "1920px"
+        },
+        "tiles": {
+          "count": 9,
+          "slots": [
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "59cda6e8",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.24, 0, 0, 0, 0.107556, 0.0556213, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "b2c95e9e",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.19164, 0, 0, 0, 0.138617, 0.0716839, 0, 0.0001443, 0, 0, 1, 0, 1151.64, 100.035, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "c69c7865",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.19164, 0, 0, 0, -0.107556, -0.0653794, 0, -0.000112, 0, 0, 1, 0, 385.08, 979.965, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "49696f30",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.14328, 0, 0, 0, -0.138617, -0.0842601, 0, -0.0001443, 0, 0, 1, 0, 1246.56, 879.93, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "32142359",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.21582, 0, 0, 0, -0.0967199, -0.0587924, 0, -0.0001007, 0, 0, 1, 0, 960, 1029.98, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "e7b173fb",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.106593, 0.0551232, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "61d3e8f4",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.133938, 0.0692643, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 193.44, 540, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "0e302654",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(-0.0894007, -0.0551232, 0, -0.000102, 0, 0.219983, 0, 0, 0, 0, 1, 0, 1726.56, 320.017, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "5b656605",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(-0.112335, -0.0692643, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1533.12, 540, 0, 1)"
+            }
+          ]
+        },
+        "trail": [],
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        },
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        }
+      },
+      "pointerSettled": true,
+      "pointer": {
+        "backWall": {
+          "background-color": "rgb(240, 244, 226)",
+          "border-left-color": "color(srgb 0.435294 0.47451 0.27451 / 0.34)",
+          "border-left-width": "1px",
+          "border-top-left-radius": "30.24px",
+          "transform": "matrix(1, 0, 0, 1, 139.776, -43.2)",
+          "rect": {
+            "height": 679.859,
+            "width": 1146.234,
+            "x": 526.651,
+            "y": 156.862
+          },
+          "vars": {
+            "--back-wall-left": "20.150000000000002%",
+            "--back-wall-top": "18.525%",
+            "--back-wall-width": "59.699999999999996%",
+            "--back-wall-height": "62.949999999999996%"
+          }
+        },
+        "button": {
+          "margin-top": "6px",
+          "font-size": "22px",
+          "rect": {
+            "height": 62,
+            "width": 181.953,
+            "x": 1008.792,
+            "y": 577.284
+          }
+        },
+        "canvasElementsInScene": 0,
+        "canvasMode": "finite",
+        "canvasSurface": {
+          "overflow": "hidden",
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          }
+        },
+        "firstRow": {
+          "font-size": "96px",
+          "gap": "27.102px",
+          "rect": {
+            "height": 101,
+            "width": 667.078,
+            "x": 766.229,
+            "y": 354.284
+          }
+        },
+        "fonts": {
+          "status": "loaded",
+          "used": [
+            "Geist",
+            "abcGravityCondensedBoldItalic",
+            "abcGravityCondensed",
+            "abcGravityExpandedItalic"
+          ]
+        },
+        "grids": {
+          "fine": {
+            "opacity": "0.12",
+            "stroke": "rgb(111, 121, 70)",
+            "stroke-width": "0.5px",
+            "lines": 48,
+            "rects": 8
+          },
+          "main": {
+            "opacity": "0.34",
+            "stroke": "rgb(111, 121, 70)",
+            "stroke-width": "1.3px",
+            "lines": 20,
+            "rects": 3
+          }
+        },
+        "innerGrid": null,
+        "productScene": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "status": "ready",
+          "style": "height: 1080px; left: -960px; top: -540px; width: 1920px;"
+        },
+        "room": {
+          "height": 1080,
+          "width": 1920,
+          "x": 340,
+          "y": 110
+        },
+        "secondRow": {
+          "font-size": "128px",
+          "margin-top": "-12px",
+          "rect": {
+            "height": 128,
+            "width": 662.188,
+            "x": 768.667,
+            "y": 443.284
+          }
+        },
+        "section": {
+          "rect": {
+            "height": 1080,
+            "width": 1920,
+            "x": 340,
+            "y": 110
+          },
+          "styleHeight": "1080px",
+          "styleWidth": "1920px"
+        },
+        "tiles": {
+          "count": 9,
+          "slots": [
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "59cda6e8",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.24, 0, 0, 0, 0.146415, 0.0436113, 0, 0.000112, 0, 0, 1, 0, 480, 0, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "b2c95e9e",
+              "imageTransform": "matrix(1.00176, 0, 0, 1.00176, 0, 0)",
+              "shadow": "rgba(20, 24, 9, 0.24) 0px 12px 32px 0px",
+              "transform": "matrix3d(0.19164, 0, 0, 0, 0.188698, 0.0562056, 0, 0.0001443, 0, 0, 1, 0, 1221.53, 78.435, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "c69c7865",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.19164, 0, 0, 0, -0.146415, -0.0533694, 0, -0.000112, 0, 0, 1, 0, 454.968, 958.365, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "49696f30",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.14328, 0, 0, 0, -0.188698, -0.0687817, 0, -0.0001443, 0, 0, 1, 0, 1386.34, 836.73, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "32142359",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.21582, 0, 0, 0, -0.131664, -0.0479924, 0, -0.0001007, 0, 0, 1, 0, 994.944, 1019.18, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "e7b173fb",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.145104, 0.0432208, 0, 0.000102, 0, 0.27, 0, 0, 0, 0, 1, 0, 0, 270, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "61d3e8f4",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(0.182329, 0.0543084, 0, 0.0001282, 0, 0.219983, 0, 0, 0, 0, 1, 0, 263.328, 518.4, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "0e302654",
+              "imageTransform": "matrix(1.00861, 0, 0, 1.00861, 0, 0)",
+              "shadow": "rgba(20, 24, 9, 0.24) 0px 12px 32px 0px",
+              "transform": "matrix3d(-0.127912, -0.0432208, 0, -0.000102, 0, 0.219982, 0, 0, 0, 0, 1, 0, 1796.45, 298.418, 0, 1)"
+            },
+            {
+              "images": 1,
+              "opacity": "1",
+              "pixels": "5b656605",
+              "imageTransform": "none",
+              "shadow": "rgba(20, 24, 9, 0) 0px 0px 0px 0px",
+              "transform": "matrix3d(-0.160726, -0.0543084, 0, -0.0001282, 0, 0.169965, 0, 0, 0, 0, 1, 0, 1672.9, 496.8, 0, 1)"
+            }
+          ]
+        },
+        "trail": [],
+        "viewport": {
+          "background": "oklch(0.145 0 0)",
+          "cursor": "default",
+          "dots": true,
+          "infiniteBackgroundColor": null,
+          "panState": "idle"
+        },
+        "world": {
+          "offsetX": "0",
+          "offsetY": "0",
+          "style": "transform: translate(0px, 0px) scale(1); transform-origin: 0px 0px;",
+          "zoom": "100"
+        }
+      },
+      "link": {
+        "href": "https://www.recraft.ai/auth/login?callbackUrl=%2F",
+        "target": null
+      }
+    },
+    "interactionValues": {
+      "room.depth": 0.3,
+      "room.vanishing": "Vanishing point0.000.00",
+      "room.wallFill": "#F0F4E2",
+      "room.wallBorder.colorOpacity": "#6F7946",
+      "room.wallBorder.width": 1.3,
+      "room.innerGrid.enabled": false,
+      "room.innerGrid.depth": "<absent>",
+      "room.innerGrid.falloff": "<absent>",
+      "room.innerGrid.opacity": "<absent>",
+      "composition.firstRowScale": 100,
+      "composition.secondRowScale": 100,
+      "composition.lineGap": -12,
+      "composition.buttonGap": 6,
+      "grid.columns": 8,
+      "grid.rows": 4,
+      "grid.depthDivisions": 4,
+      "grid.color": "#6F7946",
+      "grid.opacity": 34,
+      "grid.thickness": 1.3,
+      "fineGrid.enabled": true,
+      "fineGrid.subdivision": 3,
+      "fineGrid.color": "#6F7946",
+      "fineGrid.opacity": 12,
+      "fineGrid.thickness": 0.5,
+      "tiles.perSurface": 2,
+      "tiles.interval": 5,
+      "tiles.shuffleStyle": "Swap",
+      "tiles.develop": 0.25,
+      "tiles.hoverLift": 1,
+      "tiles.fog": 0,
+      "motion.enabled": true,
+      "motion.parallax": 100,
+      "motion.smoothness": 0.5,
+      "motion.scrollNudge": 0,
+      "trail.enabled": false,
+      "trail.amount": "<absent>",
+      "trail.strength": "<absent>",
+      "trail.fade": "<absent>",
+      "canvas.infinity": false,
+      "canvas.workspaceBackground": "WorkspaceDots▼",
+      "canvas.aspectRatio": "Aspect ratio16:9▼",
+      "canvas.size.width": "1920",
+      "canvas.size.height": "1080"
+    }
+  },
+  "url": "http://127.0.0.1:4303/",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+  "viewport": {
+    "width": 2600,
+    "height": 1300
+  }
+}

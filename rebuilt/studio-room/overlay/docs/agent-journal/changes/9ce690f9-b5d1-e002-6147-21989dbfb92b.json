@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changeId": "9ce690f9-b5d1-e002-6147-21989dbfb92b",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:49:18.274Z",
+  "updatedAt": "2026-11-30T10:49:18.274Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4.md",
+    "sourceHash": "68bd99c7eeb1585b289a76c8a054a116f988d21b8ee4c05334e3c5e3730e09c4",
+    "startLine": 152,
+    "endLine": 160,
+    "occurredAt": null,
+    "text": "### Iteration 6 — Publish the verified corrections\n\n- Request: “заливай в версель”, following the notice that the public deployment still had old code. This authorizes updating the existing public Studio Room project.\n- Publication: Committed the checked product changes as 7bbce689db4e149da01baf6cd6eca8e045a8d6b1 and pushed normally to docs-new. Vercel's existing Git integration created production dpl_261XdDZ4k7WJWeK3ubpx57LtSFNs and reported READY for that exact commit. No unrelated working changes or project configuration were published.\n- Stable URL: https://studio-room-pixelpoint.vercel.app/demos/studio-room. The alias is attached to studio-room-8b4xgi167-pixelpoint.vercel.app.\n- Public browser check: HTTP 200, Recraft Studio Room title, 24 loaded uploader thumbnails, 9 loaded room tiles, fine/main grids below tiles, wall above tiles, rotation updates the loaded room image, no page errors.\n- Prior focused unit/browser/build checks remain the authority for the implementation; deployment did not rerun aggregate certification or performance. Release evidence is recorded in .toolcraft/browser-artifacts/publication-20260909.json.\n\n"
+  },
+  "title": "Iteration 6 — Publish the verified corrections",
+  "request": {
+    "text": "“заливай в версель”, following the notice that the public deployment still had old code. This authorizes updating the existing public Studio Room project.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

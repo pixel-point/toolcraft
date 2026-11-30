@@ -1,0 +1,28 @@
+# examples/studio-room: tsc -p tsconfig.json --noEmit
+tsc exit=0
+
+# pristine starter: tsc -p tsconfig.json --noEmit
+src/toolcraft/runtime/react/timeline/timeline-keyframe-row.tsx(326,21): error TS2322: Type 'CSSProperties' is not assignable to type 'MotionStyle'.
+  Type 'Properties<string | number, string & {}>' is not assignable to type 'MakeCustomValueType<{ pathLength?: number | MotionValue<number> | MotionValue<string> | MotionValue<any> | undefined; pathOffset?: number | MotionValue<number> | MotionValue<...> | MotionValue<...> | undefined; pathSpacing?: number | ... 3 more ... | undefined; }>'.
+    Types of property 'pathLength' are incompatible.
+      Type 'PathLength | undefined' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+        Type '"none"' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+src/toolcraft/runtime/react/timeline/timeline-panel.tsx(391,7): error TS2322: Type 'CSSProperties' is not assignable to type 'MotionStyle'.
+  Type 'Properties<string | number, string & {}>' is not assignable to type 'MakeCustomValueType<{ pathLength?: number | MotionValue<number> | MotionValue<string> | MotionValue<any> | undefined; pathOffset?: number | MotionValue<number> | MotionValue<...> | MotionValue<...> | undefined; pathSpacing?: number | ... 3 more ... | undefined; }>'.
+    Types of property 'pathLength' are incompatible.
+      Type 'PathLength | undefined' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+        Type '"none"' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+exit=2
+
+# fresh assembly: tsc -p tsconfig.json --noEmit
+src/toolcraft/runtime/react/timeline/timeline-keyframe-row.tsx(326,21): error TS2322: Type 'CSSProperties' is not assignable to type 'MotionStyle'.
+  Type 'Properties<string | number, string & {}>' is not assignable to type 'MakeCustomValueType<{ pathLength?: number | MotionValue<number> | MotionValue<string> | MotionValue<any> | undefined; pathOffset?: number | MotionValue<number> | MotionValue<...> | MotionValue<...> | undefined; pathSpacing?: number | ... 3 more ... | undefined; }>'.
+    Types of property 'pathLength' are incompatible.
+      Type 'PathLength | undefined' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+        Type '"none"' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+src/toolcraft/runtime/react/timeline/timeline-panel.tsx(391,7): error TS2322: Type 'CSSProperties' is not assignable to type 'MotionStyle'.
+  Type 'Properties<string | number, string & {}>' is not assignable to type 'MakeCustomValueType<{ pathLength?: number | MotionValue<number> | MotionValue<string> | MotionValue<any> | undefined; pathOffset?: number | MotionValue<number> | MotionValue<...> | MotionValue<...> | undefined; pathSpacing?: number | ... 3 more ... | undefined; }>'.
+    Types of property 'pathLength' are incompatible.
+      Type 'PathLength | undefined' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+        Type '"none"' is not assignable to type 'number | MotionValue<number> | MotionValue<string> | CustomValueType | MotionValue<any> | undefined'.
+exit=2
