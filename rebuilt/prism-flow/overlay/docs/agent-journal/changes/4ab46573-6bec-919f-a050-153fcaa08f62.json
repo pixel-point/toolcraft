@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "4ab46573-6bec-919f-a050-153fcaa08f62",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.038Z",
+  "updatedAt": "2026-11-30T11:15:17.038Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 236,
+    "endLine": 246,
+    "occurredAt": null,
+    "text": "### Iteration 28 — Curve: the sheet's trajectory bends into ribbon shapes\n\n- Request: Not sine-like harmonic tweaks — bend the wave itself into different large-scale shapes, like the supplied glossy-ribbon reference (a deep swooping band with a fold).\n- Decision: A static view-space macro-curve applied where view shift and tilt already act, before the march: `uv.y += uCurveAmp * dispersionCurveProfile(uv.x)`. The Curve select offers Line (reference), Valley (parabolic sag), Arch, S-curve (`u(u²−1.1)`, the reference image's crossing swoop), Drape (long sine), and Cradle (catenary sag with steep walls); Curve depth scales the bend (0–100 → 0–0.85 view units). The reference waves keep traveling along the bent trajectory, every mode/effect composes with it, and the Lens post-pass distorts the already-bent sheet automatically. The profile is time-free, so march cardinality and the loop seam are untouched.\n- Alternatives rejected: crest waveshaping (triangle/saw/plateau harmonics — prototyped, explicitly not what was asked); bending the surface in world space (perspective makes the screen shape unpredictable and dims grazing energy on steep slopes — measured on the world-split experiment earlier); a second march for a folded ribbon (doubles the fixed 38-step cost).\n- State/output mapping: `dispersion.curve` (select) → uCurveForm branch, `dispersion.curveDepth` (slider) → uCurveAmp; defaults Line/0 reproduce the reference frame byte-exactly (harness diff 0). Field Distribution inventory, acceptance rows with full option coverage, pipeline drag/change invalidation, verification-impact ids, and the browser spec (slider + select proofs) follow the Tilt/bend pattern.\n- User-visible result: The ribbon can sag into a valley, arch over the frame, swoop through an S like the reference image, drape in a long sine, or hang in a steep cradle, at adjustable depth — while waves, spectra, sparkle/grain, and export behave exactly as before; existing scenes are untouched at the default Line.\n- Verification: Harness on the assembled live shader — Line@0 vs reference max channel diff 0; wrap seam diff 0 for all six profiles; sign/orientation of each profile measured from the rendered beam rows. Typecheck on the working tree after the change. `npm run test` / the protected functional delivery gate remains the final authority.\n- Risks: Very deep curves push the sheet's grazing band toward steeper screen slopes where it naturally thins (reads as perspective foreshortening); the reference image's solid 3D fold with self-occlusion is out of scope for a single height-field march.\n\n"
+  },
+  "title": "Iteration 28 — Curve: the sheet's trajectory bends into ribbon shapes",
+  "request": {
+    "text": "Not sine-like harmonic tweaks — bend the wave itself into different large-scale shapes, like the supplied glossy-ribbon reference (a deep swooping band with a fold).",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "A static view-space macro-curve applied where view shift and tilt already act, before the march: `uv.y += uCurveAmp * dispersionCurveProfile(uv.x)`. The Curve select offers Line (reference), Valley (parabolic sag), Arch, S-curve (`u(u²−1.1)`, the reference image's crossing swoop), Drape (long sine), and Cradle (catenary sag with steep walls); Curve depth scales the bend (0–100 → 0–0.85 view units). The reference waves keep traveling along the bent trajectory, every mode/effect composes with it, and the Lens post-pass distorts the already-bent sheet automatically. The profile is time-free, so march cardinality and the loop seam are untouched.",
+  "result": "The ribbon can sag into a valley, arch over the frame, swoop through an S like the reference image, drape in a long sine, or hang in a steep cradle, at adjustable depth — while waves, spectra, sparkle/grain, and export behave exactly as before; existing scenes are untouched at the default Line.",
+  "checks": [
+    "Harness on the assembled live shader — Line@0 vs reference max channel diff 0; wrap seam diff 0 for all six profiles; sign/orientation of each profile measured from the rendered beam rows. Typecheck on the working tree after the change. `npm run test` / the protected functional delivery gate remains the final authority."
+  ],
+  "risks": [
+    "Very deep curves push the sheet's grazing band toward steeper screen slopes where it naturally thins (reads as perspective foreshortening); the reference image's solid 3D fold with self-occlusion is out of scope for a single height-field march.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

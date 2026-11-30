@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "3b349dc3-e073-2861-0f5d-0341860b4867",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.029Z",
+  "updatedAt": "2026-11-30T11:15:17.029Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 152,
+    "endLine": 170,
+    "occurredAt": null,
+    "text": "### Iteration 34 — Porcelain two-tone spectrum preset\n\n- Request: Implement the approved Porcelain Spectrum preset plan and avoid unnecessary verification.\n- Task type: Tier 2 schema/product-behavior extension to an existing finite Spectrum select.\n- User-visible result: Spectrum now includes Porcelain after Ice, producing cool periwinkle lows, warm ivory highlights, and restrained neutral transitions without changing the default Prism workspace or background.\n- Source/reference checked: The supplied ribbed-ceiling photo study and the approved comparison board at `.toolcraft/browser-artifacts/porcelain-preset-board.png`, plus the existing cosine-palette preset and shader data path.\n- Reference inputs: `docs/superpowers/plans/2026-09-03-porcelain-spectrum-preset.md` and `.toolcraft/browser-artifacts/porcelain-preset-board.png`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md` and `core/layout.md`; Implementation references `schema-reference.md` and `component-rules.md`; plus the writing-plans workflow.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; Porcelain only changes the existing spectral palette selection.\n- Interaction ownership: Spectrum remains panel-owned through the existing select, while the canvas remains the product-pixel output used to judge the palette.\n- Decision: Add `porcelain` as a built-in palette preset with `amp [0.31, 0.24, 0.05]`, `base [0.93, 0.98, 1.05]`, chroma `1`, and phases `[π/2, π/2, 3π/2]`. Keep the preset table alphabetic, place the visible option after Ice, preserve Prism as the default, and leave Background unchanged.\n- Alternatives rejected: Changing the default background would affect every preset; replacing Prism would alter existing workspaces; adding new controls, uniforms, or a second palette pass is unnecessary because the current spectrum target and fixed palette uniforms already express the requested look.\n- State/output mapping: `dispersion.spectrum = porcelain` resolves through the existing settings reader to the fixed preset table, then uses the same palette uniforms and single field pass as every other built-in Spectrum. Persistence, Settings Transfer, timeline playback, preview, and image export inherit the existing target behavior.\n- Performance intent: ordinary-product-work.\n- Performance model: This adds one finite lookup value and constant preset data only. It adds no renderer pass, shader branch, texture, loop, allocation, workload dimension, or invalidation path.\n- Verification: Focused product/schema tests, typecheck, and one live browser smoke-check are used for this user-directed pass. One bare `npm run verify:delivery` remains the protected delivery authority but is intentionally not run because the user requested no extra checks; no performance suite is authorized.\n- Risks: The palette was tuned against the approved reference board; exact appearance still depends on the user's chosen intensity, glow, background, and other existing field settings.\n"
+  },
+  "title": "Iteration 34 — Porcelain two-tone spectrum preset",
+  "request": {
+    "text": "Implement the approved Porcelain Spectrum preset plan and avoid unnecessary verification.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add `porcelain` as a built-in palette preset with `amp [0.31, 0.24, 0.05]`, `base [0.93, 0.98, 1.05]`, chroma `1`, and phases `[π/2, π/2, 3π/2]`. Keep the preset table alphabetic, place the visible option after Ice, preserve Prism as the default, and leave Background unchanged.",
+  "result": "Spectrum now includes Porcelain after Ice, producing cool periwinkle lows, warm ivory highlights, and restrained neutral transitions without changing the default Prism workspace or background.",
+  "checks": [
+    "Focused product/schema tests, typecheck, and one live browser smoke-check are used for this user-directed pass. One bare `npm run verify:delivery` remains the protected delivery authority but is intentionally not run because the user requested no extra checks; no performance suite is authorized."
+  ],
+  "risks": [
+    "The palette was tuned against the approved reference board; exact appearance still depends on the user's chosen intensity, glow, background, and other existing field settings.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "57548bcc-5dc0-7e51-54e3-82731a4fe734",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.018Z",
+  "updatedAt": "2026-11-30T11:15:17.018Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 40,
+    "endLine": 57,
+    "occurredAt": null,
+    "text": "### Iteration 40 — Prism Flow standalone deployment\n\n- Request: Deploy the current dispersion-v1 app like the existing examples on docs-new and choose a more descriptive name; the proposed Prism Flow name and deployment scheme were approved with \"делай\".\n- Task type: Tier 4 standalone import/deployment with identity-only product metadata changes.\n- User-visible result: The app is called Prism Flow, has its own gallery card, and uses the standard /demos/prism-flow route and dedicated Vercel project.\n- Source/reference checked: Current working tree at toolcraft-apps/dispersion-v1, its running editor, existing examples, gallery registry, and live Git-linked Vercel settings for Mesh Gradient and Micrographics.\n- Reference inputs: Existing dispersion-v1 source and running application; no new visual design.\n- Docs/contracts read: workflow.md, core/runtime-boundary.md, assembly-workflow.md, decision-contract.md, acceptance-testing.md; brainstorming, writing-plans, and Vercel deployment workflows.\n- Contract rules applied: runtime-shell-required, reference-clone-source-of-truth, persistence-policy-explicit, output-export-required, workflow-required.\n- View interaction intent: Unchanged non-spatial optical field; no new camera or canvas interactions.\n- Interaction ownership: Existing controls, timeline, canvas navigation, and export ownership remain unchanged.\n- Decision: Import the portable working tree without local diagnostics, preserve all renderer/default/runtime bytes, and rename public identity, panel title, persistence/settings identity, and exported filenames. Re-export only the authorized HTML/app identity metadata through the upstream integrity writer; preserve every other protected hash.\n- Alternatives rejected: Redesigning or rebuilding controls, overwriting the source folder, upgrading the copied runtime, changing animation/defaults, creating a separate GitHub repository, or merging the website into main.\n- State/output mapping: Existing schema values still feed the same retained preview/export pipeline. The new persistence key isolates this published app from older local Dispersion workspaces.\n- Performance intent: ordinary-product-work.\n- Verification: One bare `npm run verify:delivery` is the protected delivery authority; hosting identity/base-path and website route/gallery checks additionally cover this deployment adaptation. No measured performance audit is requested.\n- Risks: The source contains recent uncommitted product updates; they are intentionally imported as the source of truth. Website production publication remains separate from the docs-new branch.\n"
+  },
+  "title": "Iteration 40 — Prism Flow standalone deployment",
+  "request": {
+    "text": "Deploy the current dispersion-v1 app like the existing examples on docs-new and choose a more descriptive name; the proposed Prism Flow name and deployment scheme were approved with \"делай\".",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Import the portable working tree without local diagnostics, preserve all renderer/default/runtime bytes, and rename public identity, panel title, persistence/settings identity, and exported filenames. Re-export only the authorized HTML/app identity metadata through the upstream integrity writer; preserve every other protected hash.",
+  "result": "The app is called Prism Flow, has its own gallery card, and uses the standard /demos/prism-flow route and dedicated Vercel project.",
+  "checks": [
+    "One bare `npm run verify:delivery` is the protected delivery authority; hosting identity/base-path and website route/gallery checks additionally cover this deployment adaptation. No measured performance audit is requested."
+  ],
+  "risks": [
+    "The source contains recent uncommitted product updates; they are intentionally imported as the source of truth. Website production publication remains separate from the docs-new branch.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "b2c9a67e-4e92-e0a4-4a95-ef56fe1fada3",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.023Z",
+  "updatedAt": "2026-11-30T11:15:17.023Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 95,
+    "endLine": 113,
+    "occurredAt": null,
+    "text": "### Iteration 37 — Mask application comparison toggle\n\n- Request: Add another toggle that shows the dispersion result with masks and without masks, without unnecessary checks.\n- Task type: Tier 3 focused schema and renderer-output behavior change because one persistent control changes preview and export pixels.\n- User-visible result: The Masks section now includes Apply masks. On preserves the soft-union clipping; off shows the same complete dispersion composition without clipping. Show masks remains an independent red preview-only overlay.\n- Source/reference checked: The current mask values, built-in Masks section, shared WebGL mask uniforms, fragment composite, preview renderer, export renderer, acceptance rows, and canonical renderer pipeline.\n- Reference inputs: Current product implementation only; no external reference.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`, `core/setup-export.md`, and `core/media-upload.md`; Implementation references `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, and `performance.md`; Verification reference `acceptance-testing.md`; plus brainstorming and writing-plans workflows.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `interaction-surface-ownership`, `renderer-technique-inventory`, `output-export-required`, `acceptance-product-observable`, `persistence-policy-explicit`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; this is a two-dimensional output mode, not a camera or canvas manipulation.\n- Interaction ownership: Apply masks is panel-owned as a persistent product property. A canvas gesture was rejected because it would hide the active comparison state and duplicate a simple controls-panel setting.\n- Decision: Add the built-in `switch` target `masks.enabled`, default it to true to preserve current output, and feed it to one retained shader uniform. The mask count remains available for Show masks even when application is off. Preview and export both consume the selected application state, while export still forces only the red overlay off.\n- Alternatives rejected: Reusing Show masks would couple editor visualization to product clipping; clearing the collection would destroy mask geometry instead of providing a comparison; changing the mask count uniform to zero would also prevent the red preview overlay from showing stored masks.\n- State/output mapping: `masks.enabled` normalizes through the shared settings reader and maps to `uMaskEnabled`. The fragment composite selects either soft-union coverage or identity coverage before saturation and dithering. `masks.preview` remains a separate preview-only uniform, and the export callback consumes `masks.enabled` from the same state while forcing `maskPreview: false`.\n- Performance intent: ordinary-product-work.\n- Performance model: One boolean uniform and constant-cost branch join the existing retained preview/export passes. Mask count, pass count, allocations, texture lifecycle, render scale, and the fixed twelve-mask workload boundary remain unchanged.\n- Verification: One bare `npm run verify:delivery` remains the protected delivery authority. Per the user's request, this pass runs only TypeScript typecheck and focused mask/schema/performance-structure unit tests; full delivery, full browser, export matrices, and measured performance are skipped.\n- Risks: The browser acceptance scenario is registered for later protected delivery, but this deliberately lightweight pass does not execute the full browser/export proof.\n"
+  },
+  "title": "Iteration 37 — Mask application comparison toggle",
+  "request": {
+    "text": "Add another toggle that shows the dispersion result with masks and without masks, without unnecessary checks.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add the built-in `switch` target `masks.enabled`, default it to true to preserve current output, and feed it to one retained shader uniform. The mask count remains available for Show masks even when application is off. Preview and export both consume the selected application state, while export still forces only the red overlay off.",
+  "result": "The Masks section now includes Apply masks. On preserves the soft-union clipping; off shows the same complete dispersion composition without clipping. Show masks remains an independent red preview-only overlay.",
+  "checks": [
+    "One bare `npm run verify:delivery` remains the protected delivery authority. Per the user's request, this pass runs only TypeScript typecheck and focused mask/schema/performance-structure unit tests; full delivery, full browser, export matrices, and measured performance are skipped."
+  ],
+  "risks": [
+    "The browser acceptance scenario is registered for later protected delivery, but this deliberately lightweight pass does not execute the full browser/export proof.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

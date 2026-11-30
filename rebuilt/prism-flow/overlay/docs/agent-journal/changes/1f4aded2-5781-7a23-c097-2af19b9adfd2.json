@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "1f4aded2-5781-7a23-c097-2af19b9adfd2",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.021Z",
+  "updatedAt": "2026-11-30T11:15:17.021Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 77,
+    "endLine": 94,
+    "occurredAt": null,
+    "text": "### Iteration 38 — One-off seamless 4K ProRes loop artifact\n\n- Request: Export the supplied Dispersion Studio settings as a seamless video matching the exact sixty-second loop at 4K and 30 fps in ProRes.\n- Task type: Operator artifact render from current product state; no app schema, control, runtime, or product-export UI change.\n- User-visible result: One 3840×2160 Apple ProRes 422 HQ MOV containing exactly 1800 frames over 60 seconds, rendered from the supplied settings with the configured background and two enabled soft masks.\n- Source/reference checked: `/Users/kusnizza/Downloads/dispersion-studio-settings.json`, the current normalized settings reader, retained WebGL renderer, mask uniforms, and timeline phase mapping.\n- Reference inputs: `/Users/kusnizza/Downloads/dispersion-studio-settings.json`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/timeline-animation.md`, and `core/setup-export.md`; plus brainstorming and writing-plans workflows.\n- Contract rules applied: `timeline-enabled-behavior`, `output-export-required`, `renderer-technique-inventory`, and `workflow-required` for deterministic frame scheduling and artifact fidelity.\n- View interaction intent: Remains `non-spatial`; the render uses the existing fixed two-dimensional product frame.\n- Interaction ownership: None added. This is an operator-produced artifact from a settings snapshot, not a new panel or canvas operation.\n- Decision: Render the exact current WebGL product at progress `frame / 1800`, include frames 0 through 1799 once, verify progress 0 and 1 have the same renderer signature, and encode hardware-assisted Apple ProRes 422 HQ in a MOV container at fixed 30 fps. Keep Background on and use opaque 10-bit 4:2:2 output because the supplied settings request an included background.\n- Alternatives rejected: Duplicating frame zero at the end would make the file longer than sixty seconds and introduce a held frame; upscaling a lower-resolution render would not be true 4K; browser MP4/WebM would not satisfy ProRes; ProRes 4444 would add unnecessary alpha and substantially larger output for an opaque composition.\n- State/output mapping: The settings snapshot is normalized by `readDispersionSettings`; every frame uses the shared `createDispersionGlResource` renderer with `loopSeconds: 60`, `maskPreview: false`, and the exact scheduled progress. Raw 4K RGBA frames feed the ProRes encoder without an intermediate lossy codec.\n- Performance intent: ordinary artifact generation; no product performance measurement or certification.\n- Verification: The renderer seam signature matched at progress 0 and 1. `ffprobe` reported codec `prores`, profile `HQ`, tag `apch`, pixel format `yuv422p10le`, 3840×2160, frame rates `30/1`, duration `60.000000`, and exactly 1800 decoded frames.\n- Risks: ProRes 422 HQ is opaque and optimized for editing rather than compact delivery; the resulting file is approximately 1.54 GB.\n"
+  },
+  "title": "Iteration 38 — One-off seamless 4K ProRes loop artifact",
+  "request": {
+    "text": "Export the supplied Dispersion Studio settings as a seamless video matching the exact sixty-second loop at 4K and 30 fps in ProRes.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Render the exact current WebGL product at progress `frame / 1800`, include frames 0 through 1799 once, verify progress 0 and 1 have the same renderer signature, and encode hardware-assisted Apple ProRes 422 HQ in a MOV container at fixed 30 fps. Keep Background on and use opaque 10-bit 4:2:2 output because the supplied settings request an included background.",
+  "result": "One 3840×2160 Apple ProRes 422 HQ MOV containing exactly 1800 frames over 60 seconds, rendered from the supplied settings with the configured background and two enabled soft masks.",
+  "checks": [
+    "The renderer seam signature matched at progress 0 and 1. `ffprobe` reported codec `prores`, profile `HQ`, tag `apch`, pixel format `yuv422p10le`, 3840×2160, frame rates `30/1`, duration `60.000000`, and exactly 1800 decoded frames."
+  ],
+  "risks": [
+    "ProRes 422 HQ is opaque and optimized for editing rather than compact delivery; the resulting file is approximately 1.54 GB.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

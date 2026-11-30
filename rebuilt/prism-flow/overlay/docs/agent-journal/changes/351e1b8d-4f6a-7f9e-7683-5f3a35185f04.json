@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "351e1b8d-4f6a-7f9e-7683-5f3a35185f04",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.039Z",
+  "updatedAt": "2026-11-30T11:15:17.039Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 247,
+    "endLine": 265,
+    "occurredAt": null,
+    "text": "### Iteration 27 — Natural projected Grain Surface distribution\n\n- Request: distribution surface как-то нереалистично работает\n- Task type: Renderer/canvas visual correction to the existing Grain distribution branch.\n- User-visible result: Surface now distributes the undistorted Paper grains smoothly across the projected 3D light sheet instead of creating synthetic crest islands. Grain remains luminous over the wave and no longer replaces or darkens the white caustic; Screen keeps its existing flat source-over appearance.\n- Source/reference checked: Fixed browser captures of the same paused Grain frame in Screen and Surface, the current 38-step raymarch accumulator, and the pinned official Paper Grain noise, shape, and color-ramp recipe.\n- Reference inputs: The current app and the user's direct visual feedback; no new external reference.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `decision-contract.md`, `core/runtime-boundary.md`, and `core/performance.md`; Implementation routes `component-rules.md`, `renderer-technique.md`, and `performance.md`; plus brainstorming, systematic-debugging, writing-plans, and browser workflows.\n- Contract rules applied: `reference-clone-source-of-truth`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the correction changes only a projected output mask inside the retained WebGL material.\n- Interaction ownership: Distribution stays panel-owned through the existing Screen/Surface select, and the canvas remains the product-pixel output. No duplicate canvas operation is introduced.\n- Decision: Keep Paper's output-pixel `grain_uv` and complete grain recipe unchanged. Replace the discontinuous weighted-position height/noise map with an exposure-style projection of accumulated ray/sheet hit energy, `1 - exp(-k * sheetW)`, and use it exactly once as final alpha coverage. Keep Grain Amount as Paper's sole density/color input. Preserve Screen source-over compositing and use non-darkening spectral emission only for Surface.\n- Alternatives rejected: Sampling Paper noise in 3D would bend and resize individual grains; adding another value-noise terrain recreates synthetic islands; selecting only positive wave height suppresses equally real troughs; multiplying both Paper Amount and opacity couples placement to color and density; replacing the wave with grain color flattens the caustic.\n- State/output mapping: `effect.grain.distribution = screen` remains uniform Area-masked Paper compositing. `surface` converts the existing constant-cost `sheetW` accumulator into continuous projected coverage, while Amount, Scale, Softness, Distortion, Drift, Area, spectrum, timeline phase, preview, and image export retain their current mappings.\n- Performance intent: ordinary-product-work\n- Performance model: The change replaces constant scalar GLSL math inside the existing fixed 38-step field pass. It adds no pass, texture, loop, allocation, workload dimension, invalidation, or measured-performance authority.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Surface intentionally follows projected hit confidence rather than rotating grain dots with local normals; this preserves the requested flat, unbent particles while giving their density a stable 3D attachment.\n"
+  },
+  "title": "Iteration 27 — Natural projected Grain Surface distribution",
+  "request": {
+    "text": "distribution surface как-то нереалистично работает",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep Paper's output-pixel `grain_uv` and complete grain recipe unchanged. Replace the discontinuous weighted-position height/noise map with an exposure-style projection of accumulated ray/sheet hit energy, `1 - exp(-k * sheetW)`, and use it exactly once as final alpha coverage. Keep Grain Amount as Paper's sole density/color input. Preserve Screen source-over compositing and use non-darkening spectral emission only for Surface.",
+  "result": "Surface now distributes the undistorted Paper grains smoothly across the projected 3D light sheet instead of creating synthetic crest islands. Grain remains luminous over the wave and no longer replaces or darkens the white caustic; Screen keeps its existing flat source-over appearance.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Surface intentionally follows projected hit confidence rather than rotating grain dots with local normals; this preserves the requested flat, unbent particles while giving their density a stable 3D attachment.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

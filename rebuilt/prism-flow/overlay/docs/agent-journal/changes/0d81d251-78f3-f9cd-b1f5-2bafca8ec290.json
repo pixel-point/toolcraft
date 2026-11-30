@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "0d81d251-78f3-f9cd-b1f5-2bafca8ec290",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.046Z",
+  "updatedAt": "2026-11-30T11:15:17.046Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 384,
+    "endLine": 402,
+    "occurredAt": null,
+    "text": "### Iteration 22 — Live full-quality Lens updates during slider drag\n\n- Request: продолжай, сейчас уже не тормозит, тольк обновление нужно на лету а не при отпускании слайдера, сделай необходимые минимальные изменения, чтобы закончить задачу\n- Task type: Renderer/canvas/runtime scheduling correction and focused browser acceptance inside the existing Lens delivery.\n- User-visible result: Lens controls now update the canvas while the pointer is still held down. The renderer submits the newest exact composition at a bounded live cadence instead of waiting for a 600 ms quiet window after the gesture.\n- Source/reference checked: The current optimized renderer, the existing retained official Paper Lens pass, and the real Base UI slider pointer sequence used by product browser acceptance.\n- Reference inputs: The current app and the user's exact live-update request; no new external reference.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; `core/runtime-boundary.md`; `core/performance.md`; `renderer-technique.md`; `acceptance-testing.md`; and `performance.md`; plus brainstorming, systematic-debugging, writing-plans, and browser workflows.\n- Contract rules applied: `acceptance-product-observable`, `performance-coverage-levels`, `renderer-technique-inventory`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the change affects preview scheduling only.\n- Interaction ownership: Lens switches and sliders remain panel-owned, and the canvas remains the product-pixel output plus runtime viewport surface.\n- Decision: Replace trailing-only debounce with a 120 ms latest-value-wins live throttle and a one-frame leading delay. The interval starts after the previous exact render finishes, preventing queued stale GPU work while still producing repeated full-quality frames during a continuous drag. Add a focused Count proof that waits for `data-lens-count` before releasing the pointer.\n- Alternatives rejected: Restoring render-on-every-input recreates avoidable GPU backlog; preview downscaling, reducing Count, or changing the Paper loop violates the fidelity requirement; worker migration is not a minimal finishing change.\n- State/output mapping: Toolcraft slider values remain immediate. `data-lens-requested-count` records the newest requested state and `data-lens-count` records the exact rendered state; during browser proof both converge while `pointerdown` is still active. Export remains synchronous and full resolution.\n- Performance intent: ordinary-product-work\n- Performance model: This functional steering changes only preview invalidation frequency. Work stays one retained full-quality Paper pass per admitted tick with no new pass, allocation, sample reduction, or workload-bound change; no new measured-performance authority is requested.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Extremely slow GPUs can display fewer live ticks because the next 120 ms slot begins only after the preceding exact frame completes; this is intentional backpressure rather than visual degradation.\n"
+  },
+  "title": "Iteration 22 — Live full-quality Lens updates during slider drag",
+  "request": {
+    "text": "продолжай, сейчас уже не тормозит, тольк обновление нужно на лету а не при отпускании слайдера, сделай необходимые минимальные изменения, чтобы закончить задачу",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace trailing-only debounce with a 120 ms latest-value-wins live throttle and a one-frame leading delay. The interval starts after the previous exact render finishes, preventing queued stale GPU work while still producing repeated full-quality frames during a continuous drag. Add a focused Count proof that waits for `data-lens-count` before releasing the pointer.",
+  "result": "Lens controls now update the canvas while the pointer is still held down. The renderer submits the newest exact composition at a bounded live cadence instead of waiting for a 600 ms quiet window after the gesture.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Extremely slow GPUs can display fewer live ticks because the next 120 ms slot begins only after the preceding exact frame completes; this is intentional backpressure rather than visual degradation.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

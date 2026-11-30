@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "4b2e4ff1-5662-9a86-4d88-9d533bea90c2",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.033Z",
+  "updatedAt": "2026-11-30T11:15:17.033Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 189,
+    "endLine": 207,
+    "occurredAt": null,
+    "text": "### Iteration 32 — Restore two-axis Color Balance Pad\n\n- Request: куда делать настрйока гаммы с помощью пад компонента? почему убрали?; да давай восстанавливать\n- Task type: Broken control/state/renderer restoration with focused compound-control acceptance.\n- User-visible result: A dedicated Color Balance section again exposes the built-in Pad. Its centered position is neutral; horizontal movement grades Cyan to Red and vertical movement grades Blue to Yellow, updating the canvas live.\n- Source/reference checked: Current runtime schema and renderer path, the disconnected historical Color Balance inventory entry, current Git history, and the signed built-in Vector Pad contract.\n- Reference inputs: The current app and the user's explicit restoration request; no new external visual reference.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md`, `core/layout.md`, `decision-contract.md`, `core/runtime-boundary.md`, and `core/performance.md`; Implementation routes `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, and `performance.md`; Verification routes `acceptance-testing.md` and `performance.md`; plus systematic-debugging, brainstorming, and writing-plans workflows.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `interaction-surface-ownership`, `acceptance-product-observable`, `renderer-technique-inventory`, `persistence-policy-explicit`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the Pad grades a completed two-dimensional product image and does not introduce a spatial camera or object pose.\n- Interaction ownership: Color balance is panel-owned because exact resettable two-axis grading, persistence, settings transfer, and export parity are useful together; the canvas remains an unobstructed product-pixel surface.\n- Decision: Restore `dispersion.colorBalance` as an always-visible built-in `vector` with the `colorBalance` visual variant, Cartesian axes, and neutral `{ x: 0, y: 0 }`. Apply fixed multiplicative RGB gains after saturation in the shared field composite: positive X emphasizes red and negative X cyan; positive Y emphasizes yellow and negative Y blue. The shared field texture is then consumed by the optional retained Paper Lens pass, so preview, Lens output, and image export use the same grade.\n- Alternatives rejected: Two sliders lose the requested Pad interaction; an additive tint contaminates black and transparent pixels; changing palette anchors alters spectral construction instead of grading the completed image; a canvas gesture duplicates panel ownership and obscures color judgment.\n- State/output mapping: The Vector Pad writes `dispersion.colorBalance.{x,y}` in the bounded `[-1, 1]` domain. Settings normalization clamps both axes, the retained WebGL resource updates one `vec2` uniform on control change, and the existing composite pass converts the axes to multiplicative channel stops before edge fade, background composition, optional Lens, and export.\n- Performance intent: ordinary-product-work\n- Performance model: One constant-size `vec2` uniform and fixed RGB arithmetic are added to the existing retained composite. There are no new samples, loops, textures, passes, allocations, workload dimensions, or measured-performance authority.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The word “gamma” is represented as practical two-axis color balance, matching the requested Pad model; it is intentionally not a scalar transfer-function gamma control.\n"
+  },
+  "title": "Iteration 32 — Restore two-axis Color Balance Pad",
+  "request": {
+    "text": "куда делать настрйока гаммы с помощью пад компонента? почему убрали?; да давай восстанавливать",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Restore `dispersion.colorBalance` as an always-visible built-in `vector` with the `colorBalance` visual variant, Cartesian axes, and neutral `{ x: 0, y: 0 }`. Apply fixed multiplicative RGB gains after saturation in the shared field composite: positive X emphasizes red and negative X cyan; positive Y emphasizes yellow and negative Y blue. The shared field texture is then consumed by the optional retained Paper Lens pass, so preview, Lens output, and image export use the same grade.",
+  "result": "A dedicated Color Balance section again exposes the built-in Pad. Its centered position is neutral; horizontal movement grades Cyan to Red and vertical movement grades Blue to Yellow, updating the canvas live.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The word “gamma” is represented as practical two-axis color balance, matching the requested Pad model; it is intentionally not a scalar transfer-function gamma control.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

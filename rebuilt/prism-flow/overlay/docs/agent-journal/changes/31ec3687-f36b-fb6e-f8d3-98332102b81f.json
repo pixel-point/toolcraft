@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "31ec3687-f36b-fb6e-f8d3-98332102b81f",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.040Z",
+  "updatedAt": "2026-11-30T11:15:17.040Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 266,
+    "endLine": 284,
+    "occurredAt": null,
+    "text": "### Iteration 26 — Denser upper Grain Amount range\n\n- Request: при этих настройках мало шума все равно я хочу чтобы было еще больше и плотнее\n- Task type: Renderer/canvas visual correction with focused acceptance.\n- User-visible result: Grain Amount 100 now shows substantially more Paper-style particles and visibly greater coverage than the midpoint while preserving each grain's existing size, spectral shape, softness, and Screen/Surface placement behavior.\n- Source/reference checked: The user's supplied control-state and rendered-output captures, the pinned official Paper Grain Gradient kernel and shape recipe, and the current Dispersion grain composite.\n- Reference inputs: `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-c865079e-c40a-4d97-b965-df173906c930.png` and `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-ef9b444a-3a60-4e08-bf1c-d4df77dbf9d5.png`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `decision-contract.md`, `core/runtime-boundary.md`, and `core/performance.md`; Implementation routes `component-rules.md`, `renderer-technique.md`, and `performance.md`; Verification routes `acceptance-testing.md` and `performance.md`; plus brainstorming, systematic-debugging, writing-plans, and browser workflows.\n- Contract rules applied: `controls-product-coverage`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the change modifies procedural grain coverage and adds no camera or editable spatial object.\n- Interaction ownership: Grain Amount remains panel-owned, while the canvas remains the product output used to judge the live pixel result.\n- Decision: Keep the current Paper field as the primary layer and evaluate two decorrelated copies using translation-only UV offsets. Preserve the existing field through the middle of Amount, progressively introduce the second field over `0.48..0.82`, and the third over `0.72..1.0`. Combine their opacity with union alpha and blend their spectral colors by contribution, increasing the number of particles rather than only their brightness. Use the same stable, unwarped screen coordinate in Screen and Surface; Surface continues to affect distribution only.\n- Alternatives rejected: Raising the existing alpha gain makes the same sparse particles brighter without adding enough grain; changing Scale makes particles smaller rather than denser; world-space offsets would reintroduce grain deformation on the 3D map; a user-controlled sample-count loop would turn Amount into a workload dimension.\n- State/output mapping: `effect.grain.amount=0` remains visually neutral. Around 50 the primary Paper field remains dominant. Above the midpoint, fixed secondary and tertiary fields increase pixel coverage, reaching all three fields at 100. Scale, Softness, Distortion, Drift, Area, Distribution, preview, and image export keep their existing mappings.\n- Performance intent: ordinary-product-work\n- Performance model: The Grain branch now performs three fixed evaluations of the already-retained Paper kernel with no dynamic loop, added texture, pass, allocation, resolution bound, or user-controlled workload dimension. The extra cost applies only when Grain is active and creates no measured-performance authority.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The fixed Grain branch is heavier than one evaluation; measured performance was not requested, so this batch preserves visual authority and uses functional/browser proof only.\n"
+  },
+  "title": "Iteration 26 — Denser upper Grain Amount range",
+  "request": {
+    "text": "при этих настройках мало шума все равно я хочу чтобы было еще больше и плотнее",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep the current Paper field as the primary layer and evaluate two decorrelated copies using translation-only UV offsets. Preserve the existing field through the middle of Amount, progressively introduce the second field over `0.48..0.82`, and the third over `0.72..1.0`. Combine their opacity with union alpha and blend their spectral colors by contribution, increasing the number of particles rather than only their brightness. Use the same stable, unwarped screen coordinate in Screen and Surface; Surface continues to affect distribution only.",
+  "result": "Grain Amount 100 now shows substantially more Paper-style particles and visibly greater coverage than the midpoint while preserving each grain's existing size, spectral shape, softness, and Screen/Surface placement behavior.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The fixed Grain branch is heavier than one evaluation; measured performance was not requested, so this batch preserves visual authority and uses functional/browser proof only.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

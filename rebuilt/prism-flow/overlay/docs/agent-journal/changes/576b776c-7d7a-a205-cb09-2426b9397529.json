@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "576b776c-7d7a-a205-cb09-2426b9397529",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.041Z",
+  "updatedAt": "2026-11-30T11:15:17.041Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 304,
+    "endLine": 322,
+    "occurredAt": null,
+    "text": "### Iteration 24 — Finish live Lens slider preview\n\n- Request: продолжай, сейчас уже не тормозит, тольк обновление нужно на лету а не при отпускании слайдера, сделай необходимые минимальные изменения, чтобы закончить задачу\n- Task type: Renderer/canvas/runtime scheduling correction and focused browser acceptance.\n- User-visible result: Lens controls update the exact canvas while the pointer remains held down; the preview no longer waits for slider release or a trailing idle window.\n- Source/reference checked: The optimized retained Paper Lens pass and the real Base UI slider pointer sequence used by product browser acceptance.\n- Reference inputs: The current app and the user's exact live-update request; no new external reference.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; `core/runtime-boundary.md`; `core/performance.md`; `renderer-technique.md`; `acceptance-testing.md`; and `performance.md`; plus brainstorming, systematic-debugging, writing-plans, and browser workflows.\n- Contract rules applied: `acceptance-product-observable`, `renderer-technique-inventory`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the change affects preview scheduling only.\n- Interaction ownership: Lens switches and sliders remain panel-owned, and the canvas remains the product-pixel output plus runtime viewport surface.\n- Decision: Replace the trailing 600 ms debounce with a 120 ms latest-value-wins live throttle and one-frame leading delay. Start each interval after the previous exact frame completes so slow GPUs coalesce stale values rather than building a queue.\n- Alternatives rejected: Rendering every input event can recreate GPU backlog; lowering backing scale, Paper Count, shader samples, or animation quality violates the user's fidelity constraint.\n- State/output mapping: Toolcraft state updates immediately. `data-lens-requested-count` records the current slider request and `data-lens-count` records the completed Paper frame; focused browser proof requires convergence before `pointerup`.\n- Performance intent: ordinary-product-work\n- Performance model: This is functional steering of invalidation timing and creates no new measured-performance authority.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: On a very slow GPU, live cadence is bounded by actual full-quality frame completion; the preview skips stale intermediate states but never reduces visual quality.\n"
+  },
+  "title": "Iteration 24 — Finish live Lens slider preview",
+  "request": {
+    "text": "продолжай, сейчас уже не тормозит, тольк обновление нужно на лету а не при отпускании слайдера, сделай необходимые минимальные изменения, чтобы закончить задачу",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace the trailing 600 ms debounce with a 120 ms latest-value-wins live throttle and one-frame leading delay. Start each interval after the previous exact frame completes so slow GPUs coalesce stale values rather than building a queue.",
+  "result": "Lens controls update the exact canvas while the pointer remains held down; the preview no longer waits for slider release or a trailing idle window.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "On a very slow GPU, live cadence is bounded by actual full-quality frame completion; the preview skips stale intermediate states but never reduces visual quality.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

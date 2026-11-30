@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "eb5ec5c8-a570-42c9-2322-13096dfdba35",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.035Z",
+  "updatedAt": "2026-11-30T11:15:17.035Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 208,
+    "endLine": 216,
+    "occurredAt": null,
+    "text": "### Iteration 31 — Adjustable chiaroscuro: the sheet shades its own depth\n\n- Request: Curve alone reads as position/rotation of the wave, not depth; add adjustable light-and-shadow so the bends read as 3D.\n- Decision: One Shading slider (dispersion.shading, default 0). Near the sheet — gated by the existing proximity blend factor so the far veil is untouched — the accumulated glow is modulated by an analytic lighting term: the sheet normal from the exact wave + macro-curve slopes against a fixed upper-left light, mapped to mix(1, 0.28 + 1.25·lit, shading·proximity). Convex lit crests brighten, concave sags and away-facing flanks darken; emission, march, palette, and loop math are otherwise untouched, and zero restores the reference emission exactly.\n- Alternatives rejected: the silk-mesh surface shading (replaces the emission model); screen-space gradient shading (fake, ignores actual slopes); baking shading into the palette (couples color to depth).\n- User-visible result: With Curve + Shading the bent sheet reads as a volume — the hammock's belly shades, the crest toward the light glows — with strength fully adjustable and defaults unchanged.\n- Verification: Harness — shading 0 diff 0 against the reference; loop seams 0; tiles across profiles at shading 45/85 reviewed. Typecheck passes; the protected delivery gate remains the final authority.\n\n"
+  },
+  "title": "Iteration 31 — Adjustable chiaroscuro: the sheet shades its own depth",
+  "request": {
+    "text": "Curve alone reads as position/rotation of the wave, not depth; add adjustable light-and-shadow so the bends read as 3D.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "One Shading slider (dispersion.shading, default 0). Near the sheet — gated by the existing proximity blend factor so the far veil is untouched — the accumulated glow is modulated by an analytic lighting term: the sheet normal from the exact wave + macro-curve slopes against a fixed upper-left light, mapped to mix(1, 0.28 + 1.25·lit, shading·proximity). Convex lit crests brighten, concave sags and away-facing flanks darken; emission, march, palette, and loop math are otherwise untouched, and zero restores the reference emission exactly.",
+  "result": "With Curve + Shading the bent sheet reads as a volume — the hammock's belly shades, the crest toward the light glows — with strength fully adjustable and defaults unchanged.",
+  "checks": [
+    "Harness — shading 0 diff 0 against the reference; loop seams 0; tiles across profiles at shading 45/85 reviewed. Typecheck passes; the protected delivery gate remains the final authority."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

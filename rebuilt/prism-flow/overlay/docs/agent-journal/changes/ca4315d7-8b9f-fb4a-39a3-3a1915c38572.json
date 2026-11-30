@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "ca4315d7-8b9f-fb4a-39a3-3a1915c38572",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.037Z",
+  "updatedAt": "2026-11-30T11:15:17.037Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 226,
+    "endLine": 235,
+    "occurredAt": null,
+    "text": "### Iteration 29 — Curve bends the sheet in world space; emission untouched\n\n- Request: The silk-mesh prototype's 3D shape is right, but the current wave's behavior and emission must not change — keep the glow exactly as is and only allow bending it in 3D like the prototype showed.\n- Decision: The macro-curve moves from the view transform into the march: the profile term now adds to `waveHeight` inside `marchDispersionSheet` (world space), so the surface the rays graze really dips, arches, or S-swoops in depth — the band thins where it turns edge-on and widens where it faces the camera, with natural fog on far sweeps — while accumulation, palette, interference, channel split, sparkle/grain, fog, and compositing remain byte-identical code paths. The prototype's lit-mesh shading (normals, sheen, rim) is explicitly not shipped. The view-space uv bend is removed; targets, controls, defaults, and acceptance stay as in Iteration 28, with control descriptions reworded to say the sheet bends in 3D.\n- Alternatives rejected: shipping the silk surface shading (changes the emission model the user wants preserved); keeping both view- and world-space bends behind a toggle (two subtly different bends for one control invites confusion; world space is the requested behavior).\n- User-visible result: The same six Curve profiles at the same depths now bend the glowing sheet itself in 3D perspective; at depth 0 the output is the reference frame byte-exactly, and every other control behaves exactly as before.\n- Verification: Harness on the assembled live shader — depth 0 diff 0 against the reference frame; wrap seam diff 0 for all profiles; S-curve/valley/cradle tiles reviewed for the 3D thinning/widening read. Typecheck after the change. `npm run test` / the protected delivery gate remains the final authority.\n- Risks: At maximum depth the steepest profile segments cross the sheet at sharp angles where the fixed 38-step march samples the band thinly (reads as an edge-on fold; extreme settings can show slight banding on the steep flanks).\n\n"
+  },
+  "title": "Iteration 29 — Curve bends the sheet in world space; emission untouched",
+  "request": {
+    "text": "The silk-mesh prototype's 3D shape is right, but the current wave's behavior and emission must not change — keep the glow exactly as is and only allow bending it in 3D like the prototype showed.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "The macro-curve moves from the view transform into the march: the profile term now adds to `waveHeight` inside `marchDispersionSheet` (world space), so the surface the rays graze really dips, arches, or S-swoops in depth — the band thins where it turns edge-on and widens where it faces the camera, with natural fog on far sweeps — while accumulation, palette, interference, channel split, sparkle/grain, fog, and compositing remain byte-identical code paths. The prototype's lit-mesh shading (normals, sheen, rim) is explicitly not shipped. The view-space uv bend is removed; targets, controls, defaults, and acceptance stay as in Iteration 28, with control descriptions reworded to say the sheet bends in 3D.",
+  "result": "The same six Curve profiles at the same depths now bend the glowing sheet itself in 3D perspective; at depth 0 the output is the reference frame byte-exactly, and every other control behaves exactly as before.",
+  "checks": [
+    "Harness on the assembled live shader — depth 0 diff 0 against the reference frame; wrap seam diff 0 for all profiles; S-curve/valley/cradle tiles reviewed for the 3D thinning/widening read. Typecheck after the change. `npm run test` / the protected delivery gate remains the final authority."
+  ],
+  "risks": [
+    "At maximum depth the steepest profile segments cross the sheet at sharp angles where the fixed 38-step march samples the band thinly (reads as an edge-on fold; extreme settings can show slight banding on the steep flanks).",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

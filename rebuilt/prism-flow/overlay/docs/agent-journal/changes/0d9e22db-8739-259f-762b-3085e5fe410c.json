@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "0d9e22db-8739-259f-762b-3085e5fe410c",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.042Z",
+  "updatedAt": "2026-11-30T11:15:17.042Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 323,
+    "endLine": 341,
+    "occurredAt": null,
+    "text": "### Iteration 23 — Remove Border mode\n\n- Request: Remove the Border mode.\n- Task type: Renderer/canvas/runtime schema, persistence, acceptance, and browser-proof cleanup.\n- User-visible result: Dispersion Studio now exposes one canonical animated 3D light-sheet field. The Wave Mode selector and all Border-only controls are absent; Frame shape, Field variants, Sparkle, Grain, Lens Distortion, timeline playback, and image export remain available.\n- Source/reference checked: The current local schema, retained WebGL renderer, persistence model, product acceptance map, and browser proof. No new external reference was required.\n- Reference inputs: None.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, and `core/performance.md`; Implementation routes `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, and `performance.md`; Verification route `acceptance-testing.md`; plus brainstorming, writing-plans, and browser workflows.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `renderer-technique-inventory`, `acceptance-product-observable`, `persistence-policy-explicit`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; removing a renderer branch does not introduce a camera or editable spatial object.\n- Interaction ownership: The obsolete distribution property and its panel ownership entry are removed. The remaining Frame, Field, effect, Lens, color, motion, background, and export operations keep their existing owners.\n- Decision: Delete the distribution target, Border parameters, Wave Mode section, Border shader material, Paper Pulsing Border adapter, WebGL branch, test fixtures, browser proofs, and verification ownership. Advance persistence from version 8 to 9 so a saved Border selection cannot restore an unavailable branch. Keep the shared 38-step light-sheet core as the only field renderer.\n- Alternatives rejected: Hiding only the selector would leave unreachable state and GPU code; keeping the old persistence version could restore removed values; mapping Border to another Field variant would silently change saved output.\n- State/output mapping: Current settings no longer parse or emit `dispersion.distribution` or `border.*`. Obsolete imported keys are ignored by the current schema. Preview and image export use the same canonical light-sheet material, while all unaffected controls preserve their prior mappings.\n- Performance intent: ordinary-product-work\n- Performance model: Removing a mutually exclusive material and its conditional controls reduces code and retained GPU resources without changing the canonical field pass, Lens sample bounds, image resolution bounds, or animation cadence. No measured-performance authority is created.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Old settings files may still contain obsolete Border keys; schema import intentionally ignores them rather than translating them to another visual mode.\n"
+  },
+  "title": "Iteration 23 — Remove Border mode",
+  "request": {
+    "text": "Remove the Border mode.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Delete the distribution target, Border parameters, Wave Mode section, Border shader material, Paper Pulsing Border adapter, WebGL branch, test fixtures, browser proofs, and verification ownership. Advance persistence from version 8 to 9 so a saved Border selection cannot restore an unavailable branch. Keep the shared 38-step light-sheet core as the only field renderer.",
+  "result": "Dispersion Studio now exposes one canonical animated 3D light-sheet field. The Wave Mode selector and all Border-only controls are absent; Frame shape, Field variants, Sparkle, Grain, Lens Distortion, timeline playback, and image export remain available.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Old settings files may still contain obsolete Border keys; schema import intentionally ignores them rather than translating them to another visual mode.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

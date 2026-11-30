@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "e99d6118-bff7-7e6b-4b4c-1920a429a6a8",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.027Z",
+  "updatedAt": "2026-11-30T11:15:17.027Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 133,
+    "endLine": 151,
+    "occurredAt": null,
+    "text": "### Iteration 35 — Imported workspace values become product defaults\n\n- Request: Make the settings from `/Users/kusnizza/Desktop/dispersion-studio-settings.json` the defaults and avoid unnecessary checks.\n- Task type: Tier 2 schema/default-value update with no control, renderer, timeline, persistence, or export-path changes.\n- User-visible result: Fresh workspaces and Reset now start from the supplied rectangular Custom-spectrum composition, including its neutral background, field geometry, palette anchors, glow, motion shimmer, and disabled Lens parameter values.\n- Source/reference checked: The supplied Toolcraft settings-transfer JSON and the current canonical Dispersion and Lens default tables.\n- Reference inputs: `/Users/kusnizza/Desktop/dispersion-studio-settings.json`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md`, `core/layout.md`, `core/setup-export.md`, and `core/media-upload.md`; Implementation references `schema-reference.md` and `component-rules.md`; plus brainstorming and writing-plans workflows.\n- Contract rules applied: `controls-product-coverage`, `persistence-policy-explicit`, `output-export-required`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; only existing control defaults change.\n- Interaction ownership: Existing panel-owned controls remain the sole editors of these values, while the canvas continues to display their product output.\n- Decision: Copy every differing control-backed value from the settings snapshot into the canonical Dispersion or Lens default table. Keep canvas `1920×1080`, render scale `2`, timeline duration `60s`, PNG format, 4K resolution, and included background unchanged because they already match. Do not adopt the snapshot's current timeline time, paused state, or expanded state because those are session state rather than product settings.\n- Alternatives rejected: Importing the JSON at runtime would bypass schema Reset behavior; duplicating defaults in each control would create multiple authorities; bumping persistence would discard existing user workspaces unnecessarily.\n- State/output mapping: Schema controls continue to read `DISPERSION_DEFAULTS` and `LENS_DISTORTION_DEFAULTS`; empty state and section/global Reset resolve to those tables, and the existing renderer, timeline, persistence, settings transfer, and image export paths consume the resulting values unchanged.\n- Performance intent: ordinary-product-work.\n- Performance model: Default constants change reachable initial values but add no pass, branch, sample, texture, loop, allocation, workload dimension, or invalidation path.\n- Verification: One bare `npm run verify:delivery` remains the protected delivery authority. Per the user's request to avoid extra checks, this pass is limited to the focused product test and typecheck; delivery, browser, and performance suites are not run.\n- Risks: Existing persisted workspaces keep their saved values until the user invokes Reset or starts with cleared persistence; this avoids destructive migration.\n"
+  },
+  "title": "Iteration 35 — Imported workspace values become product defaults",
+  "request": {
+    "text": "Make the settings from `/Users/kusnizza/Desktop/dispersion-studio-settings.json` the defaults and avoid unnecessary checks.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Copy every differing control-backed value from the settings snapshot into the canonical Dispersion or Lens default table. Keep canvas `1920×1080`, render scale `2`, timeline duration `60s`, PNG format, 4K resolution, and included background unchanged because they already match. Do not adopt the snapshot's current timeline time, paused state, or expanded state because those are session state rather than product settings.",
+  "result": "Fresh workspaces and Reset now start from the supplied rectangular Custom-spectrum composition, including its neutral background, field geometry, palette anchors, glow, motion shimmer, and disabled Lens parameter values.",
+  "checks": [
+    "One bare `npm run verify:delivery` remains the protected delivery authority. Per the user's request to avoid extra checks, this pass is limited to the focused product test and typecheck; delivery, browser, and performance suites are not run."
+  ],
+  "risks": [
+    "Existing persisted workspaces keep their saved values until the user invokes Reset or starts with cleared persistence; this avoids destructive migration.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

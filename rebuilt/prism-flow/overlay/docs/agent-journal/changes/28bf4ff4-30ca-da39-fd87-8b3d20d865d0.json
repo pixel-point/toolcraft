@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "28bf4ff4-30ca-da39-fd87-8b3d20d865d0",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.036Z",
+  "updatedAt": "2026-11-30T11:15:17.036Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 217,
+    "endLine": 225,
+    "occurredAt": null,
+    "text": "### Iteration 30 — Cardinal Curve depth gain in world space\n\n- Request: The Curve controls do not visibly change the wave's 3D shape enough (Arch at 69% reads nearly flat).\n- Root cause: A world-space surface offset is divided by ray depth when projected to the screen, so the view-tuned 0.85 gain reads roughly three times weaker than the old view-space bend, and the parabolic profiles are near zero exactly where the visible knot sits.\n- Decision: Depth now maps progressively and strongly — uCurveAmp = (depth/100)^1.2 x 2.4 — and the parabola/catenary signs are set to the world-space reading measured at real amplitudes (Valley and Cradle sag into a basin, Arch rises). Emission, march, and profiles are otherwise untouched; depth 0 stays reference-exact.\n- User-visible result: Valley/Cradle dive into deep hammocks with thin edge-on flanks, Arch lifts a hill, S-curve sweeps across the whole frame — clearly cardinal at mid depths while low depths stay gentle.\n- Verification: Harness tiles at depths 35/69/100 for all profiles reviewed; depth 0 diff 0 against the reference; typecheck passes. The protected delivery gate remains the final authority.\n\n"
+  },
+  "title": "Iteration 30 — Cardinal Curve depth gain in world space",
+  "request": {
+    "text": "The Curve controls do not visibly change the wave's 3D shape enough (Arch at 69% reads nearly flat).",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Depth now maps progressively and strongly — uCurveAmp = (depth/100)^1.2 x 2.4 — and the parabola/catenary signs are set to the world-space reading measured at real amplitudes (Valley and Cradle sag into a basin, Arch rises). Emission, march, and profiles are otherwise untouched; depth 0 stays reference-exact.",
+  "result": "Valley/Cradle dive into deep hammocks with thin edge-on flanks, Arch lifts a hill, S-curve sweeps across the whole frame — clearly cardinal at mid depths while low depths stay gentle.",
+  "checks": [
+    "Harness tiles at depths 35/69/100 for all profiles reviewed; depth 0 diff 0 against the reference; typecheck passes. The protected delivery gate remains the final authority."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

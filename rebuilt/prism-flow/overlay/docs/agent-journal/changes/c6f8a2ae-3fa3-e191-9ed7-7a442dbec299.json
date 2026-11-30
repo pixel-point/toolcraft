@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "c6f8a2ae-3fa3-e191-9ed7-7a442dbec299",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:15:17.019Z",
+  "updatedAt": "2026-11-30T11:15:17.019Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+    "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+    "startLine": 58,
+    "endLine": 76,
+    "occurredAt": null,
+    "text": "### Iteration 39 — Current imported settings become product defaults\n\n- Request: Make the current settings from `/Users/kusnizza/Downloads/dispersion-studio-settings.json` the defaults and avoid strong checks.\n- Task type: Tier 2 schema/default-value update with no control inventory, renderer, timeline, persistence, export-path, or workload-bound change.\n- User-visible result: Fresh workspaces and Reset now use the supplied Prism composition, including Refraction 36, Effect area All, Lens dispersion shift 0.11, Saturation 86, and Glow 43.\n- Source/reference checked: The supplied Toolcraft settings-transfer JSON, the canonical Dispersion and Lens default tables, schema consumers, and focused product-default tests.\n- Reference inputs: `/Users/kusnizza/Downloads/dispersion-studio-settings.json`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`; Plan routes `core/control-selection.md`, `core/layout.md`, `core/timeline-animation.md`, `core/setup-export.md`, `core/media-upload.md`, and `core/performance.md`; Implementation references `schema-reference.md` and `component-rules.md`; Verification reference `acceptance-testing.md`; plus brainstorming and writing-plans workflows.\n- Contract rules applied: `controls-product-coverage`, `timeline-enabled-behavior`, `persistence-policy-explicit`, `output-export-required`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; only existing panel-control defaults change.\n- Interaction ownership: Existing panel controls remain the sole editors of these values, and the canvas remains the product-output surface.\n- Decision: Update only the six product values that differ from the existing canonical defaults: `dispersion.refraction` 36, `effect.area` `all`, `lens.dispersionShift` 0.11, `dispersion.spectrum` `prism`, `dispersion.intensity` 86, and `dispersion.glow` 43. Keep every already-matching value unchanged. Do not adopt timeline time, playback state, or panel expansion state because they are workspace-session state rather than product defaults.\n- Alternatives rejected: Runtime-importing the JSON would bypass Reset semantics; duplicating values in each schema control would create competing authorities; replacing persisted workspace values would be a destructive migration not requested by the user.\n- State/output mapping: Empty-state normalization and schema `defaultValue` references resolve through `DISPERSION_DEFAULTS` and `LENS_DISTORTION_DEFAULTS`; Reset, preview, settings transfer, and export continue to consume those canonical values through the existing paths.\n- Performance intent: ordinary-product-work.\n- Performance model: The existing reachable workload maxima and renderer invalidation paths are unchanged; the new constants add no pass, sample, texture, loop, allocation, or workload dimension.\n- Verification: `npm run typecheck` passed. Focused Vitest files `src/app/dispersion/dispersion-product.test.ts` and `src/app/app-schema.test.ts` passed with 15 tests. Per the user's request, bare `npm run verify:delivery`, full browser acceptance, export verification, and performance suites were intentionally skipped.\n- Risks: Existing persisted workspaces keep their saved values until Reset or cleared persistence; this preserves user state and is not migrated automatically.\n"
+  },
+  "title": "Iteration 39 — Current imported settings become product defaults",
+  "request": {
+    "text": "Make the current settings from `/Users/kusnizza/Downloads/dispersion-studio-settings.json` the defaults and avoid strong checks.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Update only the six product values that differ from the existing canonical defaults: `dispersion.refraction` 36, `effect.area` `all`, `lens.dispersionShift` 0.11, `dispersion.spectrum` `prism`, `dispersion.intensity` 86, and `dispersion.glow` 43. Keep every already-matching value unchanged. Do not adopt timeline time, playback state, or panel expansion state because they are workspace-session state rather than product defaults.",
+  "result": "Fresh workspaces and Reset now use the supplied Prism composition, including Refraction 36, Effect area All, Lens dispersion shift 0.11, Saturation 86, and Glow 43.",
+  "checks": [
+    "`npm run typecheck` passed. Focused Vitest files `src/app/dispersion/dispersion-product.test.ts` and `src/app/app-schema.test.ts` passed with 15 tests. Per the user's request, bare `npm run verify:delivery`, full browser acceptance, export verification, and performance suites were intentionally skipped."
+  ],
+  "risks": [
+    "Existing persisted workspaces keep their saved values until Reset or cleared persistence; this preserves user state and is not migrated automatically.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

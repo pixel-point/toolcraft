@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "importedAt": "2026-11-30T11:15:17.046Z",
+  "sourceHash": "d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e",
+  "archive": "docs/agent-journal/archive/d0f36c07bfac228e0fb2dcfccae4aae0174848cbad29fc33333a41abbf0b2a2e.md",
+  "chronology": "unknown; source order is preserved, not inferred as time order",
+  "changes": [
+    {
+      "changeId": "6f79066d-b9cf-d4a1-5076-021d62130a82",
+      "title": "Iteration 41 — Stable Infinity position and optical backdrop",
+      "startLine": 13,
+      "endLine": 39
+    },
+    {
+      "changeId": "57548bcc-5dc0-7e51-54e3-82731a4fe734",
+      "title": "Iteration 40 — Prism Flow standalone deployment",
+      "startLine": 40,
+      "endLine": 57
+    },
+    {
+      "changeId": "c6f8a2ae-3fa3-e191-9ed7-7a442dbec299",
+      "title": "Iteration 39 — Current imported settings become product defaults",
+      "startLine": 58,
+      "endLine": 76
+    },
+    {
+      "changeId": "1f4aded2-5781-7a23-c097-2af19b9adfd2",
+      "title": "Iteration 38 — One-off seamless 4K ProRes loop artifact",
+      "startLine": 77,
+      "endLine": 94
+    },
+    {
+      "changeId": "b2c9a67e-4e92-e0a4-4a95-ef56fe1fada3",
+      "title": "Iteration 37 — Mask application comparison toggle",
+      "startLine": 95,
+      "endLine": 113
+    },
+    {
+      "changeId": "b6552235-86d0-f019-c237-f1d751d27b5e",
+      "title": "Iteration 36 — Bounded soft ellipse masks",
+      "startLine": 114,
+      "endLine": 132
+    },
+    {
+      "changeId": "e99d6118-bff7-7e6b-4b4c-1920a429a6a8",
+      "title": "Iteration 35 — Imported workspace values become product defaults",
+      "startLine": 133,
+      "endLine": 151
+    },
+    {
+      "changeId": "3b349dc3-e073-2861-0f5d-0341860b4867",
+      "title": "Iteration 34 — Porcelain two-tone spectrum preset",
+      "startLine": 152,
+      "endLine": 170
+    },
+    {
+      "changeId": "79549315-0345-1d00-253c-67eb216b2650",
+      "title": "Iteration 33 — Revert the combined rendering and export expansion",
+      "startLine": 171,
+      "endLine": 188
+    },
+    {
+      "changeId": "4b2e4ff1-5662-9a86-4d88-9d533bea90c2",
+      "title": "Iteration 32 — Restore two-axis Color Balance Pad",
+      "startLine": 189,
+      "endLine": 207
+    },
+    {
+      "changeId": "eb5ec5c8-a570-42c9-2322-13096dfdba35",
+      "title": "Iteration 31 — Adjustable chiaroscuro: the sheet shades its own depth",
+      "startLine": 208,
+      "endLine": 216
+    },
+    {
+      "changeId": "28bf4ff4-30ca-da39-fd87-8b3d20d865d0",
+      "title": "Iteration 30 — Cardinal Curve depth gain in world space",
+      "startLine": 217,
+      "endLine": 225
+    },
+    {
+      "changeId": "ca4315d7-8b9f-fb4a-39a3-3a1915c38572",
+      "title": "Iteration 29 — Curve bends the sheet in world space; emission untouched",
+      "startLine": 226,
+      "endLine": 235
+    },
+    {
+      "changeId": "4ab46573-6bec-919f-a050-153fcaa08f62",
+      "title": "Iteration 28 — Curve: the sheet's trajectory bends into ribbon shapes",
+      "startLine": 236,
+      "endLine": 246
+    },
+    {
+      "changeId": "351e1b8d-4f6a-7f9e-7683-5f3a35185f04",
+      "title": "Iteration 27 — Natural projected Grain Surface distribution",
+      "startLine": 247,
+      "endLine": 265
+    },
+    {
+      "changeId": "31ec3687-f36b-fb6e-f8d3-98332102b81f",
+      "title": "Iteration 26 — Denser upper Grain Amount range",
+      "startLine": 266,
+      "endLine": 284
+    },
+    {
+      "changeId": "8a420bba-dc0b-d143-b1e1-ef71421e65da",
+      "title": "Iteration 25 — Denser Paper Grain with undistorted 3D-map distribution",
+      "startLine": 285,
+      "endLine": 303
+    },
+    {
+      "changeId": "576b776c-7d7a-a205-cb09-2426b9397529",
+      "title": "Iteration 24 — Finish live Lens slider preview",
+      "startLine": 304,
+      "endLine": 322
+    },
+    {
+      "changeId": "0d9e22db-8739-259f-762b-3085e5fe410c",
+      "title": "Iteration 23 — Remove Border mode",
+      "startLine": 323,
+      "endLine": 341
+    },
+    {
+      "changeId": "21927d41-ede8-d410-2842-7f70c29cf981",
+      "title": "Iteration 20 — Exact Inside wave wrapped around the perimeter",
+      "startLine": 342,
+      "endLine": 361
+    },
+    {
+      "changeId": "106fc6d2-7f07-bbb7-9f71-84e155297ce9",
+      "title": "Iteration 21 — Responsive Paper Lens application without quality reduction",
+      "startLine": 362,
+      "endLine": 383
+    },
+    {
+      "changeId": "0d81d251-78f3-f9cd-b1f5-2bafca8ec290",
+      "title": "Iteration 22 — Live full-quality Lens updates during slider drag",
+      "startLine": 384,
+      "endLine": 402
+    }
+  ]
+}
