@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "e3db392f-13af-b540-d624-c37141d5ab46",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.514Z",
+  "updatedAt": "2026-11-30T10:43:00.514Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 175,
+    "endLine": 192,
+    "occurredAt": null,
+    "text": "### Iteration 10 — Supplied logo dot masks\n\n- Request: \"теперь давай в каждую строку поставим по одному логотипу. Снова приложила референс, чтобы показать, что точки, которые относятся к лого становятся черными. Прозрачными мы их не будем делать, чтобы не просвечивали линии глобуса. Я хочу иметь возможность установить позицию каждого логотипа на своей линии. Эта позиция будет являться финальным стейтом анимации.\"\n- Task type: Later ordinary schema and renderer feature edit; focused checks for logo controls, Canvas 2D black dot-mask output, image export, persistence, and performance metadata.\n- User-visible result: Each of the four dotted bands now contains one supplied logo: DXC, Meta, Prada, and Zillow. Dots inside the logo shape render as opaque black dots, not transparency, and the Logos section exposes one final-position slider per logo line.\n- Source/reference checked: Static CleanShot reference showing black dot-matrix logo/text masks; supplied SVG source files `/Users/elenamorozova/Desktop/neon-logo/dxc.svg`, `meta.svg`, `prada.svg`, and `zillow.svg`; existing dotted band renderer, schema, acceptance, and performance pipeline.\n- Reference inputs: None. The static screenshot and SVG files are source/design assets, not video or motion reference inputs; `appTransferMode.referenceInputs` remains `[]` and `npm run reference:study` is intentionally not run.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`, `core/setup-export.md`, `core/media-upload.md`, `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`. Local workflow skills used: `brainstorming` and `writing-plans`; the Toolcraft app contract supplied implementation authority for the requested app change.\n- Contract rules applied: `runtime-shell-required`, `canvas-no-app-ui`, `canvas-surface-preserved`, `infinity-canvas-scene-bounds`, `interaction-surface-ownership`, `controls-product-coverage`, `controls-section-inventory-required`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. Logo final positions are precise panel properties and do not add canvas drag handles.\n- Interaction ownership: The panel owns all four `logos.*.finalPosition` properties as final animation-state values; canvas remains reserved for globe orientation.\n- Decision: Embed the supplied SVG path data as product-owned logo mask assets, sample each mask against the current dot grid, render matching dots with opaque black fill, and add one built-in final-position slider for each logo.\n- Alternatives rejected: Transparent holes because the user explicitly said globe lines must not show through. File upload controls because this iteration uses four supplied fixed logos rather than a user-editable logo source workflow. Timeline/keyframes because the user only requested the final state positions, not playback or video export yet.\n- State/output mapping: `logos.dxc.finalPosition`, `logos.meta.finalPosition`, `logos.prada.finalPosition`, and `logos.zillow.finalPosition` feed `readGlobeSettings`; the Canvas 2D preview/export renderer maps each value to a logo center on its band and draws black dot-mask samples over the band underlay.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: The SVG logos are fixed product assets in this pass; future user-replaceable logo workflows should add `fileDrop` media ownership. Risk: The final-position controls are ready to feed a later animation, but timeline/playback remains intentionally disabled until requested.\n"
+  },
+  "title": "Iteration 10 — Supplied logo dot masks",
+  "request": {
+    "text": "\"теперь давай в каждую строку поставим по одному логотипу. Снова приложила референс, чтобы показать, что точки, которые относятся к лого становятся черными. Прозрачными мы их не будем делать, чтобы не просвечивали линии глобуса. Я хочу иметь возможность установить позицию каждого логотипа на своей линии. Эта позиция будет являться финальным стейтом анимации.\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Embed the supplied SVG path data as product-owned logo mask assets, sample each mask against the current dot grid, render matching dots with opaque black fill, and add one built-in final-position slider for each logo.",
+  "result": "Each of the four dotted bands now contains one supplied logo: DXC, Meta, Prada, and Zillow. Dots inside the logo shape render as opaque black dots, not transparency, and the Logos section exposes one final-position slider per logo line.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: The SVG logos are fixed product assets in this pass; future user-replaceable logo workflows should add `fileDrop` media ownership. Risk: The final-position controls are ready to feed a later animation, but timeline/playback remains intentionally disabled until requested.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

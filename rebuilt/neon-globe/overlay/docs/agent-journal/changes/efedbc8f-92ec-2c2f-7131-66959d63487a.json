@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "changeId": "efedbc8f-92ec-2c2f-7131-66959d63487a",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.536Z",
+  "updatedAt": "2026-11-30T10:43:00.536Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 846,
+    "endLine": 860,
+    "occurredAt": null,
+    "text": "### 2026-09-15 — Accepted existing release and focused development\n\n- Request: \"найди апку neon-globe и обнови ее контракт\", following the owner's explicit agreement to adopt the same portable acceptance workflow as the existing gallery apps.\n- Task: generated workflow maintenance for an already accepted existing product; no new first-delivery certification.\n- Source: canonical Toolcraft gallery-installers/workflow/ and scripts/gallery-migration/migrate.mjs. Applied the canonical generator in an isolated monorepo-shaped copy because Neon Globe is standalone.\n- Contracts read: existing AGENTS.md, docs/toolcraft/workflow.md and the canonical accepted-gallery workflow. The generated gallery policy now takes precedence over historical first-delivery scheduling, while the pinned runtime/API rules remain applicable.\n- Decision: distribute signed owner acceptance in toolcraft-release.json and use the canonical focused feature runner. Evidence explicitly states testsExecuted: false; this records owner acceptance, not a fabricated delivery result.\n- Alternatives rejected: fake local checkpoints, repeated aggregate delivery and a runtime upgrade. No deployment or publication was requested.\n- Concurrent work: An Infinity compatibility plan was appended to the worklog during this migration. That entire entry is preserved. Any later framework regeneration must retain the accepted-gallery overlay and regenerate its manifest hashes and release signature through the source generator; do not overwrite this contract with first-delivery scheduling.\n- Product mapping: renderer, controls, defaults, assets, runtime source, dependency versions, lockfile, embed packaging and existing product tests are unchanged. All 1329 other non-generated baseline files were compared byte-for-byte; the separately reviewed concurrent worklog entry was preserved before this append.\n- Verification: canonical workflow unit tests 12/12 passed; generated signatures and inherited hashes valid; all 40 acceptance IDs mapped to 41 existing functional scenarios. Fresh npm ci installed the unchanged dependency lockfile. The exact globe.default-preset scenario passed through npm run test:feature -- globe.default-preset.\n- Portability: a renamed copy without node_modules or .toolcraft returned focused-development-only with checksRun: []; a later product edit preserved acceptance and release bytes. Tampered workflow, command and signature were rejected.\n- Known inherited test issue: globe.sphere-color failed the stationary raster baseline assertion both before migration with the original runner and after migration. The continuously changing output makes that existing test unsuitable for a stable pixel baseline. It remains failed, not waived or marked passed. No product or test change was made to hide it. The baseline reproduction also logged a Vite font-path warning due to shared test dependencies; the migrated passing check used a real fresh npm ci installation.\n- Scope: no aggregate application tests, production build, delivery proof or measured performance were run. The failed and passing focused scenarios retain their actual outcomes.\n"
+  },
+  "title": "2026-09-15 — Accepted existing release and focused development",
+  "request": {
+    "text": "\"найди апку neon-globe и обнови ее контракт\", following the owner's explicit agreement to adopt the same portable acceptance workflow as the existing gallery apps.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "distribute signed owner acceptance in toolcraft-release.json and use the canonical focused feature runner. Evidence explicitly states testsExecuted: false; this records owner acceptance, not a fabricated delivery result.",
+  "result": null,
+  "checks": [
+    "canonical workflow unit tests 12/12 passed; generated signatures and inherited hashes valid; all 40 acceptance IDs mapped to 41 existing functional scenarios. Fresh npm ci installed the unchanged dependency lockfile. The exact globe.default-preset scenario passed through npm run test:feature -- globe.default-preset."
+  ],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

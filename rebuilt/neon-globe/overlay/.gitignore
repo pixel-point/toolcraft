@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+dist-embed
+build
+out
+.vite
+.turbo
+.output
+.next
+.vercel
+*.tsbuildinfo
+
+# Test output
+coverage
+test-results
+playwright-report
+.playwright-mcp
+.playwright-*
+
+# Local environment
+.env
+.env.*
+!.env.example
+.toolcraft
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

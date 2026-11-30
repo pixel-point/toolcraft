@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "7f832f7a-de1c-eb27-c4db-d89f1d127bb2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.532Z",
+  "updatedAt": "2026-11-30T10:43:00.532Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 556,
+    "endLine": 574,
+    "occurredAt": null,
+    "text": "### Iteration 29 - Verify the current animation\n\n- Request: Test and clean the animation before website integration.\n- Task type: Later focused functional verification and test-fixture maintenance.\n- User-visible result: Product behavior was unchanged; the hold-control browser proof now isolates motion from CRT flicker.\n- Source/reference checked: Product tests, real browser frames, build output, and the previous worklog entries.\n- Reference inputs: None added.\n- Docs/contracts read: workflow, acceptance-testing, decision-contract, core/runtime-boundary, renderer-technique, component-rules, and performance; local debugging and browser skills.\n- Contract rules applied: acceptance-product-observable, workflow-required, and runtime-shell-required.\n- View interaction intent: Existing orbit unchanged.\n- Interaction ownership: Existing panel properties and canvas orbit unchanged.\n- Decision: Keep product code intact. Correct worklog field formatting and use a controlled browser clock with CRT disabled only in the hold fixture; sample the actual first-row pixels before and after the edited pause.\n- Alternatives rejected: Weakening the stable-baseline assertion or changing production timing to satisfy a test.\n- State/output mapping: Real Hold edits change the sampled pause and departure; the fixture retains production rendering and quality.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Focused-check results: 509 unit/contract tests passed. Six selected browser scenarios passed across the initial run and corrected hold rerun: defaults, loop/restart, hold, speed, render scale, and reload. Typecheck, code health, docs, integrity, and production build passed. No measured performance was run.\n- Risks: The editor bundle is not a standalone website component; its finite desktop workspace is cropped on narrow screens. Production preview was not completed in this batch.\n"
+  },
+  "title": "Iteration 29 - Verify the current animation",
+  "request": {
+    "text": "Test and clean the animation before website integration.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep product code intact. Correct worklog field formatting and use a controlled browser clock with CRT disabled only in the hold fixture; sample the actual first-row pixels before and after the edited pause.",
+  "result": "Product behavior was unchanged; the hold-control browser proof now isolates motion from CRT flicker.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The editor bundle is not a standalone website component; its finite desktop workspace is cropped on narrow screens. Production preview was not completed in this batch.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

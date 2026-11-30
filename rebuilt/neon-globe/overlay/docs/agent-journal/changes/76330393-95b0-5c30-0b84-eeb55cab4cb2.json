@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "76330393-95b0-5c30-0b84-eeb55cab4cb2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.509Z",
+  "updatedAt": "2026-11-30T10:43:00.509Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 85,
+    "endLine": 102,
+    "occurredAt": null,
+    "text": "### Iteration 5 — Band default tuning\n\n- Request: \"сделай дистанцию по умолчанию 4%, а ширину полос 14%\"\n- Task type: Later ordinary schema/defaults edit; focused checks for reset/default value propagation and visible Bands controls.\n- User-visible result: New workspaces and section resets now start with a 4% shared band distance and 14% width for all four bands.\n- Source/reference checked: Existing band implementation and schema default source were checked. No new external reference was supplied.\n- Reference inputs: None. `appTransferMode.referenceInputs` remains `[]`; `npm run reference:study` is intentionally not run.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/control-selection.md`, `core/layout.md`, `schema-reference.md`, `component-rules.md`, and `acceptance-testing.md`. Local workflow skill used: `writing-plans`.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged.\n- Interaction ownership: Unchanged. The panel still owns all band property edits and canvas still owns globe orientation.\n- Decision: Update only `GLOBE_DEFAULTS` so schema defaults, reset behavior, settings fallback, model fallback, and tests all read one canonical source.\n- Alternatives rejected: Editing schema literals separately because duplicated defaults drift. Changing band positions or renderer math because the request only changes distance and width defaults.\n- State/output mapping: `GLOBE_DEFAULTS.bandDistance` maps to `bands.distance`; all four `GLOBE_DEFAULTS.band*Width` values map to their width targets and are consumed by the Canvas 2D preview/export renderer.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: Existing persisted local values can override new defaults until the user resets/imports a clean workspace; new workspaces and reset use the updated defaults.\n"
+  },
+  "title": "Iteration 5 — Band default tuning",
+  "request": {
+    "text": "\"сделай дистанцию по умолчанию 4%, а ширину полос 14%\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Update only `GLOBE_DEFAULTS` so schema defaults, reset behavior, settings fallback, model fallback, and tests all read one canonical source.",
+  "result": "New workspaces and section resets now start with a 4% shared band distance and 14% width for all four bands.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: Existing persisted local values can override new defaults until the user resets/imports a clean workspace; new workspaces and reset use the updated defaults.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

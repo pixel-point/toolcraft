@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "changeId": "73177b34-7f1b-4aa9-a96d-a073c69f5bc2",
+  "revision": 1,
+  "createdAt": "2026-11-30T11:19:45.273Z",
+  "updatedAt": "2026-11-30T11:19:45.273Z",
+  "legacy": null,
+  "title": "Rebuild on the latest Toolcraft toolkit",
+  "request": {
+    "text": "Rebuild the example app `neon-globe` on the latest Toolcraft toolkit and report exactly how it then differs from the original.",
+    "messageRef": null
+  },
+  "owners": [
+    "src/app/app-schema.ts",
+    "src/app/app-composition.tsx",
+    "src/app/globe-renderer.tsx",
+    "src/app/globe-renderer-pipeline.ts",
+    "src/app/app-acceptance-data.ts",
+    "src/app/app-control-inventory.ts",
+    "src/app/app-browser-proof.ts",
+    "src/app/app-crt-acceptance-data.ts",
+    "src/app/app-logo-acceptance-data.ts",
+    "src/app/app-schema.test.ts",
+    "e2e/product-landing-globe-*.spec.ts",
+    "docs/toolcraft/agent-worklog.md"
+  ],
+  "decision": "Keep the toolkit byte for byte the latest starter's and move only product files. Declare the product through defineToolcraft({ defaults, base, modules }) with spatialViewModule() and imageExportModule(), compose it through composeToolcraftApp, delete the authored Image Export section and export action because the image-export module owns them, stop painting the preview background in the product canvas, declare intrinsic scene bounds on the three preview passes, and give acceptance rows exact browser descriptors and inventory entries their finite selectors. The generated identity stays the starter's (id toolcraft, title Toolcraft).",
+  "result": "Same globe, controls, defaults, ranges and conditions on the latest toolkit. Scene foreground pixels equal the original's in every compared state; runtime-owned parts follow the latest toolkit.",
+  "checks": [
+    "tsc -p tsconfig.json --noEmit",
+    "vitest run src",
+    "node scripts/check-toolcraft-integrity.mjs --platform-only",
+    "node scripts/check-toolcraft-docs.mjs",
+    "vite build",
+    "headless Chromium comparison against the original build (rebuilt/neon-globe/compare in the source repository)"
+  ],
+  "risks": [
+    "The full product source boundary (check-toolcraft-integrity.mjs without --platform-only, check-toolcraft-code-health.mjs) rejects the hand-written Canvas 2D and embed DOM code; the renderer was not rewritten.",
+    "Product browser specs were adapted to the latest harness types but were not executed.",
+    "Earlier worklog entries (Iterations 32 and 33, and the 2026-09-15 entry outside the Decision Trail) still fail the worklog validator; history was not rewritten."
+  ],
+  "status": "complete"
+}

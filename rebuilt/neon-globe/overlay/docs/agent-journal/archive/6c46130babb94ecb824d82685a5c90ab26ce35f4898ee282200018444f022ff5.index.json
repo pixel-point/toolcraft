@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "importedAt": "2026-11-30T10:43:00.537Z",
+  "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+  "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+  "chronology": "unknown; source order is preserved, not inferred as time order",
+  "changes": [
+    {
+      "changeId": "447ac018-e09e-dadb-29ec-d1929830b95e",
+      "title": "Iteration 1 — Landing globe first product delivery",
+      "startLine": 13,
+      "endLine": 30
+    },
+    {
+      "changeId": "0304db25-4a59-84f6-8f62-bc569cb507da",
+      "title": "Iteration 2 — Clean sphere-shaped globe grid lines",
+      "startLine": 31,
+      "endLine": 48
+    },
+    {
+      "changeId": "dc6c4047-4f21-2289-e322-b7f27ee96e29",
+      "title": "Iteration 3 — Optional synced globe outline",
+      "startLine": 49,
+      "endLine": 66
+    },
+    {
+      "changeId": "70fed6d7-1298-10b8-4f4c-cf5b931ae868",
+      "title": "Iteration 4 — Four offset globe bands",
+      "startLine": 67,
+      "endLine": 84
+    },
+    {
+      "changeId": "76330393-95b0-5c30-0b84-eeb55cab4cb2",
+      "title": "Iteration 5 — Band default tuning",
+      "startLine": 85,
+      "endLine": 102
+    },
+    {
+      "changeId": "e68ea946-9bfe-67f6-bd36-1aa31dd9a202",
+      "title": "Iteration 6 — Dot-matrix band material",
+      "startLine": 103,
+      "endLine": 120
+    },
+    {
+      "changeId": "fc56479d-2f75-ff79-2b5d-ab73d06a50a2",
+      "title": "Iteration 7 — Column-aligned band dots",
+      "startLine": 121,
+      "endLine": 138
+    },
+    {
+      "changeId": "0f722b1a-f7fb-1c36-e9b4-0d98dafa36ca",
+      "title": "Iteration 8 — Adjustable dot size and width-fitted rows",
+      "startLine": 139,
+      "endLine": 156
+    },
+    {
+      "changeId": "941bb98e-930e-65ac-d953-3412138e52db",
+      "title": "Iteration 9 — Adjustable dot column spacing",
+      "startLine": 157,
+      "endLine": 174
+    },
+    {
+      "changeId": "e3db392f-13af-b540-d624-c37141d5ab46",
+      "title": "Iteration 10 — Supplied logo dot masks",
+      "startLine": 175,
+      "endLine": 192
+    },
+    {
+      "changeId": "c0400ece-27c5-cc28-e77f-28297dd5d255",
+      "title": "Iteration 11 — Screenshot default preset",
+      "startLine": 193,
+      "endLine": 210
+    },
+    {
+      "changeId": "d52a5cec-ae65-759a-c07c-402413458fda",
+      "title": "Iteration 12 — Updated logo default positions",
+      "startLine": 211,
+      "endLine": 228
+    },
+    {
+      "changeId": "5cc7a37f-c5cb-ca22-04cf-8b83f823fd6d",
+      "title": "Iteration 13 — Staggered logo intro",
+      "startLine": 229,
+      "endLine": 246
+    },
+    {
+      "changeId": "5d927569-2fd4-c89d-9cb8-aa37b9655921",
+      "title": "Iteration 14 — Autonomous logo orbit loop",
+      "startLine": 247,
+      "endLine": 266
+    },
+    {
+      "changeId": "dbb64e6d-6387-154a-5178-612dcc81eff7",
+      "title": "Iteration 15 — Smooth whole-orbit logo inertia",
+      "startLine": 267,
+      "endLine": 284
+    },
+    {
+      "changeId": "a4411d21-a476-08bd-d860-df7d831adfc5",
+      "title": "Iteration 16 — Wider logo phase desync",
+      "startLine": 285,
+      "endLine": 302
+    },
+    {
+      "changeId": "c80d2f97-1c29-3c80-6842-6947c59a39df",
+      "title": "Iteration 17 — Reference-paced logo orbit rhythm",
+      "startLine": 303,
+      "endLine": 322
+    },
+    {
+      "changeId": "e57358a9-8616-782b-3993-54028972f2cd",
+      "title": "Iteration 18 — Adjustable logo animation speed",
+      "startLine": 323,
+      "endLine": 340
+    },
+    {
+      "changeId": "20e2903d-8be9-65e3-4ce5-f3d666575f72",
+      "title": "Iteration 19 — More inertia before final logo stop",
+      "startLine": 341,
+      "endLine": 358
+    },
+    {
+      "changeId": "a0617f63-5b4a-47f8-fd0e-59e459a9119d",
+      "title": "Iteration 20 — Updated Zillow logo mask asset",
+      "startLine": 359,
+      "endLine": 376
+    },
+    {
+      "changeId": "93e8a22e-d8fd-62c6-fcde-6d2762358fb9",
+      "title": "Iteration 21 — Subtle foreground CRT treatment",
+      "startLine": 377,
+      "endLine": 394
+    },
+    {
+      "changeId": "ecaad2a3-27c3-2067-a040-3c9def92f6b7",
+      "title": "Iteration 22 — Adjustable stronger CRT flicker",
+      "startLine": 395,
+      "endLine": 412
+    },
+    {
+      "changeId": "3546ff66-fa36-6a4e-a56e-e9778b90550a",
+      "title": "Iteration 23 — Stronger CRT default and pass",
+      "startLine": 413,
+      "endLine": 430
+    },
+    {
+      "changeId": "887a2532-0948-867a-541f-c3abf94158b5",
+      "title": "Iteration 24 - Replace three ticker logos",
+      "startLine": 431,
+      "endLine": 453
+    },
+    {
+      "changeId": "ba9d5780-f090-76c9-a876-fae389bb7589",
+      "title": "Iteration 25 - Wider dot-matrix bands",
+      "startLine": 454,
+      "endLine": 477
+    },
+    {
+      "changeId": "136a9ea4-2df3-8a3e-5ca3-f0379dcf308a",
+      "title": "Iteration 26 - Independent logo scale",
+      "startLine": 478,
+      "endLine": 503
+    },
+    {
+      "changeId": "07fea46d-c344-3680-b1f7-9d8e634d75a1",
+      "title": "Iteration 27 - Match the reordered ticker rows",
+      "startLine": 504,
+      "endLine": 530
+    },
+    {
+      "changeId": "49d26f0c-a584-268e-74a3-9567b3558619",
+      "title": "Iteration 28 - Refresh the sidebar default preset",
+      "startLine": 531,
+      "endLine": 555
+    },
+    {
+      "changeId": "7f832f7a-de1c-eb27-c4db-d89f1d127bb2",
+      "title": "Iteration 29 - Verify the current animation",
+      "startLine": 556,
+      "endLine": 574
+    },
+    {
+      "changeId": "65c55916-2904-9bc0-7c95-5689bd40ab05",
+      "title": "Iteration 30 - Standalone website animation module",
+      "startLine": 575,
+      "endLine": 598
+    },
+    {
+      "changeId": "08090a7d-2e01-a0a9-5935-51488c3b9055",
+      "title": "Iteration 31 - Match the website module to the saved composition",
+      "startLine": 599,
+      "endLine": 619
+    },
+    {
+      "changeId": "8a2065a7-688f-7ea6-1e60-c31d0578d66a",
+      "title": "Iteration 32 - Keep the globe visible during canvas orbit",
+      "startLine": 620,
+      "endLine": 645
+    },
+    {
+      "changeId": "80b19d9a-7640-5e40-24b1-2fda492029c1",
+      "title": "Iteration 33 - Adopt stable Infinity scene transitions",
+      "startLine": 646,
+      "endLine": 676
+    },
+    {
+      "changeId": "efedbc8f-92ec-2c2f-7131-66959d63487a",
+      "title": "2026-09-15 — Accepted existing release and focused development",
+      "startLine": 846,
+      "endLine": 860
+    }
+  ]
+}

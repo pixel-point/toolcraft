@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "887a2532-0948-867a-541f-c3abf94158b5",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.528Z",
+  "updatedAt": "2026-11-30T10:43:00.528Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 431,
+    "endLine": 453,
+    "occurredAt": null,
+    "text": "### Iteration 24 - Replace three ticker logos\n\n- Request: Replace Meta with Novo Nordisk, DXC with easyJet, and Zillow with Ubisoft using the three supplied SVG files.\n- Task type: Later focused fixed-asset and control-label edit.\n- User-visible result: Bands 1, 2, and 4 show easyJet, Novo Nordisk, and Ubisoft as opaque black dot masks; Prada remains on band 3.\n- Source/reference checked: `/Users/elenamorozova/Desktop/neon-logo/EasyJet.svg`, `/Users/elenamorozova/Desktop/neon-logo/Novo_Nordisk.svg`, and `/Users/elenamorozova/Desktop/neon-logo/Ubisoft.svg`; XML paths and original viewBox proportions were inspected.\n- Reference inputs: Three static SVG assets listed above. No new motion reference; existing registered motion evidence is unchanged.\n- Docs/contracts read: `workflow.md`, `core/control-selection.md`, `core/layout.md`, `core/setup-export.md`, `core/media-upload.md`, `schema-reference.md`, `component-rules.md`, `acceptance-testing.md`, and `performance.md`. Local skills: brainstorming, writing-plans, and browser verification.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `acceptance-product-observable`, `persistence-policy-explicit`, `runtime-shell-required`, and `workflow-required`.\n- View interaction intent: Existing `orbit` interaction through `globe.orientation`, unchanged.\n- Interaction ownership: Existing panel final-position sliders remain global property edits; no new canvas controls or sections.\n- Decision: Replace only fixed mask geometry, dimensions, and visible labels. Keep original slot IDs and schema targets so saved positions, settings transfer, resets, and animation mapping stay compatible. Preserve source aspect ratios, including the more compact Novo Nordisk mark.\n- Alternatives rejected: Renaming persisted targets or changing animation timing; stretching Novo Nordisk to the previous Meta width; adding an upload workflow for this fixed-asset experiment.\n- State/output mapping: `logos.dxc.finalPosition` still places band 1, now easyJet; `logos.meta.finalPosition` still places band 2, now Novo Nordisk; `logos.zillow.finalPosition` still places band 4, now Ubisoft. The existing shared mask renderer supplies preview and image export. Band geometry, dot settings, CRT, and final-position defaults are unchanged.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Implementation plan: Update `globe-logo-assets.ts`, the three labels in `app-schema.ts` and `app-logo-acceptance-data.ts`, matching product browser case names, and the existing `app-logo-assets.test.ts`; leave model, animation, mask sampling, runtime, export mechanics, and persistence code unchanged.\n- Focused-check scope: Source-geometry replacement in existing raster output. Typecheck and code health passed; 37 focused Vitest tests and all three selected browser position scenarios passed. Desktop and narrow-viewport screenshots showed rendered logo bands; a real reload preserved the existing edited logo positions and restored the temporary Hold check to 4 seconds. No repeated delivery receipt or measured performance.\n- Focused-check record: Typecheck; focused logo-asset and product-behavior Vitest tests; the three logo final-position feature scenarios; visual desktop/mobile browser checks and reload.\n- Skip: Full delivery, performance, and export matrices because this changes only fixed mask data and labels, not the shared renderer or artifact workflow.\n- Browser fixture correction: The first position-check run failed its stable pixel baseline because independent CRT flicker remained active. Following systematic-debugging, set CRT Intensity to zero through the real control only inside the existing logo-position browser scenarios; retain stable-baseline assertions and keep production CRT behavior unchanged. Also assert each renamed slider's accessible label. Additional contracts read: `decision-contract.md`, `core/runtime-boundary.md`, and `renderer-technique.md`.\n- Risks: Novo Nordisk is narrower than Meta at the same logo height and its small lettering is sampled by the existing dot grid; preserve the authored proportions rather than silently widening it. At a narrow viewport the existing finite canvas and saved desktop panel placement remain clipped; responsive shell mechanics were not changed by this asset replacement.\n"
+  },
+  "title": "Iteration 24 - Replace three ticker logos",
+  "request": {
+    "text": "Replace Meta with Novo Nordisk, DXC with easyJet, and Zillow with Ubisoft using the three supplied SVG files.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace only fixed mask geometry, dimensions, and visible labels. Keep original slot IDs and schema targets so saved positions, settings transfer, resets, and animation mapping stay compatible. Preserve source aspect ratios, including the more compact Novo Nordisk mark.",
+  "result": "Bands 1, 2, and 4 show easyJet, Novo Nordisk, and Ubisoft as opaque black dot masks; Prada remains on band 3.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Novo Nordisk is narrower than Meta at the same logo height and its small lettering is sampled by the existing dot grid; preserve the authored proportions rather than silently widening it. At a narrow viewport the existing finite canvas and saved desktop panel placement remain clipped; responsive shell mechanics were not changed by this asset replacement.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

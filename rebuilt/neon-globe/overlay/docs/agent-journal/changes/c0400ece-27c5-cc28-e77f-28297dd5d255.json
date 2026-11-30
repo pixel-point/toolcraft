@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "c0400ece-27c5-cc28-e77f-28297dd5d255",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.515Z",
+  "updatedAt": "2026-11-30T10:43:00.515Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 193,
+    "endLine": 210,
+    "occurredAt": null,
+    "text": "### Iteration 11 — Screenshot default preset\n\n- Request: \"установи вот такие дефолтные параметры\"\n- Task type: Later ordinary schema/defaults edit; focused checks for schema defaults, reset behavior, and fresh visual output.\n- User-visible result: The globe now starts and resets to the screenshot preset: outline on; band distance 3%, dot size 2px, column spacing 4.5px; band positions/widths 56/18, 34/22, 13/15, and -8/22; logo final positions 60, 66, 57, and 65.\n- Source/reference checked: Static CleanShot screenshot `/Users/elenamorozova/Library/Application Support/CleanShot/media/media_ak9lA0Q1Jq/CleanShot 2026-08-19 at 11.12.13@2x.png`; existing schema defaults, product behavior tests, and persistence contract.\n- Reference inputs: None. The supplied screenshot is a static settings reference, not a video or motion reference input; `appTransferMode.referenceInputs` remains `[]`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/control-selection.md`, `core/layout.md`, `schema-reference.md`, `component-rules.md`, and `acceptance-testing.md`. Local workflow skills used: `brainstorming` and `writing-plans`; the Toolcraft app contract supplied implementation authority for this focused defaults change.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. Default values do not add canvas interactions.\n- Interaction ownership: Unchanged. Panel owns exact property edits and reset defaults; canvas owns spatial orientation.\n- Decision: Update `GLOBE_DEFAULTS` to the screenshot preset and keep export defaults at PNG/4K because the screenshot already matches the existing export settings.\n- Alternatives rejected: Adding a separate preset selector because the user asked for defaults, not multiple presets. Bumping persistence version because it would force-clear the user's saved workspace rather than only changing the schema default/reset state.\n- State/output mapping: Schema `defaultValue` fields feed first load, section/global reset, settings transfer defaults, `readGlobeSettings`, Canvas 2D preview, and image export. Existing persisted user-edited values may continue to load until reset, matching Toolcraft persistence semantics.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: Because local persistence intentionally preserves the user's edited workspace, a browser with already-saved older values can keep showing them until Reset restores these new schema defaults.\n"
+  },
+  "title": "Iteration 11 — Screenshot default preset",
+  "request": {
+    "text": "\"установи вот такие дефолтные параметры\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Update `GLOBE_DEFAULTS` to the screenshot preset and keep export defaults at PNG/4K because the screenshot already matches the existing export settings.",
+  "result": "The globe now starts and resets to the screenshot preset: outline on; band distance 3%, dot size 2px, column spacing 4.5px; band positions/widths 56/18, 34/22, 13/15, and -8/22; logo final positions 60, 66, 57, and 65.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: Because local persistence intentionally preserves the user's edited workspace, a browser with already-saved older values can keep showing them until Reset restores these new schema defaults.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

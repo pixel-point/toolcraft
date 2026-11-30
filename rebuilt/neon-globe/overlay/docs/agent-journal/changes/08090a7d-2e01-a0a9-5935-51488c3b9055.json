@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "08090a7d-2e01-a0a9-5935-51488c3b9055",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.534Z",
+  "updatedAt": "2026-11-30T10:43:00.534Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 599,
+    "endLine": 619,
+    "occurredAt": null,
+    "text": "### Iteration 31 - Match the website module to the saved composition\n\n- Request: Correct the logo positions seen at the pause by using the supplied settings JSON from the editor.\n- Task type: Later focused website preset correction after a visual mismatch report.\n- User-visible result: The rebuilt website module starts from the exact supplied composition. The existing demo tab has been reloaded; the editor workspace, schema defaults, final stops, and animation timing are unchanged.\n- Source/reference checked: `/Users/elenamorozova/Desktop/neon-globe-2-settings.json`, exported 2026-08-27T12:57:53.292Z; the supplied pause screenshot; current website defaults and settings reader.\n- Reference inputs: `neon-globe-2-settings.json` and `codex-clipboard-9b9833ae-b971-4ef7-871e-856454eedb17.png`. No new motion reference.\n- Docs/contracts read: workflow; decision-contract; core/runtime-boundary; core/control-selection; core/layout; component-rules; renderer-technique; schema-reference; acceptance-testing; performance. Local debugging, brainstorming, writing-plans, and browser workflow apply.\n- Contract rules applied: runtime-shell-required, persistence-policy-explicit, renderer-view-interaction, acceptance-product-observable, and workflow-required.\n- View interaction intent: Keep the website's fixed authored pose, preserving both saved vectors and the existing projection; editor orbit remains unchanged.\n- Interaction ownership: The settings export is the explicit portable source; the website API still accepts overrides. No duplicate UI or direct workspace-storage access.\n- Decision: Store the exact exported JSON as the website preset and merge its values before caller overrides. Final logo positions already match; the mismatch is the pose and easyJet/Ubisoft/Novo Nordisk scales of 114/108/121 instead of 100. Keep the 3-second hold, 2.5 speed, row order, geometry, and resolution scale 2.\n- Alternatives rejected: Estimating the pose from the screenshot, shifting final positions to compensate for rotation, modifying the animation curve, reading browser storage, or resetting editor settings.\n- State/output mapping: The preset values feed the existing settings reader, projection, and logo masks. Caller values and later updates override only their named targets. Canvas/timeline/editor export metadata in the saved JSON does not become website transport state.\n- Implementation plan: Add `src/embed/landing-preset.json`; test preset and override behavior in `globe-player.test.ts`; apply the values in `globe-player.ts`; align the shipped browser pixel comparison and integration guide; rebuild the module.\n- Focused-check scope: Website preset tests, frame tests, browser snapshot parity plus desktop/mobile and movement scenarios, typecheck, and code health. Skip editor control tests, aggregate delivery, and measured performance because their implementation and workload boundaries are unchanged.\n- Focused-check results: Embed Vitest tests passed 26/26. `npm run test:embed` rebuilt the module and passed all 8 browser scenarios, including exact editor/website pixel parity and animated arrival/hold parity with the saved composition. Desktop and mobile screenshots were visually checked; exact CSS x DPR x 2 backing was asserted. `npm run typecheck` and `npm run ai:check` passed. Structured JSON equality confirms the preset exactly matches the supplied export. The rebuilt JavaScript is 162757 bytes, 46460 bytes gzip.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The website snapshot is intentionally independent of future editor changes; an updated composition requires replacing the supplied preset or passing explicit values.\n"
+  },
+  "title": "Iteration 31 - Match the website module to the saved composition",
+  "request": {
+    "text": "Correct the logo positions seen at the pause by using the supplied settings JSON from the editor.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Store the exact exported JSON as the website preset and merge its values before caller overrides. Final logo positions already match; the mismatch is the pose and easyJet/Ubisoft/Novo Nordisk scales of 114/108/121 instead of 100. Keep the 3-second hold, 2.5 speed, row order, geometry, and resolution scale 2.",
+  "result": "The rebuilt website module starts from the exact supplied composition. The existing demo tab has been reloaded; the editor workspace, schema defaults, final stops, and animation timing are unchanged.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The website snapshot is intentionally independent of future editor changes; an updated composition requires replacing the supplied preset or passing explicit values.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

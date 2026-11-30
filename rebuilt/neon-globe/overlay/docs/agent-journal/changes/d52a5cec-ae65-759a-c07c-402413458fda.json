@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "d52a5cec-ae65-759a-c07c-402413458fda",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.516Z",
+  "updatedAt": "2026-11-30T10:43:00.516Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 211,
+    "endLine": 228,
+    "occurredAt": null,
+    "text": "### Iteration 12 — Updated logo default positions\n\n- Request: \"чуть обнови расположение лого по умолчанию\"\n- Task type: Later ordinary schema/defaults edit; focused checks for logo default state and reset behavior.\n- User-visible result: The Logos defaults now match the supplied screenshot: DXC 60%, Meta 66%, Prada 72%, and Zillow 72%.\n- Source/reference checked: Static CleanShot screenshot `/Users/elenamorozova/Library/Application Support/CleanShot/media/media_bxOMqHnBiP/CleanShot 2026-08-19 at 11.39.17@2x.png`; existing `GLOBE_DEFAULTS`, product behavior preset test, and logo browser acceptance rows.\n- Reference inputs: None. The supplied screenshot is a static settings reference, not a video or motion reference input; `appTransferMode.referenceInputs` remains `[]`.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/control-selection.md`, `core/layout.md`, `schema-reference.md`, `component-rules.md`, and `acceptance-testing.md`. Local workflow skills used: `brainstorming` and `writing-plans`; the Toolcraft app contract supplied implementation authority for this focused defaults change.\n- Contract rules applied: `controls-product-coverage`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. Default logo positions do not add canvas interactions.\n- Interaction ownership: Unchanged. The panel owns exact logo final-position property edits and reset defaults; canvas owns spatial orientation.\n- Decision: Keep DXC and Meta defaults at 60% and 66%, and update Prada and Zillow defaults to 72%.\n- Alternatives rejected: Adding a preset picker or new logo layout logic because the request only updates default values. Bumping persistence version because that would erase the user's saved workspace instead of preserving Toolcraft persistence semantics.\n- State/output mapping: `GLOBE_DEFAULTS.logoPradaFinalPosition` and `GLOBE_DEFAULTS.logoZillowFinalPosition` feed schema `defaultValue`, reset state, `readGlobeSettings`, Canvas 2D preview, and image export.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: Existing locally persisted workspaces can preserve older logo positions until the user resets controls, because schema defaults should not silently erase saved state.\n"
+  },
+  "title": "Iteration 12 — Updated logo default positions",
+  "request": {
+    "text": "\"чуть обнови расположение лого по умолчанию\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep DXC and Meta defaults at 60% and 66%, and update Prada and Zillow defaults to 72%.",
+  "result": "The Logos defaults now match the supplied screenshot: DXC 60%, Meta 66%, Prada 72%, and Zillow 72%.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: Existing locally persisted workspaces can preserve older logo positions until the user resets controls, because schema defaults should not silently erase saved state.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

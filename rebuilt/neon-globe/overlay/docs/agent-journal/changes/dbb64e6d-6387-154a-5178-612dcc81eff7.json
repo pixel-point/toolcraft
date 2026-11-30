@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "dbb64e6d-6387-154a-5178-612dcc81eff7",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.518Z",
+  "updatedAt": "2026-11-30T10:43:00.518Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 267,
+    "endLine": 284,
+    "occurredAt": null,
+    "text": "### Iteration 15 — Smooth whole-orbit logo inertia\n\n- Request: \"мне кажется что сейчас у нас в какой-то мере сохраняется точка у левого края глобуса, из которой стартовали логотипы. Давай ее совсем уберем, потому что как будто сейчас, после прохождения этой точки, появляется инерция движения, надо чтобы эта инерция была на всем пути вокруг глобуса\"\n- Task type: Later ordinary visual mismatch and renderer animation-timing correction; focused checks for logo loop behavior, Hold timing, stable logo-position controls, persistence, and render scale.\n- User-visible result: The looping logo motion no longer has a distinct speed-change point at the old left-side start position. Each moving orbit now uses one smooth ease-in-out curve across the full circle, then pauses at the final/default logo position for the Hold time before the next staggered orbit.\n- Source/reference checked: User visual complaint, existing autonomous logo loop code, logo acceptance rows, renderer pipeline metadata, and browser smoke captures. No new media reference was supplied.\n- Reference inputs: None. The request is a text motion refinement, not a video/GIF/screen recording; `appTransferMode.referenceInputs` remains `[]` and `npm run reference:study` is intentionally not run.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `decision-contract.md`, `core/runtime-boundary.md`, `core/performance.md`, `core/timeline-animation.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`. Local workflow skills used: `systematic-debugging`, `brainstorming`, `writing-plans`, and `browser`.\n- Contract rules applied: `runtime-shell-required`, `canvas-no-app-ui`, `canvas-surface-preserved`, `renderer-technique-inventory`, `renderer-view-interaction`, `timeline-mode-choice`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. The logo timing correction changes procedural output only and does not add camera or canvas spatial controls.\n- Interaction ownership: Unchanged. Panel owns logo final-position sliders, `Hold`, and the local `Run logos` command; canvas owns globe orientation only.\n- Decision: Replace the old two-part `linear cruise` plus final `easeOut` loop phase with one `easeInOutSine` curve over the entire 200-unit orbit. Keep the 620ms visible approach timing, 105ms row stagger, Hold default, and static final-state image export.\n- Alternatives rejected: Keeping the old final-only easing because it preserves a visible motion kink at the old start coordinate. Adding a new easing controller because the request asks to remove the artifact, not to expand the panel. Enabling Toolcraft timeline because there is still no app-wide transport, scrub, keyframes, video export, or export-at-time behavior.\n- State/output mapping: `logos.holdSeconds` still controls dwell time; `logos.*.finalPosition` still defines the stop point; `logos.intro.run` resets the autonomous loop clock; preview frames now map elapsed time through the whole-orbit easing function before drawing black logo dot masks on the bands. Image export remains the final stop state.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: The autonomous loop still has an intentional stop at the final logo position during Hold; that is the only speed discontinuity retained by request. Risk: Future user-facing animation transport should still move this timing into Toolcraft timeline coverage.\n"
+  },
+  "title": "Iteration 15 — Smooth whole-orbit logo inertia",
+  "request": {
+    "text": "\"мне кажется что сейчас у нас в какой-то мере сохраняется точка у левого края глобуса, из которой стартовали логотипы. Давай ее совсем уберем, потому что как будто сейчас, после прохождения этой точки, появляется инерция движения, надо чтобы эта инерция была на всем пути вокруг глобуса\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace the old two-part `linear cruise` plus final `easeOut` loop phase with one `easeInOutSine` curve over the entire 200-unit orbit. Keep the 620ms visible approach timing, 105ms row stagger, Hold default, and static final-state image export.",
+  "result": "The looping logo motion no longer has a distinct speed-change point at the old left-side start position. Each moving orbit now uses one smooth ease-in-out curve across the full circle, then pauses at the final/default logo position for the Hold time before the next staggered orbit.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: The autonomous loop still has an intentional stop at the final logo position during Hold; that is the only speed discontinuity retained by request. Risk: Future user-facing animation transport should still move this timing into Toolcraft timeline coverage.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

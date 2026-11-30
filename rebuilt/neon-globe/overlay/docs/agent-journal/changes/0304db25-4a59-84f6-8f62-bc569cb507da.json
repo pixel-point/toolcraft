@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "0304db25-4a59-84f6-8f62-bc569cb507da",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.506Z",
+  "updatedAt": "2026-11-30T10:43:00.506Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 31,
+    "endLine": 48,
+    "occurredAt": null,
+    "text": "### Iteration 2 — Clean sphere-shaped globe grid lines\n\n- Request: \"сделай так, чтобы аккуратнее все эти линии были, по форме модели сферы\"\n- Task type: Later ordinary renderer/canvas visual correction; focused renderer/canvas checks only.\n- User-visible result: The globe grid preview now uses clipped projected Canvas 2D strokes instead of WebGL tube/wide-line geometry, so latitude and meridian lines follow the visible sphere projection without the jagged edge fragments shown in the supplied screenshots.\n- Source/reference checked: Static defect screenshots from CleanShot were inspected as visual bug evidence. They are not motion references or clone sources.\n- Reference inputs: None. `appTransferMode.referenceInputs` remains `[]`; `npm run reference:study` is intentionally not run.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `decision-contract.md`, `core/runtime-boundary.md`, `core/performance.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`. Local workflow skills used: `systematic-debugging`, `writing-plans`, and `browser`.\n- Contract rules applied: `runtime-shell-required`, `canvas-no-app-ui`, `canvas-surface-preserved`, `infinity-canvas-scene-bounds`, `renderer-technique-inventory`, `renderer-view-interaction`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: `orbit`; the runtime orientation gizmo and direct globe drag remain the canvas owner for `globe.orientation`.\n- Interaction ownership: Unchanged. Panel controls still own line counts, line width, and colors; canvas still owns spatial axis orientation.\n- Decision: Replace WebGL preview line meshes with a Canvas 2D projected renderer that reuses the same front-hemisphere segmentation for preview and export. Keep the opaque black sphere fill, black background behavior, white grid defaults, no continent shapes, and runtime-owned image export.\n- Alternatives rejected: Keeping full WebGL tubes because hidden back-side geometry and tube/cap clipping created stray white edge fragments. Keeping WebGL screen-space wide lines because horizon joins still produced clutter at the sphere silhouette. Adding a visible contour mask was rejected because the user requested latitude/meridian lines only, not extra outlines.\n- State/output mapping: `globe.latitudeCount`, `globe.meridianCount`, `globe.lineWidth`, `globe.lineColor`, `globe.sphereColor`, `globe.orientation`, and `appearance.background` now feed the Canvas 2D preview renderer and runtime export renderer through the shared projection path. `canvas.renderScale` still controls preview backing pixels.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: Preview/export are now semantically aligned Canvas 2D projections, so output is cleaner but no longer uses WebGL antialiasing characteristics. Risk: The visible horizon is intentionally clipped slightly into the front hemisphere to avoid tiny edge fragments.\n"
+  },
+  "title": "Iteration 2 — Clean sphere-shaped globe grid lines",
+  "request": {
+    "text": "\"сделай так, чтобы аккуратнее все эти линии были, по форме модели сферы\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace WebGL preview line meshes with a Canvas 2D projected renderer that reuses the same front-hemisphere segmentation for preview and export. Keep the opaque black sphere fill, black background behavior, white grid defaults, no continent shapes, and runtime-owned image export.",
+  "result": "The globe grid preview now uses clipped projected Canvas 2D strokes instead of WebGL tube/wide-line geometry, so latitude and meridian lines follow the visible sphere projection without the jagged edge fragments shown in the supplied screenshots.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: Preview/export are now semantically aligned Canvas 2D projections, so output is cleaner but no longer uses WebGL antialiasing characteristics. Risk: The visible horizon is intentionally clipped slightly into the front hemisphere to avoid tiny edge fragments.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "49d26f0c-a584-268e-74a3-9567b3558619",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.531Z",
+  "updatedAt": "2026-11-30T10:43:00.531Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 531,
+    "endLine": 555,
+    "occurredAt": null,
+    "text": "### Iteration 28 - Refresh the sidebar default preset\n\n- Request: Update application defaults to the latest sidebar screenshot; the user subsequently confirmed Resolution scale 2.\n- Task type: Later focused defaults edit, not a renderer or animation-curve change.\n- User-visible result: Fresh workspaces and Reset use the visible screenshot values, retaining easyJet, Ubisoft, Novo Nordisk, Prada order.\n- Source/reference checked: The latest supplied sidebar screenshot and the existing default constants, schema bindings, render-scale resolver, and product tests.\n- Reference inputs: `/var/folders/5p/9wb9gsj17ns01kq5wz60bdr40000gn/T/codex-clipboard-dea20ae9-1640-42b3-a260-cd84ebe3a174.png`. No new motion reference.\n- Docs/contracts read: `workflow.md`, `core/control-selection.md`, `core/layout.md`, `schema-reference.md`, `component-rules.md`, and `acceptance-testing.md`; local brainstorming and writing-plans skills.\n- Contract rules applied: `controls-product-coverage`, `persistence-policy-explicit`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Preserve orbit at `globe.orientation`; its value is not visible in the reference.\n- Interaction ownership: Keep the existing panel-owned properties and runtime Reset. No new controls or duplicate canvas operations.\n- Decision: Set latitudes 8, meridians 16, line width 1.5, CRT 100, distance 1, dot size 1.25, column spacing 3.5; displayed band 1 position/width 69/17, other bands unchanged; Hold 3, Speed 2.5; logo stops 60/68/71/76 in display order. Keep black background/body, white lines, outline, finite 1920x1080, PNG/4K. Logo Scale is collapsed, so preserve its defaults and all saved values.\n- Alternatives rejected: Guessing collapsed logo scales; clearing persistence; changing easing or stagger math; patching immutable runtime render-scale defaults or overriding user values on mount.\n- State/output mapping: Existing schema defaults and renderer fallback constants remain one source. Existing target identities, reset commands, persistence, and settings transfer are unchanged.\n- Performance intent: ordinary-product-work\n- Implementation plan: Update `globe-constants.ts`, align declared workload defaults and product default/timing test expectations, then verify reset and current-speed loop behavior. Do not change render passes, limits, artifact settings, runtime code, or user workspace values.\n- Focused-check scope: Defaults and reset behavior.\n- Focused-check record: Exact default/schema/order/speed tests; focused browser reset/defaults and logo-loop restart; typecheck and code health.\n- Skip: Aggregate delivery, export matrices, and measured performance; no first-delivery or performance authority.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Focused-check results: 48 focused Vitest checks passed across the exact default preset, schema, product behavior, row order, speed, and CRT settings. Two structural renderer-envelope checks passed. The default-preset browser scenario passed fresh-workspace values, nine real UI edits, global Reset, unchanged fixed canvas/colors/export settings, and nonblank product pixels. The logo-loop restart scenario passed the updated 304 ms approach, 336 ms stagger, 1008 ms orbit, and full 3 s hold with per-row canvas samples. No curve or phase-order math changed. Desktop screenshots were inspected in `.toolcraft/browser-artifacts/sidebar-defaults.png` and `band-order-desktop.png`.\n- Test fixture notes: Default-value observation reads Base UI's native range input, whose slider role is implicit, across the panel controls. The complete sampled animation scenario has a 180 s functional test timeout for the denser preset; assertions and backing quality were retained. These are test changes, not runtime modifications or measured performance claims.\n- Final static checks: `npm run typecheck` and `npm run ai:check` passed (44 product files). The local app remains available on port 3002; browser proof used an isolated context on port 3003 and did not reset the user's saved workspace.\n- Risks: None for the requested preset. The user explicitly confirmed Resolution scale 2 after the runtime default constraint was disclosed. Collapsed Logo Scale values and the unseen orientation retain their existing defaults.\n"
+  },
+  "title": "Iteration 28 - Refresh the sidebar default preset",
+  "request": {
+    "text": "Update application defaults to the latest sidebar screenshot; the user subsequently confirmed Resolution scale 2.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Set latitudes 8, meridians 16, line width 1.5, CRT 100, distance 1, dot size 1.25, column spacing 3.5; displayed band 1 position/width 69/17, other bands unchanged; Hold 3, Speed 2.5; logo stops 60/68/71/76 in display order. Keep black background/body, white lines, outline, finite 1920x1080, PNG/4K. Logo Scale is collapsed, so preserve its defaults and all saved values.",
+  "result": "Fresh workspaces and Reset use the visible screenshot values, retaining easyJet, Ubisoft, Novo Nordisk, Prada order.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "None for the requested preset. The user explicitly confirmed Resolution scale 2 after the runtime default constraint was disclosed. Collapsed Logo Scale values and the unseen orientation retain their existing defaults.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

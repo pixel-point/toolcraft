@@ -1,0 +1,8 @@
+# Starter files the rebuilt neon-globe app deletes, one path per line,
+# relative to the app root. assemble.sh removes them before laying overlay/ over
+# the copy of starter/.
+#
+# The list is empty for this app: every starter file stays. The starter's
+# neutral src/app/app-schema.test.ts and e2e/app-controls.spec.ts are not
+# deleted but replaced by the product's own files of the same name in overlay/
+# (see REBUILD-REPORT.md, section 1).

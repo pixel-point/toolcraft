@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "ba9d5780-f090-76c9-a876-fae389bb7589",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.529Z",
+  "updatedAt": "2026-11-30T10:43:00.529Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 454,
+    "endLine": 477,
+    "occurredAt": null,
+    "text": "### Iteration 25 - Wider dot-matrix bands\n\n- Request: Allow the four ticker bands to be widened further.\n- Task type: Later focused schema, model-boundary, and dot-grid edit.\n- User-visible result: Each existing Band width slider supports 4% through 60%, with more dot rows at larger widths. Current values, logo replacements, animation, and default sizes stay unchanged.\n- Source/reference checked: Existing band controls, model clamps, shared spherical band bounds, dot metrics, performance envelope, and product tests. No new reference asset was supplied.\n- Reference inputs: None for this iteration; existing static logo assets and registered motion evidence are unchanged.\n- Docs/contracts read: `workflow.md` and `core/performance.md`; reuse the previously read `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md` for the same schema/renderer/verification surfaces. Local brainstorming, writing-plans, and browser workflow apply.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `renderer-technique-inventory`, `performance-coverage-levels`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Existing `orbit` through `globe.orientation`, unchanged.\n- Interaction ownership: Existing panel sliders own the four global band widths; section inventory and canvas interactions remain unchanged.\n- Decision: Share a 60% maximum across schema, model clamps, and performance envelope. Derive the dot-row safety ceiling from the width limit and minimum effective dot pitch, preserving row density throughout the expanded range. Keep current spherical edge clipping near the poles.\n- Alternatives rejected: Increasing only slider maxima, which would still clamp rendering at 22%; retaining the 72-row ceiling, which would stretch vertical spacing on wide bands; changing saved widths or animation settings.\n- State/output mapping: `bands.band1.width` through `bands.band4.width` control the same shared preview/export spherical bounds and width-derived dot rows. Persistence and settings transfer keep the same target names and defaults.\n- Workload plan: Four width dimensions retain their direct mapping and existing raster/export pass lifecycle, but interactive and batch boundaries both become 60%. Dot size, column bounds, quality, invalidation, and compiled pipeline registration remain unchanged. Run focused structural assessment before dot-grid implementation; no measured performance is authorized.\n- Performance intent: ordinary-product-work\n- Implementation plan: Update `globe-constants.ts`, `app-schema.ts`, `app-performance.ts`, `globe-model.ts`, and `globe-dot-grid.ts`; extend the existing width tests, add focused row-density coverage in `globe-dot-grid.test.ts`, and exercise all four width browser cases plus reload above the old limit.\n- Focused-check scope: Workload-boundary and raster behavior edit. Typecheck, code health, and 53 focused unit tests passed. All five selected browser scenarios passed: each width at 60% plus workspace reload at 48%. A manual browser screenshot at 60% confirmed additional aligned rows and valid spherical ribbons; the value survived reload, browser errors were absent, and the user's previous width was restored. No new aggregate delivery receipt.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Test setup: Disable independent CRT flicker through the real control in band browser scenarios before stable-pixel assertions; production CRT stays unchanged. The added row-density test pushed the existing product test file over its line budget, so it lives in a focused dot-grid test file; code health and all focused tests then passed.\n- Focused-check record: Typecheck, focused product and performance-structure tests, the four width feature rows and persistence, and a local visual check of wider ribbons.\n- Skip: Aggregate delivery, measured performance, and unrelated export matrices; the shared export path and runtime are unchanged.\n- Risks: Wide ribbons may intentionally overlap adjacent ribbons. Near a pole, existing spherical bounds clip the far edge to keep the geometry valid. More rows increase raster work without changing selected resolution or dot size.\n"
+  },
+  "title": "Iteration 25 - Wider dot-matrix bands",
+  "request": {
+    "text": "Allow the four ticker bands to be widened further.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Share a 60% maximum across schema, model clamps, and performance envelope. Derive the dot-row safety ceiling from the width limit and minimum effective dot pitch, preserving row density throughout the expanded range. Keep current spherical edge clipping near the poles.",
+  "result": "Each existing Band width slider supports 4% through 60%, with more dot rows at larger widths. Current values, logo replacements, animation, and default sizes stay unchanged.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Wide ribbons may intentionally overlap adjacent ribbons. Near a pole, existing spherical bounds clip the far edge to keep the geometry valid. More rows increase raster work without changing selected resolution or dot size.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

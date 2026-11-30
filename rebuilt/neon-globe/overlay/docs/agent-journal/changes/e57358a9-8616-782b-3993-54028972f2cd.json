@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "e57358a9-8616-782b-3993-54028972f2cd",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.520Z",
+  "updatedAt": "2026-11-30T10:43:00.520Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 323,
+    "endLine": 340,
+    "occurredAt": null,
+    "text": "### Iteration 18 — Adjustable logo animation speed\n\n- Request: \"сделай мне настройку скорость этой анимации, я бы хотела сделать ее чуть быстрее\"\n- Task type: Later ordinary schema/control and renderer animation-timing edit; focused checks for the new Speed slider, logo loop behavior, persistence, render scale, and browser output.\n- User-visible result: The Logos section now includes a `Speed` slider. New workspaces default to a slightly faster 1.25x logo orbit while the original motion-reference cadence remains the 1x baseline and `Hold` continues to control only the stop duration at the final logo positions.\n- Source/reference checked: Existing reference-paced logo timing implementation, Logos schema section, acceptance catalog, renderer pipeline, persistence browser scenario, and performance metadata. No new media source was supplied.\n- Reference inputs: Existing `appTransferMode.referenceInputs` remains registered from Iteration 17; no new `npm run reference:study` run is required because this is a user-controlled timing scale, not a new video/GIF/screen-recording source.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`, `core/timeline-animation.md`, `schema-reference.md`, `component-rules.md`, `decision-contract.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`. Local workflow skills used: `brainstorming`, `writing-plans`, and `browser`.\n- Contract rules applied: `runtime-shell-required`, `canvas-no-app-ui`, `canvas-surface-preserved`, `controls-product-coverage`, `controls-section-inventory-required`, `renderer-technique-inventory`, `timeline-mode-choice`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. Speed changes ticker timing only and does not affect camera or globe axis interaction.\n- Interaction ownership: Panel owns `logos.speed` as a global numeric property edit. Canvas remains reserved for direct spatial globe orientation and does not duplicate timing controls.\n- Decision: Add built-in slider target `logos.speed` with default 1.25, range 0.5 to 2.5, and 0.05 step. Scale orbit, approach, and row stagger durations by `duration / speed`, while keeping `logos.holdSeconds` as a separate pause in seconds.\n- Alternatives rejected: Changing the baked reference constants directly because that would erase the 1x timing evidence from the supplied video. Scaling the Hold pause with Speed because the user already has an explicit pause controller. Adding timeline transport because the request is a preview tempo property, not scrub/play/video behavior.\n- State/output mapping: `logos.speed` is read through `readGlobeSettings`, drives `getLoopingLogos` in the Canvas 2D preview, invalidates the cheap `globe-logo-loop-state` pass, persists with runtime values, and is intentionally excluded from static image export timing because PNG export remains the final held composition.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: Existing persisted workspaces can keep an older effective speed until the user changes the slider or resets controls. Risk: Very high speed values intentionally compress row staggering and may feel more kinetic than the video reference while preserving its easing shape.\n"
+  },
+  "title": "Iteration 18 — Adjustable logo animation speed",
+  "request": {
+    "text": "\"сделай мне настройку скорость этой анимации, я бы хотела сделать ее чуть быстрее\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add built-in slider target `logos.speed` with default 1.25, range 0.5 to 2.5, and 0.05 step. Scale orbit, approach, and row stagger durations by `duration / speed`, while keeping `logos.holdSeconds` as a separate pause in seconds.",
+  "result": "The Logos section now includes a `Speed` slider. New workspaces default to a slightly faster 1.25x logo orbit while the original motion-reference cadence remains the 1x baseline and `Hold` continues to control only the stop duration at the final logo positions.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: Existing persisted workspaces can keep an older effective speed until the user changes the slider or resets controls. Risk: Very high speed values intentionally compress row staggering and may feel more kinetic than the video reference while preserving its easing shape.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

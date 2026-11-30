@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "e68ea946-9bfe-67f6-bd36-1aa31dd9a202",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:43:00.510Z",
+  "updatedAt": "2026-11-30T10:43:00.510Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5.md",
+    "sourceHash": "6c46130babb94ecb824d82685a5c90ab26ce35f4898ee282200018444f022ff5",
+    "startLine": 103,
+    "endLine": 120,
+    "occurredAt": null,
+    "text": "### Iteration 6 — Dot-matrix band material\n\n- Request: \"давай теперь сделай чтобы эти ленты были образованы вот такими точками, после этого я закину тебе логотипы, чтобы они располагались на бегущих строках\"\n- Task type: Later ordinary renderer/canvas visual feature edit; focused checks for dotted band raster output, export, and render scale.\n- User-visible result: The four globe bands now render as dense white dot-matrix ribbons instead of solid white fills. The dots stay bound to each band's flat ring geometry, so position, width, distance, and globe tilt preserve spherical perspective.\n- Source/reference checked: One static CleanShot reference screenshot showing dense dot-matrix ticker rows was inspected. It is not a motion reference or clone source.\n- Reference inputs: None. `appTransferMode.referenceInputs` remains `[]`; `npm run reference:study` is intentionally not run.\n- Docs/contracts read: `docs/toolcraft/workflow.md`, `core/runtime-boundary.md`, `core/performance.md`, `core/setup-export.md`, `core/media-upload.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`. Local workflow skills used: `brainstorming` and `writing-plans`; the Toolcraft app contract supplied implementation authority for the requested app change.\n- Contract rules applied: `runtime-shell-required`, `canvas-no-app-ui`, `canvas-surface-preserved`, `infinity-canvas-scene-bounds`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: `orbit`; unchanged. Dot-matrix material does not add another canvas interaction.\n- Interaction ownership: Unchanged. Panel owns all band numeric property edits; canvas owns globe orientation.\n- Decision: Replace the solid white band fill with a geometry-bound dot grid. Each band still draws a hidden sphere-colored underlay to keep the latitude/meridian grid from showing through the black gaps, then draws white circular dots sampled by band-local row and theta coordinates.\n- Alternatives rejected: Screen-space dot masks because they would not bend with the ring radius or globe tilt. Transparent dot-only rendering because white grid lines would show through the gaps and break the clean ticker look. Adding dot controls because the user asked for the material change first, with logo placement planned as a later feature.\n- State/output mapping: Existing `bands.distance`, all band position targets, all band width targets, `globe.orientation`, and `globe.sphereColor` feed the dotted band preview and image export renderer.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Risk: The dot grid is fixed-density product output for now; future logo/ticker work should add source/logo controls and motion/timeline intent rather than hiding data in renderer constants.\n"
+  },
+  "title": "Iteration 6 — Dot-matrix band material",
+  "request": {
+    "text": "\"давай теперь сделай чтобы эти ленты были образованы вот такими точками, после этого я закину тебе логотипы, чтобы они располагались на бегущих строках\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace the solid white band fill with a geometry-bound dot grid. Each band still draws a hidden sphere-colored underlay to keep the latitude/meridian grid from showing through the black gaps, then draws white circular dots sampled by band-local row and theta coordinates.",
+  "result": "The four globe bands now render as dense white dot-matrix ribbons instead of solid white fills. The dots stay bound to each band's flat ring geometry, so position, width, distance, and globe tilt preserve spherical perspective.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Risk: The dot grid is fixed-density product output for now; future logo/ticker work should add source/logo controls and motion/timeline intent rather than hiding data in renderer constants.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}
