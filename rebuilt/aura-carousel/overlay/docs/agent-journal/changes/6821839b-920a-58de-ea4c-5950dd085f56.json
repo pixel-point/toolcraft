@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "6821839b-920a-58de-ea4c-5950dd085f56",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.297Z",
+  "updatedAt": "2026-11-30T10:53:41.297Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 231,
+    "endLine": 250,
+    "occurredAt": null,
+    "text": "### Iteration 9 — Remove neutral grey halo artifacts\n\n- Request: Fix the grey artifacts marked above and below the carousel and near both edge-zone boundaries on the white canvas.\n- Task type: Targeted WebGL compositing correction within the existing preview/export renderer.\n- User-visible result: Empty canvas padding stays white. Cards still generate red/green/blue dispersion beyond their silhouettes, but dark image samples no longer become broad neutral grey fog, and the stationary boundary light no longer paints opacity where no card content exists.\n- Source/reference checked: Diagnostic screenshot `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-01c8cde9-20ad-44d7-b48e-cb3b1e6bc165.png`; the running app at the persisted 50% canvas zoom; the current premultiplied fragment-compositing path.\n- Reference inputs: One static diagnostic screenshot; `referenceInputs` remains empty and no motion preprocessing is required.\n- Docs/contracts read: The already-selected broken-behavior workflow routes and the systematic-debugging skill for this coherent delivery batch.\n- Contract rules applied: `canvas-surface-preserved`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; correcting fragment compositing does not add camera behavior.\n- Interaction ownership: Unchanged; the canvas owns carousel browsing and the panel owns exact optical parameters.\n- Root cause: The five-tap boundary light injected a fixed tint and alpha even when its local content sample was fully transparent. Separately, the aura carried the shared neutral component of dark card pixels outside the authored card silhouette; premultiplied-alpha compositing converted that component into a grey veil on white.\n- Decision: Multiply all boundary-light tint and opacity by sampled coverage. Before the final fade, compare the displaced result with the undisplaced authored coverage: preserve the complete result over the card, while outside the source silhouette subtract the minimum shared RGB channel and set alpha from the remaining maximum spectral channel. This removes only achromatic spill and retains the intended colored fringe.\n- Alternatives rejected: Hard-clipping all effect pixels to the card silhouette, because it would remove the requested dispersion beyond card edges; reducing Aura or Blur defaults, because it would only hide rather than fix the compositing defect; masking the whole 160px padding, because it would also cut legitimate colored edge tongues.\n- State/output mapping: No state shape changes. All existing edge, dispersion, aura, gate, text-effect, scroll, render-scale, and export targets keep their meanings; preview and deterministic export share the corrected fragment source.\n- Performance intent: ordinary-product-work\n- Focused verification: Typecheck and product renderer tests, then a real-browser reload at 50% canvas zoom confirming white top/bottom padding and intact spectral edge color.\n- Verification: `npm run verify:delivery`\n- Risks: Neutral luminance outside the authored silhouette is intentionally removed; on a dark user-selected background the external fringe therefore reads as colored light rather than a pale achromatic halo, which matches the requested dispersion behavior.\n"
+  },
+  "title": "Iteration 9 — Remove neutral grey halo artifacts",
+  "request": {
+    "text": "Fix the grey artifacts marked above and below the carousel and near both edge-zone boundaries on the white canvas.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Multiply all boundary-light tint and opacity by sampled coverage. Before the final fade, compare the displaced result with the undisplaced authored coverage: preserve the complete result over the card, while outside the source silhouette subtract the minimum shared RGB channel and set alpha from the remaining maximum spectral channel. This removes only achromatic spill and retains the intended colored fringe.",
+  "result": "Empty canvas padding stays white. Cards still generate red/green/blue dispersion beyond their silhouettes, but dark image samples no longer become broad neutral grey fog, and the stationary boundary light no longer paints opacity where no card content exists.",
+  "checks": [
+    "`npm run verify:delivery`"
+  ],
+  "risks": [
+    "Neutral luminance outside the authored silhouette is intentionally removed; on a dark user-selected background the external fringe therefore reads as colored light rather than a pale achromatic halo, which matches the requested dispersion behavior.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

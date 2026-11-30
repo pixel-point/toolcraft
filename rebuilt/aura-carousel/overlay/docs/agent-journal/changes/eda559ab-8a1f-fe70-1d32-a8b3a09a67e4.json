@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "eda559ab-8a1f-fe70-1d32-a8b3a09a67e4",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.307Z",
+  "updatedAt": "2026-11-30T10:53:41.307Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 434,
+    "endLine": 451,
+    "occurredAt": null,
+    "text": "### Iteration 20 — Own trackpad wheel instead of native overflow\n\n- Request: `ну сейчас все еще дергается во время скролла быстрого тачпадом`\n- Task type: Renderer interaction-loop fix. Ordinary visual/runtime bug, not a measured performance iteration.\n- User-visible result: Fast trackpad flicks move the WebGL rail from OS wheel deltas. Native overflow, CSS snap, `scrollend`, and mid-flick `scrollLeft` rebases no longer interrupt inertia. Cards still snap after the gesture rests. Arrows and keyboard still step one card.\n- Source/reference checked: Iteration 19 scroll handler, Chromium/macOS `scrollend` gaps during inertial wheel bursts, and the 2320px middle-copy rebase.\n- Reference inputs: None; this is a live interaction defect.\n- Docs/contracts read: `workflow.md`; Plan `decision-contract.md`, `core/runtime-boundary.md`; Implementation `component-rules.md`, `renderer-technique.md`; Verification `acceptance-testing.md`.\n- Contract rules applied: `interaction-surface-ownership`, `canvas-no-app-ui`, `renderer-technique-inventory`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas still owns carousel browsing. Live position stays interaction state; settled `carousel.scroll` is persisted after idle snap.\n- Decision: `preventDefault` horizontal wheel over the rail and add those deltas to logical scroll. Do not write `scrollLeft` or restore snap during the flick. Drop CSS `scroll-snap-type`. Snap and rebase only after 480ms idle. Hide DOM card images while WebGL is live so the hidden track is not composited.\n- Alternatives rejected: Keeping native overflow as the trackpad driver, because `scrollend` plus mandatory snap yanks mid-inertia and rebase kills momentum at the cycle boundary; a measured performance iteration, because this is a gesture-ownership defect.\n- State/output mapping: Wheel and arrows write logical scroll through refs and `data-scroll-left`. Settled snapped `carousel.scroll` still maps to persistence and still export.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: A vertical-only wheel over the rail is ignored so it cannot steal a horizontal flick; pointer-drag still uses native overflow until settle.\n"
+  },
+  "title": "Iteration 20 — Own trackpad wheel instead of native overflow",
+  "request": {
+    "text": "`ну сейчас все еще дергается во время скролла быстрого тачпадом`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "`preventDefault` horizontal wheel over the rail and add those deltas to logical scroll. Do not write `scrollLeft` or restore snap during the flick. Drop CSS `scroll-snap-type`. Snap and rebase only after 480ms idle. Hide DOM card images while WebGL is live so the hidden track is not composited.",
+  "result": "Fast trackpad flicks move the WebGL rail from OS wheel deltas. Native overflow, CSS snap, `scrollend`, and mid-flick `scrollLeft` rebases no longer interrupt inertia. Cards still snap after the gesture rests. Arrows and keyboard still step one card.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "A vertical-only wheel over the rail is ignored so it cannot steal a horizontal flick; pointer-drag still uses native overflow until settle.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

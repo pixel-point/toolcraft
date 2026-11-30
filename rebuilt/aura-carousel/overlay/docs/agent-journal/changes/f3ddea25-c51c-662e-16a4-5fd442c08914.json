@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "f3ddea25-c51c-662e-16a4-5fd442c08914",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.316Z",
+  "updatedAt": "2026-11-30T10:53:41.316Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 625,
+    "endLine": 649,
+    "occurredAt": null,
+    "text": "### Iteration 29 — Dia drag recovery and delayed-scroll release protection\n\n- Request: `вот в диа не работает драг карусели`; follow-up: `рабоатет но есть отскок после драга`.\n- Task type: Carousel input regression, continued as one delivery batch.\n- User-visible result: Restore the local server and keep the exact mouse-release position when a late native scroll notification arrives.\n- Source/reference checked: Running Dia tab at `http://127.0.0.1:3029/`, native pointer logs, current mouse binding and scroll/settle effect. User confirmed drag works after server restart and reload, but release still bounces. A focused browser regression reproduced a late one-pixel native adjustment changing released position 2029 back to 1856 through the idle snap. No browser-emulation cause is asserted.\n- Reference inputs: None; live behavior report only.\n- Docs/contracts read: `workflow.md`; Plan `decision-contract.md`, `core/runtime-boundary.md`, `core/performance.md`; Implementation `component-rules.md`, `renderer-technique.md`, `performance.md`; Verification `acceptance-testing.md`, `performance.md`. Local systematic-debugging, writing-plans and browser skills apply.\n- Contract rules applied: `interaction-surface-ownership`, `canvas-surface-preserved`, `acceptance-product-observable`, `persistence-policy-explicit`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: The canvas rail still owns navigation. Mouse input owns its released position until a new wheel/touch/native gesture explicitly takes over; late scroll notifications alone cannot claim ownership.\n- Decision: Guard the remaining native-scroll-to-idle-snap route after mouse input. Keep the owner in a ref across persistence rerenders. Re-enable native scrolling on real wheel/touch input; keep arrow targeting and native idle alignment unchanged. Retain the React wheel capture boundary that prevents the canvas host from taking the product's wheel gesture; block wheel motion during an active mouse drag.\n- Alternatives rejected: Another time-based suppression delay, broad removal of wheel/touch snapping, browser preference changes, renderer quality reductions, and edits to signed runtime files.\n- State/output mapping: Mouse deltas update the retained preview; release persists normalized `carousel.scroll` through the runtime command bus. Schema, panels, settings transfer, still export, timeline and layers remain unchanged.\n- Performance intent: ordinary-product-work\n- Performance assessment: Existing reachable inputs, workload dimensions, pass frequency/lifecycle, full-quality backing and canonical pipeline registration remain unchanged. No measured performance authority is created; pending kernel work stays deferred.\n- Verification tier: Tier 3\n- Reason: Input ownership and scheduling affect rendered position, with no shader or state-shape change.\n- Implementation plan: Add a failing late-native-scroll regression in `e2e/app-controls.spec.ts`, fix ownership in `dispersion-carousel-renderer.tsx`, then run focused navigation/product unit checks, typecheck and the release-only browser test. Existing impact inventory already owns the renderer and `carousel.scroll` acceptance.\n- Run: Focused unit tests, typecheck, one release-regression browser check and a Dia user check.\n- Skip: Heavy aggregate delivery, full browser/export/performance matrices under the standing no-heavy-checks instruction.\n- Verification: One bare `npm run verify:delivery` would derive protected functional proof; it remains deferred by the user constraint. Focused diagnosis/verification does not claim a protected receipt or measured performance result.\n- Risks: Dia-specific event timing is not reproducible through the available desktop drag automation consistently; retain a deterministic delayed-notification regression and explicit user verification.\n\n"
+  },
+  "title": "Iteration 29 — Dia drag recovery and delayed-scroll release protection",
+  "request": {
+    "text": "`вот в диа не работает драг карусели`; follow-up: `рабоатет но есть отскок после драга`.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Guard the remaining native-scroll-to-idle-snap route after mouse input. Keep the owner in a ref across persistence rerenders. Re-enable native scrolling on real wheel/touch input; keep arrow targeting and native idle alignment unchanged. Retain the React wheel capture boundary that prevents the canvas host from taking the product's wheel gesture; block wheel motion during an active mouse drag.",
+  "result": "Restore the local server and keep the exact mouse-release position when a late native scroll notification arrives.",
+  "checks": [
+    "One bare `npm run verify:delivery` would derive protected functional proof; it remains deferred by the user constraint. Focused diagnosis/verification does not claim a protected receipt or measured performance result."
+  ],
+  "risks": [
+    "Dia-specific event timing is not reproducible through the available desktop drag automation consistently; retain a deterministic delayed-notification regression and explicit user verification.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

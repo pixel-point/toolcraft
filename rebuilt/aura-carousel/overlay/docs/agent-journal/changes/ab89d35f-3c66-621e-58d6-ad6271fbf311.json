@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "ab89d35f-3c66-621e-58d6-ad6271fbf311",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.299Z",
+  "updatedAt": "2026-11-30T10:53:41.299Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 269,
+    "endLine": 287,
+    "occurredAt": null,
+    "text": "### Iteration 11 — Grey artifact cleanup after independent aura positioning\n\n- Request: Fix the grey artifacts marked in the empty white regions above and below the carousel after the independently positionable Boundary Aura was added.\n- Task type: Targeted WebGL premultiplied-alpha compositing correction.\n- User-visible result: Empty canvas padding remains white while displaced RGB fringes stay visible; moving or widening Boundary Aura no longer produces neutral grey opacity away from actual card pixels.\n- Source/reference checked: Diagnostic screenshot `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-01c8cde9-20ad-44d7-b48e-cb3b1e6bc165.png`; live WebGL preview at 50% canvas zoom; implemented `auraGate.offset` and `auraGate.width` paths.\n- Reference inputs: One static diagnostic screenshot; no motion preprocessing is required.\n- Docs/contracts read: `workflow.md`; the already-selected broken-behavior Plan, Implementation, and Verification routes; the systematic-debugging and browser skills.\n- Contract rules applied: `canvas-surface-preserved`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; the correction affects pixels only.\n- Interaction ownership: Unchanged; carousel movement remains canvas-owned and the independent aura parameters remain panel-owned.\n- Root cause: Boundary light previously injected a fixed tint and alpha into transparent samples, while the external aura retained the shared neutral component of dark card pixels; compositing that premultiplied result over white created the grey bands.\n- Decision: Gate boundary-light tint and alpha by sampled content coverage. Outside each undisplaced authored card silhouette, subtract only the common RGB component and derive alpha from the remaining spectral channels, preserving colored dispersion without achromatic fog. Keep the new independent offset and width controls intact and add their missing browser acceptance coverage.\n- Alternatives rejected: Hard-clipping all halo pixels, lowering default effect strength, or masking the padding, because each would remove valid colored dispersion instead of correcting the alpha math.\n- State/output mapping: No state change. Offset, width, glow, refraction, dispersion, text effect, scroll, render scale, and export continue through the same preview/export shader.\n- Performance intent: ordinary-product-work\n- Verification: `npm run verify:delivery`\n- Risks: External achromatic halo is intentionally suppressed on every background; the remaining fringe is spectral light, matching the requested dispersion appearance.\n"
+  },
+  "title": "Iteration 11 — Grey artifact cleanup after independent aura positioning",
+  "request": {
+    "text": "Fix the grey artifacts marked in the empty white regions above and below the carousel after the independently positionable Boundary Aura was added.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Gate boundary-light tint and alpha by sampled content coverage. Outside each undisplaced authored card silhouette, subtract only the common RGB component and derive alpha from the remaining spectral channels, preserving colored dispersion without achromatic fog. Keep the new independent offset and width controls intact and add their missing browser acceptance coverage.",
+  "result": "Empty canvas padding remains white while displaced RGB fringes stay visible; moving or widening Boundary Aura no longer produces neutral grey opacity away from actual card pixels.",
+  "checks": [
+    "`npm run verify:delivery`"
+  ],
+  "risks": [
+    "External achromatic halo is intentionally suppressed on every background; the remaining fringe is spectral light, matching the requested dispersion appearance.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

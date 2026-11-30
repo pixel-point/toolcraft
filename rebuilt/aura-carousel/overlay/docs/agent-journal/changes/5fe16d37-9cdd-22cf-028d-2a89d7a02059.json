@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "5fe16d37-9cdd-22cf-028d-2a89d7a02059",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.300Z",
+  "updatedAt": "2026-11-30T10:53:41.300Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 306,
+    "endLine": 323,
+    "occurredAt": null,
+    "text": "### Iteration 13 — Preserve artifact cleanup in the seamless loop\n\n- Request: Fix the grey artifacts marked above and below the cards on the white canvas.\n- Task type: Integrated WebGL compositing correction after the concurrently completed seamless-carousel behavior.\n- User-visible result: The looped carousel keeps pure white empty padding and colored spectral fringes without neutral grey fog; the independent boundary band cannot add opacity where its five-tap sample contains no card pixels.\n- Source/reference checked: The user's marked diagnostic screenshot; the running app at 50% canvas zoom after the seamless-loop source stabilized; the current wrapped WebGL sampler and independently positioned aura gate.\n- Reference inputs: Static diagnostic screenshot `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-01c8cde9-20ad-44d7-b48e-cb3b1e6bc165.png`; no motion preprocessing is required.\n- Docs/contracts read: `workflow.md`; the selected broken-behavior Plan, Implementation, and Verification routes; the systematic-debugging and browser skills.\n- Contract rules applied: `canvas-surface-preserved`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; only fragment compositing changes.\n- Interaction ownership: Canvas owns carousel browsing and the panel owns exact effect values; the correction adds no new operation.\n- Decision: Keep full output over authored pixels. Outside the undisplaced card silhouette, subtract the minimum common RGB component and derive alpha from the remaining maximum spectral channel. Multiply gate tint and alpha by real local sample coverage. Preserve the one-cycle wrapped texture and independent offset/width controls.\n- Alternatives rejected: Hard clipping, padding masks, and weaker defaults, because each would hide valid colored dispersion instead of removing the faulty neutral alpha contribution.\n- State/output mapping: Existing normalized `carousel.scroll`, aura offset/width/glow/refraction, dispersion, text mode, canvas, persistence, and still export values keep their mappings through the corrected shared fragment pass.\n- Performance intent: ordinary-product-work\n- Verification: `npm run verify:delivery`\n- Risks: Achromatic light outside the authored silhouette is intentionally suppressed; the retained external halo is spectral rather than white.\n"
+  },
+  "title": "Iteration 13 — Preserve artifact cleanup in the seamless loop",
+  "request": {
+    "text": "Fix the grey artifacts marked above and below the cards on the white canvas.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep full output over authored pixels. Outside the undisplaced card silhouette, subtract the minimum common RGB component and derive alpha from the remaining maximum spectral channel. Multiply gate tint and alpha by real local sample coverage. Preserve the one-cycle wrapped texture and independent offset/width controls.",
+  "result": "The looped carousel keeps pure white empty padding and colored spectral fringes without neutral grey fog; the independent boundary band cannot add opacity where its five-tap sample contains no card pixels.",
+  "checks": [
+    "`npm run verify:delivery`"
+  ],
+  "risks": [
+    "Achromatic light outside the authored silhouette is intentionally suppressed; the retained external halo is spectral rather than white.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

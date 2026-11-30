@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "90976da2-1324-06b9-333f-0b629f5aa184",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.306Z",
+  "updatedAt": "2026-11-30T10:53:41.306Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 416,
+    "endLine": 433,
+    "occurredAt": null,
+    "text": "### Iteration 19 — Trackpad scroll without React hitch\n\n- Request: `галерея дергается при скролле тачпадом`\n- Task type: Renderer interaction-loop fix. Ordinary visual/runtime bug, not a measured performance iteration.\n- User-visible result: Trackpad and wheel flicks keep native inertia. The rail no longer re-renders fifteen DOM cards on every scroll event. Snap returns after the gesture settles so arrows and keyboard still land on cards.\n- Source/reference checked: Current `dispersion-carousel-renderer.tsx` scroll handler, `scroll-snap-type: x mandatory` on `.railViewport`, and the WebGL loop that already reads `scrollLeftRef`.\n- Reference inputs: None; this is a live interaction defect.\n- Docs/contracts read: `workflow.md`; Plan `decision-contract.md`, `core/runtime-boundary.md`; Implementation `component-rules.md`, `renderer-technique.md`; Verification `acceptance-testing.md`, `performance.md`.\n- Contract rules applied: `interaction-surface-ownership`, `canvas-no-app-ui`, `renderer-technique-inventory`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas still owns carousel browsing. `carousel.scroll` stays a persisted runtime value, written only after the gesture settles.\n- Decision: Publish live scroll through refs and direct DOM (`data-scroll-left`, clean-text `translate3d`). Disable snap only while wheel/pointer/touch is active, then restore it on `scrollend` or a 240ms idle fallback. Persist `carousel.scroll` once when the settled value actually changed.\n- Alternatives rejected: Leaving per-scroll `setState`, because trackpad events at 60–120 Hz reconciled the whole card tree while WebGL already had the latest scroll; keeping mandatory snap during inertia, because it fights the trackpad; writing `controls.setValue` every 140ms, because that still re-rendered the Toolcraft tree mid-flick.\n- State/output mapping: Live position stays interaction state in refs. Settled `carousel.scroll` still maps to persistence and still export.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: A very long flick that leaves the middle copy still rebases `scrollLeft` and can trim leftover inertia at the cycle boundary.\n"
+  },
+  "title": "Iteration 19 — Trackpad scroll without React hitch",
+  "request": {
+    "text": "`галерея дергается при скролле тачпадом`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Publish live scroll through refs and direct DOM (`data-scroll-left`, clean-text `translate3d`). Disable snap only while wheel/pointer/touch is active, then restore it on `scrollend` or a 240ms idle fallback. Persist `carousel.scroll` once when the settled value actually changed.",
+  "result": "Trackpad and wheel flicks keep native inertia. The rail no longer re-renders fifteen DOM cards on every scroll event. Snap returns after the gesture settles so arrows and keyboard still land on cards.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "A very long flick that leaves the middle copy still rebases `scrollLeft` and can trim leftover inertia at the cycle boundary.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "63b31568-bfda-a7ae-5bb4-8267150cc30b",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.311Z",
+  "updatedAt": "2026-11-30T10:53:41.311Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 552,
+    "endLine": 576,
+    "occurredAt": null,
+    "text": "### Iteration 26 — Mouse drag navigation\n\n- Request: `сделай чтобы можно было мышкой тоже драгать карусель`\n- Task type: Canvas-owned carousel input behavior.\n- User-visible result: Primary-button mouse dragging moves the rail directly, including seamless wrap; pointer capture continues outside the rail, release settles to a card, and grab/grabbing cursors communicate the gesture.\n- Source/reference checked: Current rail input handlers, scroll publishing, velocity frame loop, runtime canvas pointer ownership, acceptance and pipeline declarations. Preserve independent image and copy refreshes.\n- Reference inputs: None added.\n- Docs/contracts read: `workflow.md`; renderer route Plan `core/runtime-boundary.md`, `core/performance.md`; Implementation `renderer-technique.md`, `performance.md`; Verification `acceptance-testing.md`. Local brainstorming, writing-plans and browser skills apply.\n- Contract rules applied: `interaction-surface-ownership`, `canvas-surface-preserved`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas remains the sole owner of browsing; the requested mouse input complements its arrows, touch and wheel. No duplicate panel operation or new control section.\n- Decision: Add a focused navigation module for pointer lifecycle and existing navigation math. Feed logical drag deltas into the existing retained full-quality animation-frame preview path, accounting for canvas zoom. Cancel prior arrow motion/settle on grab and defer snapping until release/cancel. Preserve native touch input, non-primary buttons, sources, shaders, output quality, timeline/layer choices, export and settings transfer.\n- Integration decisions: Ignore asynchronous rounded native scroll echoes while the mouse owns the precise logical position. Scope grab/grabbing cursor overrides to the product rail and its descendants because the runtime theme supplies an important default cursor. No runtime styles or event handlers are edited.\n- Alternatives rejected: Native HTML image drag, per-pointer React state, snapping while held, lowering resolution, and another slider/panel navigation control.\n- State/output mapping: Transient mouse ownership supplies the existing logical scroll/velocity renderer input; release uses the existing `controls.setValue` persistence path. Gesture-local capture state is disposed with its listeners and never enters workspace settings.\n- Performance intent: ordinary-product-work\n- Performance assessment: Reuses the declared `carousel.scroll` animation-frame preview path, retained source resources and unchanged workload envelope. The current assessment has no structural errors; pending kernel comparison stays deferred for functional work. This request authorizes no measured performance run.\n- Verification tier: Tier 3\n- Reason: Carousel input and renderer scheduling integration; no shader or export algorithm changes.\n- Run: Focused navigation/product unit tests, typecheck, code health and one carousel browser acceptance covering mouse drag, wrap, release/capture, unchanged backing and existing keyboard navigation.\n- Skip: Aggregate delivery, full browser/performance and export matrices under the standing `тяжелый проверки не запускай` constraint. A bare `npm run verify:delivery` would derive protected proof but remains deferred; focused checks do not mint a delivery receipt.\n- Implementation plan: Add `dispersion-carousel-navigation.ts` and focused tests; integrate its listeners into `dispersion-carousel-renderer.tsx`, add local cursor styling, update existing carousel acceptance/readiness and exact impact ownership, and extend `e2e/product-carousel.spec.ts`.\n- Verification: One coherent functional batch; only targeted development proof while the user's no-heavy-checks instruction remains active.\n- Risks: Native touch remains browser-owned; mouse cancellation and zoom-coordinate scaling require explicit regression coverage.\n"
+  },
+  "title": "Iteration 26 — Mouse drag navigation",
+  "request": {
+    "text": "`сделай чтобы можно было мышкой тоже драгать карусель`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add a focused navigation module for pointer lifecycle and existing navigation math. Feed logical drag deltas into the existing retained full-quality animation-frame preview path, accounting for canvas zoom. Cancel prior arrow motion/settle on grab and defer snapping until release/cancel. Preserve native touch input, non-primary buttons, sources, shaders, output quality, timeline/layer choices, export and settings transfer.",
+  "result": "Primary-button mouse dragging moves the rail directly, including seamless wrap; pointer capture continues outside the rail, release settles to a card, and grab/grabbing cursors communicate the gesture.",
+  "checks": [
+    "One coherent functional batch; only targeted development proof while the user's no-heavy-checks instruction remains active."
+  ],
+  "risks": [
+    "Native touch remains browser-owned; mouse cancellation and zoom-coordinate scaling require explicit regression coverage.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "b1dfeeb2-e92a-7710-67a0-6c5a2a39b7ac",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.298Z",
+  "updatedAt": "2026-11-30T10:53:41.298Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 251,
+    "endLine": 268,
+    "occurredAt": null,
+    "text": "### Iteration 10 — Independently positionable Boundary Aura\n\n- Request: `я хочу чтобы этот параметр можно было двигать от краев, и задавать ему ширину. сделай только функционал проверки не делай`\n- Task type: Schema control and WebGL renderer behavior extension within the existing stationary Boundary Aura.\n- User-visible result: Boundary Aura now exposes `Edge offset` and `Band width` as independent sliders. Edge offset moves the left and right light bands symmetrically inward from their nearest canvas edges, while Band width changes their thickness without moving their centers.\n- Source/reference checked: The supplied screenshot of the Boundary Aura section and the existing schema, runtime settings reader, canonical renderer pipeline, and fragment shader implementation.\n- Reference inputs: `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-79a3893b-2ef0-4d14-8fde-9d2a8d5a0e71.png`; this is a static UI screenshot, so `referenceInputs` remains empty and no motion preprocessing is required.\n- Docs/contracts read: `workflow.md`; the schema/controls and renderer Plan routes in `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, and `core/performance.md`; the Implementation routes in `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, and `performance.md`.\n- Contract rules applied: `interaction-surface-ownership`, `controls-section-inventory-required`, `controls-product-coverage`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; positioning a paired two-dimensional optical band does not introduce a model, camera, or orbit interaction.\n- Interaction ownership: The panel owns exact offset and width values. Canvas remains dedicated to carousel navigation; a draggable band handle would cover the effect pixels being judged and duplicate the same positioning operation.\n- Decision: Add the built-in continuous `auraGate.offset` slider with a 0–50% domain and a 30% default, preserving the prior default band position while decoupling it from `edgeZone.width`. Convert the value to a 0–0.5 shader uniform and derive each symmetric band center from its nearest viewport edge. Keep `auraGate.width` in pixels as the independent band-spread control.\n- Alternatives rejected: Continuing to derive the band position from Edge width, because it prevents independent placement; using pixel offset, because percentage placement remains stable as the editable canvas width changes; adding canvas drag handles, because the user asked for the parameter and the panel already owns precise optical settings.\n- State/output mapping: `auraGate.offset` maps to the paired shader-band centers in preview and the shared deterministic still snapshot; `auraGate.width` maps only to band spread. Both values use schema defaults, runtime history/reset, persistence, settings transfer, and the existing export path.\n- Performance intent: ordinary-product-work\n- Verification: `npm run verify:delivery`\n- Risks: At 50% both symmetric positions meet at the canvas center; at 0% they sit on the outer edges. The control intentionally moves both sides together rather than allowing asymmetric placement.\n"
+  },
+  "title": "Iteration 10 — Independently positionable Boundary Aura",
+  "request": {
+    "text": "`я хочу чтобы этот параметр можно было двигать от краев, и задавать ему ширину. сделай только функционал проверки не делай`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add the built-in continuous `auraGate.offset` slider with a 0–50% domain and a 30% default, preserving the prior default band position while decoupling it from `edgeZone.width`. Convert the value to a 0–0.5 shader uniform and derive each symmetric band center from its nearest viewport edge. Keep `auraGate.width` in pixels as the independent band-spread control.",
+  "result": "Boundary Aura now exposes `Edge offset` and `Band width` as independent sliders. Edge offset moves the left and right light bands symmetrically inward from their nearest canvas edges, while Band width changes their thickness without moving their centers.",
+  "checks": [
+    "`npm run verify:delivery`"
+  ],
+  "risks": [
+    "At 50% both symmetric positions meet at the canvas center; at 0% they sit on the outer edges. The control intentionally moves both sides together rather than allowing asymmetric placement.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

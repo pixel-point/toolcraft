@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "f3634ef5-1659-c46b-f6c8-cd52755a6893",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.285Z",
+  "updatedAt": "2026-11-30T10:53:41.285Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 11,
+    "endLine": 28,
+    "occurredAt": null,
+    "text": "### First-load carousel drag survives renderer readiness\n\n- Request: `проверь будто не всегда инициализируется драг карусели при первой загрузке`.\n- Task type: Functional initialization race in renderer/navigation lifetime, Tier 3.\n- User-visible result: A mouse gesture started on the visible carousel continues while its WebGL effects finish loading; the first drag no longer requires another press.\n- Source/reference checked: Live Aura Carousel, the product navigation effect, texture/font loading, and the shared pipeline provider's stable client. A delayed-font browser reproduction lost `data-carousel-dragging` immediately after the renderer became ready.\n- Reference inputs: None; an interaction bug report, with no new motion or visual reference.\n- Docs/contracts read: Previously read broken-behavior and renderer routes in `workflow.md`, `decision-contract.md`, `core/runtime-boundary.md`, `component-rules.md`, `renderer-technique.md`, `acceptance-testing.md`, `performance.md`, plus `core/performance.md`.\n- Contract rules applied: Existing canvas interaction ownership, retained resource lifetime, product-only editing, outcome-based browser verification, and ordinary functional delivery.\n- View interaction intent: Unchanged non-spatial carousel browsing.\n- Interaction ownership: The same rail binding retains mouse capture before, during, and after WebGL readiness; wheel, touch, keyboard arrows, and panel controls keep their existing owners.\n- Decision: Keep the animation scheduler stable while a layout effect updates its renderer ref. Navigation no longer disposes and rebinds on asynchronous renderer creation. Existing renderer ownership already covers `carousel.scroll`; no new production module or pass is introduced.\n- Alternatives rejected: Disabling drag until assets finish loading, forcing users to press again, or reacquiring a cancelled gesture would conceal the subscription-lifetime bug.\n- State/output mapping: Pointer deltas update the same carousel position and DOM fallback; once ready, the existing GPU pass reads the latest position and renders the same ongoing gesture at the selected quality.\n- Performance intent: ordinary-product-work; this request reports a missing first interaction rather than latency or a workload issue.\n- Verification: One bare `npm run verify:delivery` derives the protected proof; a delayed-resource browser regression checks the actual first gesture across initialization.\n- Risks: The inherited Figma reference metadata blocker may still prevent a complete protected delivery receipt; validators are unchanged.\n"
+  },
+  "title": "First-load carousel drag survives renderer readiness",
+  "request": {
+    "text": "`проверь будто не всегда инициализируется драг карусели при первой загрузке`.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep the animation scheduler stable while a layout effect updates its renderer ref. Navigation no longer disposes and rebinds on asynchronous renderer creation. Existing renderer ownership already covers `carousel.scroll`; no new production module or pass is introduced.",
+  "result": "A mouse gesture started on the visible carousel continues while its WebGL effects finish loading; the first drag no longer requires another press.",
+  "checks": [
+    "One bare `npm run verify:delivery` derives the protected proof; a delayed-resource browser regression checks the actual first gesture across initialization."
+  ],
+  "risks": [
+    "The inherited Figma reference metadata blocker may still prevent a complete protected delivery receipt; validators are unchanged.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

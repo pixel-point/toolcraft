@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "5ce0346e-580e-2b18-4ceb-32eb79838092",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.294Z",
+  "updatedAt": "2026-11-30T10:53:41.294Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 169,
+    "endLine": 189,
+    "occurredAt": null,
+    "text": "### Iteration 6 — Configurable irregular edge halos\n\n- Request: Add configurable irregular halos at the edges like in the originally supplied references, whose dissolving edges are ragged organic tongues rather than straight washes.\n- Task type: Renderer and control extension within the existing screen-space dispersion pass.\n- User-visible result: The edge smear and aura halo now dissolve into a ragged organic contour whose reach varies row by row and morphs slowly while scrolling. A Turbulence slider sets the strength (zero restores the perfectly smooth envelope) and Turbulence size sets the wavelength of the raggedness; both live in the Edge Zone section.\n- Source/reference checked: Both originally supplied dispersion references re-reviewed for halo contour; the current smooth-envelope build compared against them in the harness at matching positions.\n- Reference inputs: Static images only, so `referenceInputs` remains empty and reference preprocessing was not run.\n- Docs/contracts read: `workflow.md`; Plan and Implementation routes for runtime boundary, control selection, schema, component rules, and renderer technique; Verification routes in `acceptance-testing.md` and `performance.md`.\n- Contract rules applied: `canvas-surface-preserved`, `controls-section-inventory-required`, `controls-product-coverage`, `renderer-technique-inventory`, `reference-clone-source-of-truth`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Unchanged; the panel owns the exact turbulence strength and wavelength values.\n- Decision: Sample a deterministic two-octave value-noise field once per pixel (gated to the edge zones), keyed by row position with a per-side seed and a slow scroll-coupled drift. The field modulates the spectral smear span (0.55–1.6×), the aura halo reach (0.25–2.2× swing), the halo gain, and adds a vertical waviness, so the halo contour becomes uneven tongues that stay fixed to the viewport while cards pass through and the pattern morphs organically with scroll. Export stays deterministic because the field depends only on position and scroll.\n- Alternatives rejected: Time-animated turbulence, because it would break deterministic stills and the product has no timeline; per-tap noise displacement, because modulating the envelope once per pixel is cheaper and matches the reference look; a second noise texture upload, because two octaves of procedural value noise suffice at these wavelengths.\n- State/output mapping: `edgeZone.turbulence` and `edgeZone.turbulenceScale` map to shader uniforms and join the preview-pass invalidation set; all previous targets are unchanged; zero turbulence reproduces the previous smooth behavior exactly.\n- Performance intent: ordinary-product-work\n- Visual evidence: Turbulence was iterated in the instrumented harness against both original references on light and dark backgrounds at zero, default, and maximum strength, using the exact production WebGL module.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Later delivery lifecycle: The protected runner derives targeted functional ownership from the preceding successful receipt; this visual-behavior request does not authorize a measured performance iteration.\n- Full audit authority: A complete performance review or full audit runs `npm run verify:perf` only when the user explicitly requests it.\n- Risks: The noise field costs roughly sixteen extra trigonometric evaluations per edge-zone pixel and none in the clean center; ragged contours intentionally vary with scroll position, so screenshots at different scroll offsets differ by design.\n"
+  },
+  "title": "Iteration 6 — Configurable irregular edge halos",
+  "request": {
+    "text": "Add configurable irregular halos at the edges like in the originally supplied references, whose dissolving edges are ragged organic tongues rather than straight washes.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Sample a deterministic two-octave value-noise field once per pixel (gated to the edge zones), keyed by row position with a per-side seed and a slow scroll-coupled drift. The field modulates the spectral smear span (0.55–1.6×), the aura halo reach (0.25–2.2× swing), the halo gain, and adds a vertical waviness, so the halo contour becomes uneven tongues that stay fixed to the viewport while cards pass through and the pattern morphs organically with scroll. Export stays deterministic because the field depends only on position and scroll.",
+  "result": "The edge smear and aura halo now dissolve into a ragged organic contour whose reach varies row by row and morphs slowly while scrolling. A Turbulence slider sets the strength (zero restores the perfectly smooth envelope) and Turbulence size sets the wavelength of the raggedness; both live in the Edge Zone section.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The noise field costs roughly sixteen extra trigonometric evaluations per edge-zone pixel and none in the clean center; ragged contours intentionally vary with scroll position, so screenshots at different scroll offsets differ by design.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

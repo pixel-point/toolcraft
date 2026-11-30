@@ -1,0 +1,6 @@
+# Starter files the rebuilt aura-carousel deletes, one path per line relative to
+# the app root. Lines starting with # are comments.
+#
+# None. The starter's neutral src/app/app-schema.test.ts is not deleted here:
+# aura-carousel has its own product suite at that path ("Dispersion Carousel
+# schema"), so overlay/ replaces the file instead. See REBUILD-REPORT.md, 1.2.

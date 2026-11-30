@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "028a02e4-6f48-10a2-d2af-65209e81dde4",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.307Z",
+  "updatedAt": "2026-11-30T10:53:41.307Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 452,
+    "endLine": 469,
+    "occurredAt": null,
+    "text": "### Iteration 21 — Restore smooth arrow stepping\n\n- Request: `скролл по кнпокам перестал скроллить галерею, сейчас просто резкие переходы`\n- Task type: Renderer interaction regression fix.\n- User-visible result: Previous/Next and ArrowLeft/ArrowRight again ease one card across the rail. Trackpad still owns wheel deltas and does not use native overflow.\n- Source/reference checked: Iteration 20 `scrollByOffset` instant jump; original `snap-slider.tsx` `scrollBy({ behavior: \"smooth\" })`.\n- Reference inputs: None; this restores the inspected arrow motion.\n- Docs/contracts read: `workflow.md`; Plan `decision-contract.md`, `core/runtime-boundary.md`; Implementation `component-rules.md`, `renderer-technique.md`; Verification `acceptance-testing.md`.\n- Contract rules applied: `interaction-surface-ownership`, `reference-clone-source-of-truth`, `renderer-technique-inventory`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas still owns carousel browsing.\n- Decision: Animate arrow/keyboard steps with a 420ms ease-out on logical scroll. Repeated clicks retarget the remaining distance. A trackpad wheel cancels the tween so the two drivers do not fight.\n- Alternatives rejected: Restoring native `scrollBy({ behavior: \"smooth\" })`, because that reopens overflow/snap fighting with the owned wheel path.\n- State/output mapping: Arrow tweens write the same logical scroll refs and `data-scroll-left`; settled `carousel.scroll` still persists after idle.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Very rapid arrow clicks queue distance on one 420ms tween, so three clicks travel three cards in one ease instead of three sequential native smooth scrolls.\n"
+  },
+  "title": "Iteration 21 — Restore smooth arrow stepping",
+  "request": {
+    "text": "`скролл по кнпокам перестал скроллить галерею, сейчас просто резкие переходы`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Animate arrow/keyboard steps with a 420ms ease-out on logical scroll. Repeated clicks retarget the remaining distance. A trackpad wheel cancels the tween so the two drivers do not fight.",
+  "result": "Previous/Next and ArrowLeft/ArrowRight again ease one card across the rail. Trackpad still owns wheel deltas and does not use native overflow.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Very rapid arrow clicks queue distance on one 420ms tween, so three clicks travel three cards in one ease instead of three sequential native smooth scrolls.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

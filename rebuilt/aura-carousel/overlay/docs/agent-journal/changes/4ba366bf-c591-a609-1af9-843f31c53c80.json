@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "4ba366bf-c591-a609-1af9-843f31c53c80",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.304Z",
+  "updatedAt": "2026-11-30T10:53:41.304Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 380,
+    "endLine": 397,
+    "occurredAt": null,
+    "text": "### Iteration 17 — Flush offset rim and refractive wave\n\n- Request: `параметр offset должен упираться в края при нудевом значении, сейчас есть отступ. волну ты сделал сильно прямолинейно, волная должна быть как преломеление волной более визуально богато сделано`\n- Task type: Visual mismatch and WebGL warp-profile refinement in the existing screen-space pass.\n- User-visible result: Offset 0 now pins the warp to the true viewport rim and fades displacement at that rim so cards still touch the edge. Wave is a rippled refractive slab: several incommensurate sines plus noise form a height field, and sampling follows the surface gradient like glass instead of a straight sine shift.\n- Source/reference checked: The previous offset band left a vacated margin because stretch/prism peaked at the rim; the previous wave was a two-harmonic horizontal sine.\n- Reference inputs: None; this is an explicit product-behavior request.\n- Docs/contracts read: `workflow.md`; Plan `decision-contract.md`; Implementation `renderer-technique.md` (runtime-boundary and performance already read this session).\n- Contract rules applied: `renderer-technique-inventory`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Unchanged; Offset and Wave stay panel optical properties.\n- Decision: Fade warp displacement with a rim hold so Offset 0 is flush. Replace the sine x-shift with a height-field refraction (finite-difference gradient, IOR bend, curvature magnification). Pipeline runtime id becomes `dispersion-carousel.renderer@8`.\n- Alternatives rejected: Keeping max displacement on the rim, because that is what vacated the edge; adding more Wave sliders, because the user asked for a richer look from the existing Strength and Length.\n- State/output mapping: `edgeZone.warpOffset` 0 sets `outer = 1` and `rimHold` kills the vacated margin; Wave uniforms feed `waveHeight` and the refractive `point` offset before the spectral loop.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The extra fbm taps run only when Wave is on; a very high Strength can fold neighboring cards inside the band.\n"
+  },
+  "title": "Iteration 17 — Flush offset rim and refractive wave",
+  "request": {
+    "text": "`параметр offset должен упираться в края при нудевом значении, сейчас есть отступ. волну ты сделал сильно прямолинейно, волная должна быть как преломеление волной более визуально богато сделано`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Fade warp displacement with a rim hold so Offset 0 is flush. Replace the sine x-shift with a height-field refraction (finite-difference gradient, IOR bend, curvature magnification). Pipeline runtime id becomes `dispersion-carousel.renderer@8`.",
+  "result": "Offset 0 now pins the warp to the true viewport rim and fades displacement at that rim so cards still touch the edge. Wave is a rippled refractive slab: several incommensurate sines plus noise form a height field, and sampling follows the surface gradient like glass instead of a straight sine shift.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The extra fbm taps run only when Wave is on; a very high Strength can fold neighboring cards inside the band.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

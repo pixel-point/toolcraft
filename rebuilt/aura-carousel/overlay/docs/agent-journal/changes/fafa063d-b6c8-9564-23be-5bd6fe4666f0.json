@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "fafa063d-b6c8-9564-23be-5bd6fe4666f0",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.313Z",
+  "updatedAt": "2026-11-30T10:53:41.313Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 577,
+    "endLine": 601,
+    "occurredAt": null,
+    "text": "### Iteration 27 — Preserve the mouse release position\n\n- Request: `при драге мышкой есть отскок после прокрутки слайдера`\n- Task type: Localized mouse-release navigation regression, not a rendering-performance complaint.\n- User-visible result: Releasing a mouse drag keeps the exact chosen position instead of rebounding to a nearby card after the idle delay. Arrow/keyboard stepping and native wheel/touch behavior stay intact.\n- Source/reference checked: Reproduced a partial mouse drag in the running app; inspected the `onEnd -> scheduleSettle -> snapCarouselScroll` call chain and delayed programmatic native scroll events.\n- Reference inputs: None added.\n- Docs/contracts read: `workflow.md`; debugging and renderer Plan `decision-contract.md`, `core/runtime-boundary.md`, `core/performance.md`; Implementation `component-rules.md`, `renderer-technique.md`, `performance.md`; Verification `acceptance-testing.md`. Local systematic-debugging, brainstorming, writing-plans and browser skills apply.\n- Contract rules applied: `interaction-surface-ownership`, `acceptance-product-observable`, `persistence-policy-explicit`, `performance-coverage-levels`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: The canvas retains navigation ownership; no new control, section, panel, layer or timeline.\n- Decision: Persist the mouse release/cancel position without running the wheel snap timer. Track the last observed native scroll position so asynchronous programmatic echoes cannot schedule a delayed snap after release or overwrite subpixel logical movement.\n- Complementary navigation: From a freely dragged position, arrows tween directly to the adjacent card boundary instead of adding a full pitch and then correcting it with a second snap. Existing on-boundary stepping and unwrapped seam direction are preserved.\n- Alternatives rejected: Merely delaying the snap, smoothing the backward correction, lowering shader quality, or changing the wheel/arrow behavior outside the reported mouse gesture.\n- State/output mapping: Live mouse deltas still feed the existing retained animation-frame preview. Release writes the current normalized position through `controls.setValue`; current workspace persistence and exports consume it without a forced card alignment.\n- Performance intent: ordinary-product-work\n- Performance assessment: Inputs, envelope, backing density, retained resources and canonical preview path are unchanged; remove unnecessary post-drag position mutation. Pending kernel requirements remain deferred during functional work.\n- Verification tier: Tier 3\n- Reason: Input ownership, release scheduling and persisted renderer position; no shader or export changes.\n- Implementation plan: Adjust release/native-echo handling in `dispersion-carousel-renderer.tsx` and adjacent-card targeting in the existing navigation module; update the existing carousel acceptance intent and browser regression to assert stable release position in both directions, across the seam and after reload. Existing ownership entries already cover these modules.\n- Run: Focused navigation/product unit tests, typecheck and the single carousel functional browser test on a free test port.\n- Skip: Heavy aggregate delivery, full browser/export/performance matrices under the standing no-heavy-checks instruction.\n- Verification: One bare `npm run verify:delivery` would derive protected functional proof; it remains deferred by the user's constraint. Focused checks are development evidence, not a delivery/performance receipt.\n- Risks: Native touch/wheel retain their existing idle snap; only primary-button mouse release changes semantics.\n"
+  },
+  "title": "Iteration 27 — Preserve the mouse release position",
+  "request": {
+    "text": "`при драге мышкой есть отскок после прокрутки слайдера`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Persist the mouse release/cancel position without running the wheel snap timer. Track the last observed native scroll position so asynchronous programmatic echoes cannot schedule a delayed snap after release or overwrite subpixel logical movement.",
+  "result": "Releasing a mouse drag keeps the exact chosen position instead of rebounding to a nearby card after the idle delay. Arrow/keyboard stepping and native wheel/touch behavior stay intact.",
+  "checks": [
+    "One bare `npm run verify:delivery` would derive protected functional proof; it remains deferred by the user's constraint. Focused checks are development evidence, not a delivery/performance receipt."
+  ],
+  "risks": [
+    "Native touch/wheel retain their existing idle snap; only primary-button mouse release changes semantics.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

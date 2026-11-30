@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "b32057eb-e21d-7d4c-6c35-c8217703a640",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.305Z",
+  "updatedAt": "2026-11-30T10:53:41.305Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 398,
+    "endLine": 415,
+    "occurredAt": null,
+    "text": "### Iteration 18 — Ripple wave kind and wave blur\n\n- Request: `давай доволнительно сделаем волновое искажение как было с возможностью еще блюрить это искажение`\n- Task type: Schema control and WebGL wave-profile extension within the existing screen-space pass.\n- User-visible result: Wave now has Kind. Glass keeps the refractive slab. Ripple restores the earlier sideways sine. Blur softens the selected pattern and defocuses cards inside the warp band. Defaults stay Glass with Blur 0 so the current look is unchanged until the user switches.\n- Source/reference checked: The previous two-harmonic sine wave and the current height-field refraction.\n- Reference inputs: None; this is an explicit product-behavior request.\n- Docs/contracts read: `workflow.md`; Plan `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`; Implementation `schema-reference.md`, `component-rules.md`, `renderer-technique.md`.\n- Contract rules applied: `controls-section-inventory-required`, `controls-product-coverage`, `renderer-technique-inventory`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Kind and Blur stay panel optical properties; a canvas wave handle would cover the band being judged.\n- Decision: Add `edgeZone.warpWaveKind` and `edgeZone.warpWaveBlur`. Edge Warp reaches the ten-control maximum and keeps semantic groups. Ripple is the restored sine; Glass is the refractive path; Blur mixes the pattern toward a single sine and adds masked defocus inside the existing sample loop. Pipeline runtime id becomes `dispersion-carousel.renderer@9`. Persistence stays at v7 because Glass and Blur 0 are no-ops on the previous wave recipe.\n- Alternatives rejected: Replacing Glass with Ripple, because the user asked to add the earlier wave; a second global Blur, because that would duplicate Dispersion Blur; splitting Edge Warp again, because ten controls still fit one warp stage.\n- State/output mapping: `edgeZone.warpWaveKind` selects the shader branch; `edgeZone.warpWaveBlur` writes `uWarpWaveBlur` and adds `warpWindow`-masked defocus to `blurExtent`.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: Wave Blur reuses the existing sample loop, so a high global Blur plus a high Wave Blur can stack defocus in the band.\n"
+  },
+  "title": "Iteration 18 — Ripple wave kind and wave blur",
+  "request": {
+    "text": "`давай доволнительно сделаем волновое искажение как было с возможностью еще блюрить это искажение`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add `edgeZone.warpWaveKind` and `edgeZone.warpWaveBlur`. Edge Warp reaches the ten-control maximum and keeps semantic groups. Ripple is the restored sine; Glass is the refractive path; Blur mixes the pattern toward a single sine and adds masked defocus inside the existing sample loop. Pipeline runtime id becomes `dispersion-carousel.renderer@9`. Persistence stays at v7 because Glass and Blur 0 are no-ops on the previous wave recipe.",
+  "result": "Wave now has Kind. Glass keeps the refractive slab. Ripple restores the earlier sideways sine. Blur softens the selected pattern and defocuses cards inside the warp band. Defaults stay Glass with Blur 0 so the current look is unchanged until the user switches.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Wave Blur reuses the existing sample loop, so a high global Blur plus a high Wave Blur can stack defocus in the band.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

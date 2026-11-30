@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "44712927-bf12-3d9d-1e0b-ab1176f48f07",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.303Z",
+  "updatedAt": "2026-11-30T10:53:41.303Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 362,
+    "endLine": 379,
+    "occurredAt": null,
+    "text": "### Iteration 16 — Relocatable warp offset and wave ripple\n\n- Request: `давай возможность двигать варп от краев, а также настроить искажение волной`\n- Task type: Schema control and WebGL warp-band extension within the existing screen-space pass.\n- User-visible result: Edge Warp is now its own workflow stage. Offset slides the whole warp band inward from both viewport edges so the true rims can stay flatter. Wave is a switch that reveals Strength and Length for a vertical sine ripple through that band. Stretch and Prism still work; Offset 0 and Wave off keep the previous look.\n- Source/reference checked: The current stretch/prism warp shader and the user's request to move warp off the edges and add wave distortion.\n- Reference inputs: None; this is an explicit product-behavior request.\n- Docs/contracts read: `workflow.md`; Plan `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`; Implementation `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`.\n- Contract rules applied: `controls-section-inventory-required`, `controls-product-coverage`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: The panel owns Offset and Wave as exact optical properties. Canvas stays on carousel navigation; a canvas warp-band handle would cover the pixels being judged.\n- Decision: Add `edgeZone.warpOffset`, `edgeZone.warpWaveEnabled`, `edgeZone.warpWave`, and `edgeZone.warpWaveLength`. Split the edge entity into Edge Zone (field) and Edge Warp (warp) because the combined controls exceed the ten-control section limit. Offset translates the existing zone-width band inward and releases the outer rim; the Wave switch gates Strength and Length because a continuous slider cannot be an applicability selector. Pipeline runtime id becomes `dispersion-carousel.renderer@7`. Persistence stays at v7 because Offset 0 and Wave off are no-ops.\n- Alternatives rejected: A 2D Vector pad for offset, because the inset is a symmetric one-axis pair from both edges; making Wave a third Style, because the user asked to configure wave on top of the current warp; coupling Offset to Boundary Aura Edge offset, because smear-zone geometry and warp placement are different operations.\n- State/output mapping: `edgeZone.warpOffset` slides `inner`/`outer` and the prism face; `edgeZone.warpWaveEnabled` reveals Strength and Length; those two write `uWarpWave` / `uWarpWaveLength` and stay masked to the relocated band.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: A large Offset plus a wide Edge width can push the warp band into the center cards; Offset tops out at 40% of full width.\n"
+  },
+  "title": "Iteration 16 — Relocatable warp offset and wave ripple",
+  "request": {
+    "text": "`давай возможность двигать варп от краев, а также настроить искажение волной`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add `edgeZone.warpOffset`, `edgeZone.warpWaveEnabled`, `edgeZone.warpWave`, and `edgeZone.warpWaveLength`. Split the edge entity into Edge Zone (field) and Edge Warp (warp) because the combined controls exceed the ten-control section limit. Offset translates the existing zone-width band inward and releases the outer rim; the Wave switch gates Strength and Length because a continuous slider cannot be an applicability selector. Pipeline runtime id becomes `dispersion-carousel.renderer@7`. Persistence stays at v7 because Offset 0 and Wave off are no-ops.",
+  "result": "Edge Warp is now its own workflow stage. Offset slides the whole warp band inward from both viewport edges so the true rims can stay flatter. Wave is a switch that reveals Strength and Length for a vertical sine ripple through that band. Stretch and Prism still work; Offset 0 and Wave off keep the previous look.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "A large Offset plus a wide Edge width can push the warp band into the center cards; Offset tops out at 40% of full width.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

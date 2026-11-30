@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "51c8b2fd-eb4f-c51b-98c0-254f9b0cc08b",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.287Z",
+  "updatedAt": "2026-11-30T10:53:41.287Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 29,
+    "endLine": 46,
+    "occurredAt": null,
+    "text": "### Carousel focus outline removal\n\n- Request: `убери здесь возможность сделать выделение карусели` at the published Aura Carousel demo.\n- Task type: Local focus presentation correction, Tier 1.\n- User-visible result: Clicking or dragging the card rail does not draw a selection-like outline around the carousel.\n- Source/reference checked: The supplied screenshot, the live demo, and the product rail CSS and mouse-drag binding. A real click gave the focused Customer stories region an automatic 1px outline; text selection was already disabled.\n- Reference inputs: The supplied static screenshot; no motion reference.\n- Docs/contracts read: `workflow.md`, `decision-contract.md`, `core/runtime-boundary.md`, `component-rules.md`, `renderer-technique.md`, `acceptance-testing.md`, and `performance.md`.\n- Contract rules applied: Product-local CSS ownership, runtime surface preservation, existing interaction ownership, and focused browser verification.\n- View interaction intent: Unchanged non-spatial carousel browsing.\n- Interaction ownership: The card rail continues to own mouse drag, native scrolling, and keyboard arrows; navigation buttons retain their focus indicators.\n- Decision: Set `outline: none` on the product-owned rail class, preserving its tab stop and mouse-focus behavior.\n- Alternatives rejected: Removing keyboard focus would break arrow-key browsing. A global outline reset would affect unrelated controls. Additional text-selection rules would not address the observed cause.\n- State/output mapping: Focus styling changes only; carousel position, card pixels, optical parameters, and export remain mapped to the same state.\n- Performance intent: ordinary-product-work; no measured performance requested.\n- Verification: One bare `npm run verify:delivery` derives the protected proof. Focused browser and navigation checks verify this presentation correction.\n- Risks: The existing inherited reference metadata blocker may prevent a complete protected receipt; it is not altered by this correction.\n"
+  },
+  "title": "Carousel focus outline removal",
+  "request": {
+    "text": "`убери здесь возможность сделать выделение карусели` at the published Aura Carousel demo.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Set `outline: none` on the product-owned rail class, preserving its tab stop and mouse-focus behavior.",
+  "result": "Clicking or dragging the card rail does not draw a selection-like outline around the carousel.",
+  "checks": [
+    "One bare `npm run verify:delivery` derives the protected proof. Focused browser and navigation checks verify this presentation correction."
+  ],
+  "risks": [
+    "The existing inherited reference metadata blocker may prevent a complete protected receipt; it is not altered by this correction.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

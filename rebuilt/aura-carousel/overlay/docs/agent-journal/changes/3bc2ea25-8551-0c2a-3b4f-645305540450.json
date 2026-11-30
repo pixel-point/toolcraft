@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "3bc2ea25-8551-0c2a-3b4f-645305540450",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.293Z",
+  "updatedAt": "2026-11-30T10:53:41.293Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 148,
+    "endLine": 168,
+    "occurredAt": null,
+    "text": "### Iteration 5 — Boundary light band the cards flare through\n\n- Request: The user confirmed the stationary-zone direction, marked the zone boundary with a vertical line on a screenshot of the running product, and chose the aura as a stationary light band on that boundary that cards pass through.\n- Task type: Renderer and control extension within the existing screen-space dispersion pass.\n- User-visible result: A vertical light curtain now stands at the inner boundary of each edge zone, following the Edge width control. Crossing cards flare with a neutral-core glow rimmed by prism colors, refract as through a glass ridge, and the flash briefly intensifies with scroll speed. A new Boundary Aura section exposes Band width, Glow, and Refraction.\n- Source/reference checked: The user's annotated screenshot with the marked vertical boundary; the confirmed \"light band on the boundary\" choice; both prior dispersion references for the band's prism-rim styling.\n- Reference inputs: The annotated screenshot is a static image, so `referenceInputs` remains empty and reference preprocessing was not run.\n- Docs/contracts read: `workflow.md`; Plan and Implementation routes for runtime boundary, control selection, layout, schema, component rules, and renderer technique; Verification routes in `acceptance-testing.md` and `performance.md`.\n- Contract rules applied: `canvas-surface-preserved`, `interaction-surface-ownership`, `controls-section-inventory-required`, `controls-product-coverage`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas keeps native carousel browsing; the panel owns the exact band width, glow, and refraction values while the band position follows the edge-zone width. No operation is duplicated.\n- Decision: Evaluate a gaussian band around the zone-start coordinate inside the existing fragment pass. A monotonic bell-profile displacement (capped below the band width to stay fold-free) refracts crossing pixels like a glass ridge; a five-tap local light sample feeds an additive glow whose core is neutral light and whose rims sweep the generated spectrum; scroll velocity multiplies the flash up to 1.7×. The band costs five extra taps only where it is visible and none elsewhere, and export renders it deterministically with velocity zero.\n- Alternatives rejected: A symmetric S-profile displacement, because it double-exposed text at the band; a full-spectrum band core, because the mid-spectrum green tinted every crossing card; a separately positionable band, because coupling it to the zone boundary keeps one coherent geometry with fewer controls; a DOM overlay band, because it could not sample and re-emit the content that crosses it.\n- State/output mapping: `auraGate.width`, `auraGate.glow`, and `auraGate.refraction` map to shader uniforms; the band center derives from `edgeZone.width`; all previous targets are unchanged; the three new targets join the preview-pass invalidation set and the still export.\n- Performance intent: ordinary-product-work\n- Visual evidence: The band was iterated in the instrumented harness against the annotated screenshot on light and dark backgrounds, at rest, mid-crossing, and with frozen scroll velocity, using the exact production WebGL module.\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Later delivery lifecycle: The protected runner derives targeted functional ownership from the preceding successful receipt; this visual-behavior request does not authorize a measured performance iteration.\n- Full audit authority: A complete performance review or full audit runs `npm run verify:perf` only when the user explicitly requests it.\n- Risks: The band glow is additive, so on pure white background its core reads as a subtle sheen while its prism rims stay visible; per-pixel jitter grain still makes byte-identical screenshots across GPU vendors unlikely.\n"
+  },
+  "title": "Iteration 5 — Boundary light band the cards flare through",
+  "request": {
+    "text": "The user confirmed the stationary-zone direction, marked the zone boundary with a vertical line on a screenshot of the running product, and chose the aura as a stationary light band on that boundary that cards pass through.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Evaluate a gaussian band around the zone-start coordinate inside the existing fragment pass. A monotonic bell-profile displacement (capped below the band width to stay fold-free) refracts crossing pixels like a glass ridge; a five-tap local light sample feeds an additive glow whose core is neutral light and whose rims sweep the generated spectrum; scroll velocity multiplies the flash up to 1.7×. The band costs five extra taps only where it is visible and none elsewhere, and export renders it deterministically with velocity zero.",
+  "result": "A vertical light curtain now stands at the inner boundary of each edge zone, following the Edge width control. Crossing cards flare with a neutral-core glow rimmed by prism colors, refract as through a glass ridge, and the flash briefly intensifies with scroll speed. A new Boundary Aura section exposes Band width, Glow, and Refraction.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The band glow is additive, so on pure white background its core reads as a subtle sheen while its prism rims stay visible; per-pixel jitter grain still makes byte-identical screenshots across GPU vendors unlikely.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

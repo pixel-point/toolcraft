@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "40b7a88e-e3fa-957d-6ff7-821dfeda0dbe",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.301Z",
+  "updatedAt": "2026-11-30T10:53:41.301Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 324,
+    "endLine": 343,
+    "occurredAt": null,
+    "text": "### Iteration 14 — Exported recipe defaults and stationary warp\n\n- Request: `/Users/kusnizza/Desktop/dispersion-carousel-settings (4).json вот сделай эти настрйоки по умолчанию. сначала делаем визуальную часть включая варп искажение, потом сразу делаем перфоманс`\n- Task type: Schema defaults, control, and WebGL renderer extension; performance follows as a later authority-backed iteration after this visual batch.\n- User-visible result: A fresh workspace opens at 1920×1034 with the exported optical recipe (0.7 turbulence, 10% / 63px boundary band) plus a 40px stationary geometric warp. Cards stretch and barrel as they travel through the edge field; Warp at zero restores the previous flat sampling. Authored 1472 heading composition and 2320px cycle are unchanged. Exported scroll 1856 is not a product default.\n- Source/reference checked: The user-exported settings JSON; current schema defaults, uniforms, and fragment warp insertion point.\n- Reference inputs: `/Users/kusnizza/Desktop/dispersion-carousel-settings (4).json`; static settings transfer, so `referenceInputs` remains empty.\n- Docs/contracts read: `workflow.md`; Plan routes in `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, and `core/performance.md`; Implementation routes in `schema-reference.md`, `component-rules.md`, `renderer-technique.md`, and `performance.md`; Verification route in `acceptance-testing.md`.\n- Contract rules applied: `controls-section-inventory-required`, `controls-product-coverage`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, `persistence-policy-explicit`, `performance-coverage-levels`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; geometric UV warp is a 2D optical displacement, not a camera or orbit pose.\n- Interaction ownership: Canvas keeps carousel browsing. The panel owns Warp as a precise scalar, matching the other edge-zone properties. A canvas handle would cover the bending pixels being judged.\n- Decision: Promote the exported canvas size, turbulence, and independent aura-gate placement to schema defaults. Add `edgeZone.warp` (0–80px, default 40) that displaces the sample coordinate from the same stationary edge envelope before spectral sampling: horizontal pull from further inside and a mild vertical barrel, both fold-capped. Persistence advances to v7 so stale v6 values cannot override the new recipe. Pipeline runtime id becomes `dispersion-carousel.renderer@5`.\n- Alternatives rejected: Making `carousel.scroll` 1856 the default, because that is a transient viewing position rather than a product start state; changing the authored 1472 heading width, because the wider crop should reveal more rail rather than restretch the Figma title; a full-carousel fisheye, which the user previously rejected.\n- State/output mapping: `canvas.size` defaults to 1920×1034; `edgeZone.turbulence` 0.7; `auraGate.offset` 10 and `auraGate.width` 63; `edgeZone.warp` maps to `uWarp` in preview and the velocity-free export snapshot. Zero warp is a no-op on the previous coordinate path.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Later delivery lifecycle: This visual batch is functional-targeted. The same request’s performance clause is reserved for the next authority-backed iteration after this receipt.\n- Full audit authority: A complete performance review or full audit runs `npm run verify:perf` only when the user explicitly requests it.\n- Risks: Strong warp can pull samples from neighboring cards near the outer rim; the displacement is capped at 12% of view width. Persistence v7 starts a clean workspace instead of importing v6 values.\n"
+  },
+  "title": "Iteration 14 — Exported recipe defaults and stationary warp",
+  "request": {
+    "text": "`/Users/kusnizza/Desktop/dispersion-carousel-settings (4).json вот сделай эти настрйоки по умолчанию. сначала делаем визуальную часть включая варп искажение, потом сразу делаем перфоманс`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Promote the exported canvas size, turbulence, and independent aura-gate placement to schema defaults. Add `edgeZone.warp` (0–80px, default 40) that displaces the sample coordinate from the same stationary edge envelope before spectral sampling: horizontal pull from further inside and a mild vertical barrel, both fold-capped. Persistence advances to v7 so stale v6 values cannot override the new recipe. Pipeline runtime id becomes `dispersion-carousel.renderer@5`.",
+  "result": "A fresh workspace opens at 1920×1034 with the exported optical recipe (0.7 turbulence, 10% / 63px boundary band) plus a 40px stationary geometric warp. Cards stretch and barrel as they travel through the edge field; Warp at zero restores the previous flat sampling. Authored 1472 heading composition and 2320px cycle are unchanged. Exported scroll 1856 is not a product default.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "Strong warp can pull samples from neighboring cards near the outer rim; the displacement is capped at 12% of view width. Persistence v7 starts a clean workspace instead of importing v6 values.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

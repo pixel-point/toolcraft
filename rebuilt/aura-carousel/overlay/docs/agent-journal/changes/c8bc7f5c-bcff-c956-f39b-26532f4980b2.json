@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "c8bc7f5c-bcff-c956-f39b-26532f4980b2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.302Z",
+  "updatedAt": "2026-11-30T10:53:41.302Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 344,
+    "endLine": 361,
+    "occurredAt": null,
+    "text": "### Iteration 15 — Configurable prism-face warp\n\n- Request: `надо различные настрйоки варп эффекта, должно быть возможно настроить как движение через преломление на грани призмы например`\n- Task type: Schema control and WebGL warp-profile extension within the existing screen-space pass.\n- User-visible result: Edge Zone now has Warp Style Stretch or Prism. Stretch keeps the previous gradual barrel. Prism puts a refractive face at the inner zone boundary: cards take a plate offset after crossing and a concentrated kink on the face. Face width and Sharpness appear only in Prism and shape that crossing. Default style remains Stretch so the current look is unchanged.\n- Source/reference checked: The current stretch warp shader and the user's request for a prism-edge refraction path the cards travel through.\n- Reference inputs: None; this is an explicit product-behavior request.\n- Docs/contracts read: Already-selected schema/controls and renderer Plan and Implementation routes from the current session; Verification route in `acceptance-testing.md`.\n- Contract rules applied: `controls-section-inventory-required`, `controls-product-coverage`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: The panel owns warp style, face width, and sharpness as precise optical properties. Canvas stays on carousel navigation; a canvas prism handle would cover the crossing being judged.\n- Decision: Add `edgeZone.warpStyle`, `edgeZone.warpFace`, and `edgeZone.warpSharpness`. Stretch uses the existing edge-weighted barrel. Prism evaluates a signed smoothstep plate plus a gaussian kink around `uEdgeStart`. Edge Zone now has nine controls and declares `semanticGroup` on every control. Pipeline runtime id becomes `dispersion-carousel.renderer@6`. Persistence stays at v7 because new targets default to the implicit Stretch recipe.\n- Alternatives rejected: Replacing Stretch with Prism as the only model, because that would lose the current look; a third fisheye style, because the user asked for a prism face, not another global curve; coupling the face to Boundary Aura offset, because Edge width already places the inner boundary.\n- State/output mapping: `edgeZone.warpStyle` selects the shader branch; `edgeZone.warp` is max shift in both styles; `edgeZone.warpFace` and `edgeZone.warpSharpness` map to prism uniforms and stay hidden in Stretch.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: A very wide prism face can reach the canvas center and start shifting mid-rail cards; Face width starts at 56px to keep the kink near the zone start.\n"
+  },
+  "title": "Iteration 15 — Configurable prism-face warp",
+  "request": {
+    "text": "`надо различные настрйоки варп эффекта, должно быть возможно настроить как движение через преломление на грани призмы например`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Add `edgeZone.warpStyle`, `edgeZone.warpFace`, and `edgeZone.warpSharpness`. Stretch uses the existing edge-weighted barrel. Prism evaluates a signed smoothstep plate plus a gaussian kink around `uEdgeStart`. Edge Zone now has nine controls and declares `semanticGroup` on every control. Pipeline runtime id becomes `dispersion-carousel.renderer@6`. Persistence stays at v7 because new targets default to the implicit Stretch recipe.",
+  "result": "Edge Zone now has Warp Style Stretch or Prism. Stretch keeps the previous gradual barrel. Prism puts a refractive face at the inner zone boundary: cards take a plate offset after crossing and a concentrated kink on the face. Face width and Sharpness appear only in Prism and shape that crossing. Default style remains Stretch so the current look is unchanged.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "A very wide prism face can reach the canvas center and start shifting mid-rail cards; Face width starts at 56px to keep the kink near the zone start.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

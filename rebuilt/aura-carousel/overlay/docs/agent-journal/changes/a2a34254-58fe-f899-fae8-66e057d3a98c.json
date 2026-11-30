@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "a2a34254-58fe-f899-fae8-66e057d3a98c",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.300Z",
+  "updatedAt": "2026-11-30T10:53:41.300Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 288,
+    "endLine": 305,
+    "occurredAt": null,
+    "text": "### Iteration 12 — Seamless infinite carousel cycle\n\n- Request: `сделай карусель бесконечно цикличной, без доп проверок`\n- Task type: Carousel navigation, WebGL sampling, persistence, clean-text composition, and still-export behavior extension.\n- User-visible result: The carousel now continues indefinitely in both directions. Next, Previous, keyboard arrows, and native horizontal scrolling pass directly from the fifth card to the first and from the first to the fifth without disabled navigation or a visible jump.\n- Source/reference checked: The current native DOM rail, retained one-cycle texture builder, wrapped screen-space WebGL renderer, clean testimonial overlay, normalized persisted `carousel.scroll`, and still export composition.\n- Reference inputs: None; this is an explicit product-behavior request and does not add a visual or motion reference.\n- Docs/contracts read: `workflow.md`; the renderer Plan route in `core/runtime-boundary.md` and `core/performance.md`; the Implementation route in `renderer-technique.md` and `performance.md`.\n- Contract rules applied: `canvas-surface-preserved`, `interaction-surface-ownership`, `renderer-technique-inventory`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; an endlessly wrapping horizontal product rail does not introduce a model, camera, or orbit pose.\n- Interaction ownership: Canvas continues to own browsing through arrows, native horizontal scroll/drag, snap, and keyboard input. No panel navigation is added because it would duplicate the same operation outside the visible rail.\n- Decision: Keep one authored five-card cycle and one retained image/text texture, add its closing 16px gap, and wrap every WebGL horizontal sample modulo the 2320px cycle. Render three lightweight DOM interaction copies and synchronously rebase equivalent positions to the middle copy after either cycle boundary. Persist and export only the normalized 0–2320px logical position, compute velocity through the shortest wrapped delta, repeat the optional clean testimonial layer across the same three copies, and draw adjacent testimonial cycles for clean-text export.\n- Alternatives rejected: Appending cards indefinitely, because DOM and memory would grow; duplicating the GPU texture three times, because the shader can wrap one retained source; jumping from the end back to absolute scroll zero, because that exposes a visible discontinuity and false motion-boost spike; autonomous Timeline playback, because the request is infinite navigation rather than time-based animation.\n- State/output mapping: Native physical scroll maps to a normalized `carousel.scroll` value within one cycle; that logical value drives WebGL, velocity, persistence, settings transfer, and still export. The three-copy DOM position drives only the interaction rail and optional clean preview text.\n- Performance intent: ordinary-product-work\n- Verification: `npm run verify:delivery`\n- Risks: Browser-native smooth-scroll cancellation at the exact rebase boundary is designed to be visually equivalent because both DOM positions contain identical card pixels; this was not browser-verified at the user's request.\n"
+  },
+  "title": "Iteration 12 — Seamless infinite carousel cycle",
+  "request": {
+    "text": "`сделай карусель бесконечно цикличной, без доп проверок`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Keep one authored five-card cycle and one retained image/text texture, add its closing 16px gap, and wrap every WebGL horizontal sample modulo the 2320px cycle. Render three lightweight DOM interaction copies and synchronously rebase equivalent positions to the middle copy after either cycle boundary. Persist and export only the normalized 0–2320px logical position, compute velocity through the shortest wrapped delta, repeat the optional clean testimonial layer across the same three copies, and draw adjacent testimonial cycles for clean-text export.",
+  "result": "The carousel now continues indefinitely in both directions. Next, Previous, keyboard arrows, and native horizontal scrolling pass directly from the fifth card to the first and from the first to the fifth without disabled navigation or a visible jump.",
+  "checks": [
+    "`npm run verify:delivery`"
+  ],
+  "risks": [
+    "Browser-native smooth-scroll cancellation at the exact rebase boundary is designed to be visually equivalent because both DOM positions contain identical card pixels; this was not browser-verified at the user's request.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

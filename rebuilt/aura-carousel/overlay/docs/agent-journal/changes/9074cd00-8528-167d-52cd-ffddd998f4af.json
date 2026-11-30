@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "9074cd00-8528-167d-52cd-ffddd998f4af",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.288Z",
+  "updatedAt": "2026-11-30T10:53:41.288Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 47,
+    "endLine": 64,
+    "occurredAt": null,
+    "text": "### Gallery import — Aura Carousel\n\n- Request: Find dispersion-carousel-v2, build it into the gallery using the existing example deployment pattern, choose an appropriate name, and write an app description after building.\n- Task type: Generated-folder port and publication, Tier 4 because this is a new standalone example export.\n- User-visible result: The existing carousel is published as Aura Carousel; its photographs, copy, defaults, edge effects and interactions remain unchanged.\n- Source/reference checked: `/Users/kusnizza/Projects/toolcraft-apps/dispersion-carousel-v2`, its running product, and the Prism Flow Git-linked Vercel/gallery integration.\n- Reference inputs: The existing local source folder only; no new visual reference or redesigned behavior.\n- Docs/contracts read: `workflow.md`, `core/runtime-boundary.md`, `assembly-workflow.md`, `decision-contract.md`, `acceptance-testing.md`, repository deployment and gallery conventions.\n- Contract rules applied: Preserve the runtime shell and controls, product renderer and output mapping, copied framework ownership, persistence behavior, and protected delivery lifecycle.\n- View interaction intent: Unchanged `non-spatial` carousel browsing; no camera, orbit, timeline or autoplay added.\n- Interaction ownership: The existing canvas owns card navigation; the existing controls panel owns optical parameters and export settings.\n- Decision: Import the app into `examples/aura-carousel`; rename only public identity and exported filenames; scope card URLs to Vite's base for `/demos/aura-carousel/`. Re-export the generated HTML title with the upstream integrity writer, preserving every other protected file and copied runtime byte.\n- Alternatives rejected: Rebuilding controls, replacing photographs or testimonials, changing defaults, renaming shader concepts, using a separate repository, or merging unrelated website work into main.\n- State/output mapping: Existing state and shader/export mapping is retained; the new persistence namespace prevents collisions with the source app. Base-aware resource URLs resolve the same image bytes on standalone and proxied deployments.\n- Performance intent: ordinary-product-work; no measured performance audit requested.\n- Verification: One bare `npm run verify:delivery` derives the protected proof for this delivery. Targeted build, identity, assets, gallery and browser checks provide development feedback without replacing that receipt.\n- Risks: Any inherited protected-delivery blocker is reported without modifying validation code. Website publication remains on `docs-new`, separate from the app's stable deployment URL.\n"
+  },
+  "title": "Gallery import — Aura Carousel",
+  "request": {
+    "text": "Find dispersion-carousel-v2, build it into the gallery using the existing example deployment pattern, choose an appropriate name, and write an app description after building.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Import the app into `examples/aura-carousel`; rename only public identity and exported filenames; scope card URLs to Vite's base for `/demos/aura-carousel/`. Re-export the generated HTML title with the upstream integrity writer, preserving every other protected file and copied runtime byte.",
+  "result": "The existing carousel is published as Aura Carousel; its photographs, copy, defaults, edge effects and interactions remain unchanged.",
+  "checks": [
+    "One bare `npm run verify:delivery` derives the protected proof for this delivery. Targeted build, identity, assets, gallery and browser checks provide development feedback without replacing that receipt."
+  ],
+  "risks": [
+    "Any inherited protected-delivery blocker is reported without modifying validation code. Website publication remains on `docs-new`, separate from the app's stable deployment URL.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

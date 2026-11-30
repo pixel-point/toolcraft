@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "27964bf6-cfee-cd72-c139-4ab75a002947",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.314Z",
+  "updatedAt": "2026-11-30T10:53:41.314Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 602,
+    "endLine": 624,
+    "occurredAt": null,
+    "text": "### Iteration 28 — Navigation button outline and hover\n\n- Request: `сделай обводку кнопкам black/10. по ховеру появляется курсор поинетр и небольшая тень`\n- Task type: Local navigation-button presentation.\n- User-visible result: Both circular arrow buttons have a black 10% outline; hover shows a pointer across the button and chevron, plus a subtle shadow.\n- Source/reference checked: Supplied screenshot of the two carousel arrows and the current navigation CSS. The existing runtime cursor reset is accounted for with product-local selectors.\n- Reference inputs: Static screenshot `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-7c422db1-99c4-4c07-a62d-dcf55b48779a.png`; no motion input.\n- Docs/contracts read: `workflow.md`; controls-presentation Plan `core/control-selection.md`, `core/layout.md`; Implementation `schema-reference.md`, `component-rules.md`; Verification `acceptance-testing.md`. Local brainstorming, writing-plans and browser skills apply.\n- Contract rules applied: `interaction-surface-ownership`, `controls-component-layout-invariants`, `acceptance-product-observable`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Existing canvas-owned previous/next buttons; no new controls, schema sections or duplicate panel operation.\n- Decision: A 1px `rgb(0 0 0 / 10%)` button border and a small `0 2px 5px` black 8% hover shadow. Preserve button dimensions, capsule, focus outline, existing hover scale and navigation behavior. Override the theme's default cursor only on enabled hovered product buttons and their chevrons.\n- Alternatives rejected: Restyling the surrounding capsule or all runtime buttons, stronger shadows, changing navigation handlers or shader output.\n- State/output mapping: Presentation-only CSS; runtime values, renderer pipeline, settings transfer, persistence, layers, timeline and export remain unchanged. Existing impact ownership covers the stylesheet.\n- Performance intent: ordinary-product-work\n- Verification tier: Tier 1\n- Reason: One navigation control group changes border and hover presentation, with no state or renderer changes.\n- Implementation plan: Edit `dispersion-carousel-renderer.module.css`; add a focused browser check for both button states, chevron cursor and preserved dimensions; retain the existing product contract unit check.\n- Run: Focused product unit test and button-only real-browser verification.\n- Skip: Aggregate delivery, full browser/export/performance matrices; not needed for Tier 1 and the standing no-heavy-checks constraint remains active.\n- Verification: Focused local presentation proof only; no broad protected delivery or measured performance receipt is claimed.\n- Risks: The runtime enforces an important default cursor, so the hover selector must remain local but more specific; disabled buttons retain their existing styling.\n"
+  },
+  "title": "Iteration 28 — Navigation button outline and hover",
+  "request": {
+    "text": "`сделай обводку кнопкам black/10. по ховеру появляется курсор поинетр и небольшая тень`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "A 1px `rgb(0 0 0 / 10%)` button border and a small `0 2px 5px` black 8% hover shadow. Preserve button dimensions, capsule, focus outline, existing hover scale and navigation behavior. Override the theme's default cursor only on enabled hovered product buttons and their chevrons.",
+  "result": "Both circular arrow buttons have a black 10% outline; hover shows a pointer across the button and chevron, plus a subtle shadow.",
+  "checks": [
+    "Focused local presentation proof only; no broad protected delivery or measured performance receipt is claimed."
+  ],
+  "risks": [
+    "The runtime enforces an important default cursor, so the hover selector must remain local but more specific; disabled buttons retain their existing styling.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

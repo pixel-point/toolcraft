@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "9a5ad254-1d18-3606-00e5-9165cbf1f498",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.310Z",
+  "updatedAt": "2026-11-30T10:53:41.310Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 533,
+    "endLine": 551,
+    "occurredAt": null,
+    "text": "### Iteration 25 — Meaningful copy with matching text volume\n\n- Request: `поменяй все текста сохраняя объем текста. напиши осмысленные текста`\n- Task type: Composition copy refresh, including matching export heading strings and existing text expectations.\n- User-visible result: A new two-line headline and five distinct, coherent paragraphs about turning research and customer insight into practical work. English, type metrics and original text-block heights are preserved.\n- Source/reference checked: Current headline, all five live paragraphs, the original 3/3/4/4/3 wrapped line counts measured in the actual Figtree font, current title width, and the exporter's separate two-line heading literals.\n- Reference inputs: Current static product composition only; no motion inputs. No image generation or photography changes for this batch.\n- Docs/contracts read: `workflow.md` rechecked; copy/export Plan (`core/setup-export.md`, `core/media-upload.md`), Implementation (`schema-reference.md`, `component-rules.md`) and Verification (`acceptance-testing.md`, `performance.md`) reused from the full reads earlier in this session. Local brainstorming/writing-plans and browser workflows remain applicable.\n- Contract rules applied: `reference-clone-source-of-truth`, `acceptance-product-observable`, `output-export-required`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas still owns carousel browsing; panel owns optical settings. Controls, timeline, layers, persistence and settings transfer are unchanged.\n- Decision: Replace the headline and all five paragraphs; keep each paragraph within 3% of its previous character count and preserve every line count. Update both export heading literals to the browser's measured line break. Rebuild the overview with the canonical production text helper and update the existing exact-content expectations.\n- Alternatives rejected: Repetitive marketing claims, fabricated numeric results, translation that changes the composition language, shortening all cards to one sentence of equal length, font-size changes or added line-height adjustments.\n- State/output mapping: The canonical title and card array feed the DOM, retained text texture and clean text layer. The exporter uses matching two-line heading copy and the same testimonial helper. Existing impact owners cover every touched production module and derived overview.\n- Verification tier: Tier 0 — copy only; focused browser text-fitting check required. Plan: `docs/copy-refresh-plan.md`.\n- Performance intent: ordinary-product-work\n- Verification: Keep bare `npm run verify:delivery` and heavy suites deferred under the user's standing `тяжелый проверки не запускай` instruction. Run the existing focused product contract test and real-browser copy/line-fit diagnostics; these do not create a protected receipt.\n- Risks: These are authored illustrative statements, not sourced customer quotations. The copy intentionally supersedes the historical Figma strings, while keeping their typography and text volume.\n"
+  },
+  "title": "Iteration 25 — Meaningful copy with matching text volume",
+  "request": {
+    "text": "`поменяй все текста сохраняя объем текста. напиши осмысленные текста`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace the headline and all five paragraphs; keep each paragraph within 3% of its previous character count and preserve every line count. Update both export heading literals to the browser's measured line break. Rebuild the overview with the canonical production text helper and update the existing exact-content expectations.",
+  "result": "A new two-line headline and five distinct, coherent paragraphs about turning research and customer insight into practical work. English, type metrics and original text-block heights are preserved.",
+  "checks": [
+    "Keep bare `npm run verify:delivery` and heavy suites deferred under the user's standing `тяжелый проверки не запускай` instruction. Run the existing focused product contract test and real-browser copy/line-fit diagnostics; these do not create a protected receipt."
+  ],
+  "risks": [
+    "These are authored illustrative statements, not sourced customer quotations. The copy intentionally supersedes the historical Figma strings, while keeping their typography and text volume.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

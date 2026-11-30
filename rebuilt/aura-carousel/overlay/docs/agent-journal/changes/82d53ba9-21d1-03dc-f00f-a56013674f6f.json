@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "82d53ba9-21d1-03dc-f00f-a56013674f6f",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.290Z",
+  "updatedAt": "2026-11-30T10:53:41.290Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 86,
+    "endLine": 105,
+    "occurredAt": null,
+    "text": "### Iteration 2 — Padded white canvas and Figma card radii\n\n- Request: Add 160px of canvas padding above and below the composition, use the card rounding from Figma, and make the background white.\n- Task type: Renderer, canvas, and export refinement within the existing reference-runtime clone.\n- User-visible result: The finite output is now 1472×1034 with the unchanged 1472×714 Figma composition inset by 160px vertically. The heading begins at y=160, the card rail begins at y=314, clean and Paper-distorted card pixels share the exact 12px Figma radius, and preview plus still export default to white.\n- Source/reference checked: Figma file `BZvXRLFX2bR57Gza4vhyxI`, node `6737:6662`, re-inspected through design context; every 448×560 card node specifies a 12px radius.\n- Reference inputs: Figma node `6737:6662`; no additional source assets were supplied, so `referenceInputs` remains empty and reference preprocessing was not run.\n- Docs/contracts read: `workflow.md`; Plan and Implementation routes for reference study, runtime boundary, performance, setup/export, media upload, assembly, schema, component rules, and renderer technique; Verification routes in `acceptance-testing.md` and `performance.md`.\n- Contract rules applied: `canvas-surface-preserved`, `controls-product-coverage`, `output-export-required`, `reference-clone-source-of-truth`, `acceptance-product-observable`, `performance-coverage-levels`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; vertical padding and rounded clipping do not introduce a camera or spatial editing.\n- Interaction ownership: Remains unchanged. Canvas owns carousel browsing and panel controls own exact shader/background values.\n- Decision: Increase finite and infinite scene height from 714px to 1034px, translate the authored composition down by exactly 160px, clip every DOM card to 12px, apply the same repeated rounded-card mask to the translated Paper layer, and use equivalent rounded paths in Canvas 2D export. Bump local persistence to version 2 so older stored mint/714 defaults cannot override the requested initial state.\n- Alternatives rejected: Rescaling the cards to fill the taller canvas; adding only external UI padding that would disappear from export; rounding only the clean DOM layer; leaving existing local persisted defaults active; approximating the Figma radius by eye.\n- State/output mapping: `canvas.size` starts at 1472×1034 and clips the fixed padded composition. `appearance.background` starts at `#FFFFFF`. The fixed 12px radius applies to DOM cards, Paper edge pixels, finite export, and infinite export without adding a new user control.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Later delivery lifecycle: The protected runner derives targeted functional ownership from the preceding successful receipt; this request does not authorize a measured performance iteration.\n- Full audit authority: A complete performance review or full audit runs `npm run verify:perf` only when the user explicitly requests it.\n- Risks: The persistence-key bump intentionally starts a clean v2 workspace instead of importing prior canvas/background defaults. Rounded shader clipping relies on the browser's CSS mask support in preview, while export uses Canvas 2D rounded paths.\n"
+  },
+  "title": "Iteration 2 — Padded white canvas and Figma card radii",
+  "request": {
+    "text": "Add 160px of canvas padding above and below the composition, use the card rounding from Figma, and make the background white.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Increase finite and infinite scene height from 714px to 1034px, translate the authored composition down by exactly 160px, clip every DOM card to 12px, apply the same repeated rounded-card mask to the translated Paper layer, and use equivalent rounded paths in Canvas 2D export. Bump local persistence to version 2 so older stored mint/714 defaults cannot override the requested initial state.",
+  "result": "The finite output is now 1472×1034 with the unchanged 1472×714 Figma composition inset by 160px vertically. The heading begins at y=160, the card rail begins at y=314, clean and Paper-distorted card pixels share the exact 12px Figma radius, and preview plus still export default to white.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The persistence-key bump intentionally starts a clean v2 workspace instead of importing prior canvas/background defaults. Rounded shader clipping relies on the browser's CSS mask support in preview, while export uses Canvas 2D rounded paths.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

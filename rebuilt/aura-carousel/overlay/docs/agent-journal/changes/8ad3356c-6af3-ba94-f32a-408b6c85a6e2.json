@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "8ad3356c-6af3-ba94-f32a-408b6c85a6e2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.310Z",
+  "updatedAt": "2026-11-30T10:53:41.310Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 514,
+    "endLine": 532,
+    "occurredAt": null,
+    "text": "### Iteration 24 — Five distinct regenerated editorial photographs\n\n- Request: `перегенерируй все изображения в этом же стиле просто чтобы они выглядели по другому и были по факту другими и разными`\n- Task type: Replace the five authored carousel image assets and refresh their derived overview; reference provenance copy follows the explicit redesign of source photographs.\n- User-visible result: Five new fictional subjects, activities and environments in the established warm, muted editorial style. Existing brand marks, lower shading, source dimensions and live testimonial layout remain coherent across the series.\n- Source/reference checked: All five existing `public/assets/dispersion-carousel/card-*@2x.png` images, the historical `carousel-strip@2x.png`, the card source array and canonical testimonial drawing helper. Each original was inspected before being supplied to imagegen as an art-direction reference.\n- Reference inputs: Five static PNG references; exact prompts and generated source mappings are recorded in `docs/image-refresh-prompts.md`. No motion inputs; typed `referenceInputs` stays empty.\n- Docs/contracts read: `workflow.md`; Plan `core/setup-export.md`, `core/media-upload.md`; Implementation `schema-reference.md`, `component-rules.md`; Verification `acceptance-testing.md`, `performance.md`. Applied imagegen and local brainstorming, writing-plans and browser workflows.\n- Contract rules applied: `reference-clone-source-of-truth`, `output-export-required`, `canvas-surface-preserved`, `acceptance-product-observable`, `workflow-required`.\n- View interaction intent: Remains `non-spatial`.\n- Interaction ownership: Canvas continues to own carousel browsing; panel controls retain exact optical-property editing. No controls, timeline, layers or duplicate interaction surfaces are added.\n- Decision: Generate one independent new photograph per card through the built-in imagegen tool. Normalize generated 1122×1402 images to existing 896×1120 dimensions and preserve each original alpha mask so the 12px CSS corners stay exact. Rebuild the existing overview from new assets and the production testimonial helper. Keep the same URLs and existing direct verification ownership. Mark the changed reference composition as intentionally changed with the exact user request.\n- Alternatives rejected: Recoloring the original faces, reusing one new photo five times, changing company identities, baking live testimonials into individual source cards, modifying renderer behavior, or resetting the user's workspace.\n- State/output mapping: The existing card array loads the new PNG bytes into accessible DOM images, retained WebGL image textures and deterministic PNG/JPG output. Existing values, schema, settings transfer, persistence v8, renderer pipeline and workload dimensions remain unchanged.\n- Verification tier: Tier 3 — source pixels used by preview and still export; no renderer algorithm or workload-boundary change. Focused plan is `docs/image-refresh-plan.md`.\n- Performance intent: ordinary-product-work\n- Verification: Keep one bare `npm run verify:delivery` deferred under the user's standing `тяжелый проверки не запускай` instruction recorded in iterations 22–23. Use focused asset and real-browser diagnostics only; these do not create or upgrade a protected receipt.\n- Risks: Generated photographs depict fictional people. 8K export still upscales the fixed x2 source assets. Original card files and overview are preserved under `.toolcraft/asset-backups/2026-09-08-image-refresh/` for rollback.\n"
+  },
+  "title": "Iteration 24 — Five distinct regenerated editorial photographs",
+  "request": {
+    "text": "`перегенерируй все изображения в этом же стиле просто чтобы они выглядели по другому и были по факту другими и разными`",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Generate one independent new photograph per card through the built-in imagegen tool. Normalize generated 1122×1402 images to existing 896×1120 dimensions and preserve each original alpha mask so the 12px CSS corners stay exact. Rebuild the existing overview from new assets and the production testimonial helper. Keep the same URLs and existing direct verification ownership. Mark the changed reference composition as intentionally changed with the exact user request.",
+  "result": "Five new fictional subjects, activities and environments in the established warm, muted editorial style. Existing brand marks, lower shading, source dimensions and live testimonial layout remain coherent across the series.",
+  "checks": [
+    "Keep one bare `npm run verify:delivery` deferred under the user's standing `тяжелый проверки не запускай` instruction recorded in iterations 22–23. Use focused asset and real-browser diagnostics only; these do not create or upgrade a protected receipt."
+  ],
+  "risks": [
+    "Generated photographs depict fictional people. 8K export still upscales the fixed x2 source assets. Original card files and overview are preserved under `.toolcraft/asset-backups/2026-09-08-image-refresh/` for rollback.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

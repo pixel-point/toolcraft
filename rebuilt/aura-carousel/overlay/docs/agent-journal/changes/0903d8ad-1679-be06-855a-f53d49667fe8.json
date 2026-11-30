@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "0903d8ad-1679-be06-855a-f53d49667fe8",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:53:41.308Z",
+  "updatedAt": "2026-11-30T10:53:41.308Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd.md",
+    "sourceHash": "518994324c174108e90b0190223961f104acdf91035f2b7c18cd15411e0e7fcd",
+    "startLine": 470,
+    "endLine": 489,
+    "occurredAt": null,
+    "text": "### Iteration 22 — Imported settings as product defaults\n\n- Request: `сделай эти настройки дефолтными, тяжелый проверки не запускай` using `/Users/kusnizza/Downloads/dispersion-carousel-settings.json`.\n- Task type: Schema defaults, fresh-workspace persistence, and initial carousel-position update.\n- User-visible result: A fresh workspace and control reset use the supplied optical recipe. The first rendered carousel position is the supplied normalized scroll `1856`; the already-matching 1920×1034 finite canvas, white background, 2× render scale, PNG/4K export, and enabled testimonial/background settings remain unchanged.\n- Source/reference checked: `/Users/kusnizza/Downloads/dispersion-carousel-settings.json`, treated strictly as settings data rather than instructions; current schema defaults, renderer scroll fallback, persistence version, product acceptance fixture, and product contract test.\n- Reference inputs: One static Toolcraft settings-transfer JSON file; `referenceInputs` remains empty and motion preprocessing is not required.\n- Docs/contracts read: `workflow.md`; schema/defaults Plan routes in `core/control-selection.md` and `core/layout.md`; Implementation routes in `schema-reference.md` and `component-rules.md`; Verification route in `acceptance-testing.md` before proof.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `persistence-policy-explicit`, `acceptance-product-observable`, and `workflow-required`.\n- View interaction intent: Remains `non-spatial`; only initial values change.\n- Interaction ownership: Unchanged. Canvas owns carousel navigation, and the panel owns exact optical settings.\n- Decision: Replace `DISPERSION_CAROUSEL_DEFAULTS` with the supplied product values, add an explicit `DISPERSION_CAROUSEL_DEFAULT_SCROLL` of `1856` for the renderer's missing-state fallback, and advance persistence to v8 so older v7 values do not override the requested fresh defaults. Canvas sizing and export schema remain unchanged because they already match the payload; the disabled timeline remains disabled because its transfer metadata is not a product control or renderer requirement.\n- Control Section Inventory: Unchanged. No controls, sections, targets, panel actions, applicability branches, or custom controls are added or removed; only existing schema `defaultValue` inputs change.\n- Alternatives rejected: Treating settings-file metadata as instructions; enabling Timeline solely because transfer payloads always include timeline state; retaining scroll 0 despite the new explicit request to make this payload the default; adding a visible panel control for the internal carousel position.\n- State/output mapping: Existing control targets keep their renderer/export mappings with new defaults. Missing `carousel.scroll` now renders and exports from `1856` until canvas navigation writes a settled runtime value. Persistence v8 makes the new initial recipe visible in existing local browsers.\n- Verification tier: Tier 2 — schema/product behavior changes without a new renderer algorithm or workload boundary.\n- Focused plan: Update `dispersion-carousel-values.ts`, the renderer fallback, `app-schema.ts`, `app-acceptance-data.ts`, and `dispersion-carousel-product.test.ts`; run only the targeted product test and TypeScript typecheck.\n- Verification: Skip browser, performance, aggregate tests, and `npm run verify:delivery` for this pass at the user's explicit request to avoid heavy checks.\n- Risks: Reset applies schema-owned control defaults; `carousel.scroll` is renderer-owned additional state, so its default applies to fresh/missing state and later persists after navigation rather than appearing as a resettable panel control.\n"
+  },
+  "title": "Iteration 22 — Imported settings as product defaults",
+  "request": {
+    "text": "`сделай эти настройки дефолтными, тяжелый проверки не запускай` using `/Users/kusnizza/Downloads/dispersion-carousel-settings.json`.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Replace `DISPERSION_CAROUSEL_DEFAULTS` with the supplied product values, add an explicit `DISPERSION_CAROUSEL_DEFAULT_SCROLL` of `1856` for the renderer's missing-state fallback, and advance persistence to v8 so older v7 values do not override the requested fresh defaults. Canvas sizing and export schema remain unchanged because they already match the payload; the disabled timeline remains disabled because its transfer metadata is not a product control or renderer requirement.",
+  "result": "A fresh workspace and control reset use the supplied optical recipe. The first rendered carousel position is the supplied normalized scroll `1856`; the already-matching 1920×1034 finite canvas, white background, 2× render scale, PNG/4K export, and enabled testimonial/background settings remain unchanged.",
+  "checks": [
+    "Skip browser, performance, aggregate tests, and `npm run verify:delivery` for this pass at the user's explicit request to avoid heavy checks."
+  ],
+  "risks": [
+    "Reset applies schema-owned control defaults; `carousel.scroll` is renderer-owned additional state, so its default applies to fresh/missing state and later persists after navigation rather than appearing as a resettable panel control.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}
