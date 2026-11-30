@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "c8331a30-1b1f-cef8-2b6d-cb211dd59ad8",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:57:16.697Z",
+  "updatedAt": "2026-11-30T10:57:16.697Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6.md",
+    "sourceHash": "82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6",
+    "startLine": 13,
+    "endLine": 32,
+    "occurredAt": null,
+    "text": "### Release preparation 2026-09-09 — Lossless font consolidation and active media\n\n- Request: Prepare all current apps for release on docs-new; merge only after the user's later instruction.\n- Task type: Existing-product release preparation with focused packaging and browser checks.\n- User-visible result: Recraft Hero keeps the same typography and imagery with 1,109,592 fewer duplicate font bytes in its production package. Hidden sphere rows and inactive gallery modes no longer decode their retained image media until activated.\n- Source/reference checked: Current product CSS, both font directories, SHA-256 manifests, runtime media lifecycle, and fresh production output.\n- Reference inputs: Current local app and its existing assets; no new external visual reference.\n- Docs/contracts read: AGENTS.md, workflow.md, core/setup-export.md, core/media-upload.md, schema-reference.md, component-rules.md, acceptance-testing.md, performance.md, and core/performance.md.\n- Contract rules applied: Signed runtime remains immutable; product assets retain exact bytes; media ownership and settings are preserved; verification prose is not delivery authority.\n- View interaction intent: Preserve the existing canvas, gallery gestures and viewport controls.\n- Interaction ownership: Existing product settings and Toolcraft media lifecycle own the output.\n- Decision: Point the ten reference font declarations at their byte-identical abc-gravity files, then remove only those ten duplicate files. Filter presentation sync by active gallery mode and row count while retaining media in runtime state.\n- Alternatives rejected: Re-encoding, downsampling, deleting mobile assets, and replacing dataUrl defaults with unsupported URL defaults would change fidelity or initialization.\n- State/output mapping: CSS uses the same decoded font bytes. Gallery mode and sphere row count select which retained media assets enter HeroNativeMediaSync.\n- Files changed: src/section/reference/reference-styles.module.css and public/fonts/reference duplicates. Also hero-native-preview.tsx and the active-media product test.\n- Verification: SHA-256 comparisons prove all ten replacements identical; public-assets tests pass; a fresh /demos/hero/ production build passes; Chromium loads the production app with no HTTP or page errors. The active-media regression failed on inactive fetches before the fix and now passes; Rows renders sixteen canvases, Sphere becomes ready, and a real drag changes pan. Evidence is in the workspace parent output/release-preparation-2026-09-09.\n- Skipped checks: No image compression or measured frame-performance claim. Aggregate delivery remains pending unrelated inherited framework and acceptance repairs.\n- Risks: Existing protected framework/acceptance failures remain under release preparation; no deployment or completed aggregate delivery is claimed.\n\n"
+  },
+  "title": "Release preparation 2026-09-09 — Lossless font consolidation and active media",
+  "request": {
+    "text": "Prepare all current apps for release on docs-new; merge only after the user's later instruction.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Point the ten reference font declarations at their byte-identical abc-gravity files, then remove only those ten duplicate files. Filter presentation sync by active gallery mode and row count while retaining media in runtime state.",
+  "result": "Recraft Hero keeps the same typography and imagery with 1,109,592 fewer duplicate font bytes in its production package. Hidden sphere rows and inactive gallery modes no longer decode their retained image media until activated.",
+  "checks": [
+    "SHA-256 comparisons prove all ten replacements identical; public-assets tests pass; a fresh /demos/hero/ production build passes; Chromium loads the production app with no HTTP or page errors. The active-media regression failed on inactive fetches before the fix and now passes; Rows renders sixteen canvases, Sphere becomes ready, and a real drag changes pan. Evidence is in the workspace parent output/release-preparation-2026-09-09."
+  ],
+  "risks": [
+    "Existing protected framework/acceptance failures remain under release preparation; no deployment or completed aggregate delivery is claimed.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

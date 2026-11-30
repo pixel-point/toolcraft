@@ -1,0 +1,5 @@
+# Starter files the rebuilt Hero app deletes, one path per line, relative to the app root.
+#
+# None. The starter's neutral src/app/app-schema.test.ts is not deleted but replaced:
+# examples/hero ships its own product test at that path ("Recraft Hero schema"),
+# which the overlay carries, adapted to the latest toolkit.

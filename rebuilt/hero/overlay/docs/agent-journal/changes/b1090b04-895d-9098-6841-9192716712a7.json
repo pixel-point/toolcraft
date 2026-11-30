@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "b1090b04-895d-9098-6841-9192716712a7",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:57:16.699Z",
+  "updatedAt": "2026-11-30T10:57:16.699Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6.md",
+    "sourceHash": "82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6",
+    "startLine": 33,
+    "endLine": 52,
+    "occurredAt": null,
+    "text": "### Delivery 2026-09-08 — Lossless asset packaging\n\n- Request: Optimize the three largest apps without losing image quality.\n- Task type: Existing-product media packaging, diagnostic Tier 3; focused checks under the current verification lifecycle.\n- User-visible result: Production distribution decreases from 258,581,807 to 52,713,226 bytes, with the same decoded images and resolution.\n- Source/reference checked: Product and built-bundle image references, runtime default-media dataUrl contract, source/public assets, and prior size audit.\n- Reference inputs: Current local Hero and its original bundled imagery; no new visual or motion reference.\n- Docs/contracts read: AGENTS.md, workflow.md, core/setup-export.md, core/media-upload.md, schema-reference.md, component-rules.md, acceptance-testing.md, and performance.md. Brainstorming and writing-plans skills applied to the approved optimization scope.\n- Contract rules applied: runtime boundary, media default ownership, selected source fidelity, persistence policy, focused existing-product verification, and worklog requirements.\n- View interaction intent: Existing fixed-camera gallery drag and runtime viewport controls remain unchanged.\n- Interaction ownership: Existing Toolcraft schema, commands, history, and source gallery interaction remain unchanged.\n- Decision: Remove unrelated copied public website sections and unused card-stack resources after source/bundle reference checks and SHA-256 backup. Repack 39 JPEGs with jpegtran -copy all -optimize -progressive only after smaller-file and exact Chromium RGBA/dimension comparisons. Keep full-resolution inline default media, mobile, fallbacks, ticker, and fonts.\n- Alternatives rejected: Lossy encoding, downsampling, compact defaults, and replacing runtime dataUrl defaults with unsupported URL fields. Those would lose fidelity or break media initialization/reset/persistence.\n- State/output mapping: No production TypeScript, renderer, controls, defaults, or output mapping changed. Optimized JPEGs enter the same runtime media and rendering paths.\n- Files changed: Referenced JPEG bytes, unused public resource removals, scripts/public-assets.test.mjs, and this worklog.\n- Performance intent: Package-size reduction only; no frame-time or renderer performance claim.\n- Verification: Asset-scope test first failed on unrelated resources and then passed (2/2). Production build passed. Focused media/gallery/preview suites passed 114 tests. Desktop Sphere (36 images), Rows (16 rendered cards), drag, reset, reload, and mobile image decoding passed in Chromium with no page errors or failed HTTP resources. All 39 optimized JPEGs have identical browser-decoded RGBA hashes and dimensions. Evidence: output/app-size-optimization in the workspace parent.\n- Skipped checks: Full performance refresh and signed runtime regeneration are outside this existing-product packaging change.\n- Risks: The unchanged hero-website-defaults.test.ts still fails its pre-existing comparison with the website JSON snapshot; defaults, test, and snapshot have no diff from HEAD. Inline full-resolution defaults still make the JS bundle large. No deployment or protected whole-product certification is claimed.\n"
+  },
+  "title": "Delivery 2026-09-08 — Lossless asset packaging",
+  "request": {
+    "text": "Optimize the three largest apps without losing image quality.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Remove unrelated copied public website sections and unused card-stack resources after source/bundle reference checks and SHA-256 backup. Repack 39 JPEGs with jpegtran -copy all -optimize -progressive only after smaller-file and exact Chromium RGBA/dimension comparisons. Keep full-resolution inline default media, mobile, fallbacks, ticker, and fonts.",
+  "result": "Production distribution decreases from 258,581,807 to 52,713,226 bytes, with the same decoded images and resolution.",
+  "checks": [
+    "Asset-scope test first failed on unrelated resources and then passed (2/2). Production build passed. Focused media/gallery/preview suites passed 114 tests. Desktop Sphere (36 images), Rows (16 rendered cards), drag, reset, reload, and mobile image decoding passed in Chromium with no page errors or failed HTTP resources. All 39 optimized JPEGs have identical browser-decoded RGBA hashes and dimensions. Evidence: output/app-size-optimization in the workspace parent."
+  ],
+  "risks": [
+    "The unchanged hero-website-defaults.test.ts still fails its pre-existing comparison with the website JSON snapshot; defaults, test, and snapshot have no diff from HEAD. Inline full-resolution defaults still make the JS bundle large. No deployment or protected whole-product certification is claimed.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

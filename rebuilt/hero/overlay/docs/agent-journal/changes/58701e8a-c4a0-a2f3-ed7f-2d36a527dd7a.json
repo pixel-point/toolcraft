@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "58701e8a-c4a0-a2f3-ed7f-2d36a527dd7a",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:57:16.704Z",
+  "updatedAt": "2026-11-30T10:57:16.704Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6.md",
+    "sourceHash": "82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6",
+    "startLine": 133,
+    "endLine": 148,
+    "occurredAt": null,
+    "text": "### 2026-09-08 — Recraft header in native Hero\n\n- Request: Insert the Recraft header and remove the bottom gap caused by its omission.\n- Task type: Later focused reference-assembly/visual-mismatch change, not a renderer or runtime change.\n- Reference inputs: User screenshot `codex-clipboard-69452f2d-4c46-4d45-8d6b-c4af2b945363.png`; original website `src/components/header/index.tsx`, `header-actions-client.tsx`, `header-sign-in-button.tsx`, `src/configs/website-config.ts` and `public/logo-mark.svg`.\n- Source finding: Native browser has a 1080 px canvas and a 1016 px Hero, with a measured 64 px bottom gap and no header. Source Hero intentionally uses `100svh - 4rem`; source header is 64 px tall.\n- Design: Mount the original guest header before Hero within the same canvas-scoped ReferenceSurface. Preserve original logo, resource URLs, guest action labels, 64 px height, 1400 px content max-width, gutters and responsive visibility. Keep Hero height, ticker, effects, motion and sizing clamps unchanged. Navigation remains website product output, not additional Toolcraft editor controls. Standalone preview does not acquire a website authentication session; guest links lead to Recraft's website.\n- Alternatives rejected: Stretching Hero to cover the gap, covering the gap with a background, adding an iframe, or modifying the Toolcraft shell.\n- Implementation plan: Add a product-owned header and scoped CSS module plus exact source logo; mount it before Hero; extend native composition and browser geometry checks. No changes to source website, sibling apps or protected Toolcraft runtime.\n- Docs/contracts read: AGENTS, workflow, reference-study, runtime-boundary, assembly-workflow, decision-contract, schema-reference, component-rules, renderer-technique, acceptance-testing and performance. Applied `reference-clone-source-of-truth`, `canvas-surface-preserved` and `workflow-required`. Brainstorming/writing-plans approval rituals use the signed local fallback: explicit port request authorizes this bounded implementation; the folder has no Git repository.\n- Verification: Later focused checks only: native composition test must fail without the header; browser measures header top/height, logo, responsive links and exact Hero bottom at the canvas edge; TypeScript plus existing native drag/reload/Reset checks. No aggregate delivery or measured performance run.\n- Verification results: The composition regression failed on the missing header before implementation, then passed; `npm run typecheck` passed. Existing `scripts/check-hero-native-browser.mjs` passed with unchanged heading geometry, Sphere/Rows, drag, Apply/reload persistence, mobile canvas sizing and Reset. Direct browser checks through real Canvas width input passed at 390, 644, 767, 768, 1024, 1280 and 1920px, all at 1080px height: header 64px, logo 40×40, bottom gap 0px, resources/Sign in toggle exactly at 768px, Studio action fits every width, and no page errors. Evidence: `.toolcraft/browser-artifacts/hero-header-layout.json` and visually reviewed `hero-with-header.png`.\n- Protected feature-runner limitation: `npm run test:feature -- hero.reference-header` stopped during test loading on the inherited Node resolution error `Cannot find package '@/section'` from `src/app/hero-default-media.ts`, before executing the registered browser case. The same native UI behavior was checked directly with `.toolcraft/browser-artifacts/check-header-layout.mjs`; this is diagnostic proof, not a protected receipt. No runner, alias configuration or framework code was changed to bypass that failure.\n- React review: Header is a separate stateless component with stable module-level links, semantic navigation, explicit logo dimensions/alt text and keyboard focus styles. No subscriptions, timers, authentication SDK or renderer changes were added.\n- Risks: Existing signed-manifest/iframe-era acceptance limitations remain; no new framework edits. Original short/tall viewport height clamps are preserved rather than redesigning the website.\n"
+  },
+  "title": "2026-09-08 — Recraft header in native Hero",
+  "request": {
+    "text": "Insert the Recraft header and remove the bottom gap caused by its omission.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [
+    "Later focused checks only: native composition test must fail without the header; browser measures header top/height, logo, responsive links and exact Hero bottom at the canvas edge; TypeScript plus existing native drag/reload/Reset checks. No aggregate delivery or measured performance run."
+  ],
+  "risks": [
+    "Existing signed-manifest/iframe-era acceptance limitations remain; no new framework edits. Original short/tall viewport height clamps are preserved rather than redesigning the website.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

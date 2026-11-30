@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "importedAt": "2026-11-30T10:57:16.708Z",
+  "sourceHash": "82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6",
+  "archive": "docs/agent-journal/archive/82beebc4c8f6534e97986fd3f0bb87544c151eb1a3cc061e2b2403eddcb884c6.md",
+  "chronology": "unknown; source order is preserved, not inferred as time order",
+  "changes": [
+    {
+      "changeId": "c8331a30-1b1f-cef8-2b6d-cb211dd59ad8",
+      "title": "Release preparation 2026-09-09 — Lossless font consolidation and active media",
+      "startLine": 13,
+      "endLine": 32
+    },
+    {
+      "changeId": "b1090b04-895d-9098-6841-9192716712a7",
+      "title": "Delivery 2026-09-08 — Lossless asset packaging",
+      "startLine": 33,
+      "endLine": 52
+    },
+    {
+      "changeId": "3b986567-fd2d-12dc-131d-1d8413469267",
+      "title": "Delivery 2026-09-08 — Independent native Hero section",
+      "startLine": 53,
+      "endLine": 72
+    },
+    {
+      "changeId": "6da71190-4f9c-c703-eedd-1c3d78964470",
+      "title": "Template release repair — 2026-09-09",
+      "startLine": 73,
+      "endLine": 82
+    },
+    {
+      "changeId": "58701e8a-c4a0-a2f3-ed7f-2d36a527dd7a",
+      "title": "2026-09-08 — Recraft header in native Hero",
+      "startLine": 133,
+      "endLine": 148
+    },
+    {
+      "changeId": "e41230ef-a85b-d329-a249-a1ca93c73082",
+      "title": "2026-09-08 — Binary hydration regression correction",
+      "startLine": 149,
+      "endLine": 166
+    }
+  ]
+}
