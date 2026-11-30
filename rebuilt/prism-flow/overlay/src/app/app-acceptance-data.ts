@@ -721,7 +721,7 @@ const productAcceptance: readonly ToolcraftComponentAcceptance[] = [
     componentType: "switch",
     evidence: "exported-bytes",
     expectedObservable:
-      "Background off hides bounded preview color, restores finite mode, and exports transparent PNG outside the dispersion field.",
+      "Background off removes the runtime background fill from finite and Infinity preview and exports transparent PNG outside the dispersion field.",
     id: dispersionTargets.includeBackground,
     target: dispersionTargets.includeBackground,
     userAction: "Toggle Background and export image output.",

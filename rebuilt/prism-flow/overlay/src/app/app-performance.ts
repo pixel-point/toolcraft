@@ -82,15 +82,6 @@ const basePerformance = {
     layers: [
       {
         content: ["composite", "shader"],
-        exportMode: "composited" as const,
-        id: "dispersion-background",
-        kind: "background" as const,
-        primitiveCount: "low" as const,
-        renderer: "webgl" as const,
-        uiSelector: '[data-dispersion-canvas="true"]',
-      },
-      {
-        content: ["composite", "shader"],
         exportMode: "included" as const,
         id: "paper-lens-distortion",
         intentionalRasterizationReason:

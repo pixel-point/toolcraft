@@ -465,7 +465,7 @@ export const dispersionControlSections: readonly ToolcraftControlSectionSchema[]
         target: dispersionTargets.includeBackground,
         type: "switch",
         ...responsive(
-          "Changes one background fill and Infinity dependency without changing field geometry.",
+          "Changes one runtime-owned background fill without changing field geometry.",
         ),
       },
       background: {
