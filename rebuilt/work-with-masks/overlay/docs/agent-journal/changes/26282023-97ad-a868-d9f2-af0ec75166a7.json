@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "changeId": "26282023-97ad-a868-d9f2-af0ec75166a7",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.815Z",
+  "updatedAt": "2026-11-30T10:58:29.815Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 286,
+    "endLine": 297,
+    "occurredAt": null,
+    "text": "### Decision Trail\n\n- Request: «сделай под шапкой полосу тонкую как при скролле появляется».\n- Task type/result: Later focused CSS presentation change in the native Toolcraft hero. The existing thin lower shadow is visible immediately, using the same 1px offset, 2px blur and 8% black as the former scroll-only treatment.\n- Source/contracts: Existing sticky-header component and its CSS module; local workflow and unchanged visual-technique route documents already read in this conversation. Toolcraft brainstorming and writing-plans skills; plan `docs/plans/2026-09-09-header-divider.md`.\n- Decision/state mapping: Move the outer shadow to the local header class; keep the scroll state responsible for the existing translucent backdrop and inset highlight. Remove the old outer shadow from the pseudo-element so scrolling does not double the line. No border-induced height change.\n- Preserved: Current scene settings, wave renderer, camera/view interaction, canvas/panel interaction ownership, controls, timeline, layers, export and persistence. No new control or renderer workload.\n- Alternatives rejected: Making the whole scrolled backdrop permanent, inventing a heavier border, changing header height or editing the Percents website.\n- Focused verification: Existing native-preview tests passed (three tests); embedded browser visual inspection confirms the line appears beneath the header before scrolling. CSS review confirms a single outer shadow independent of scroll state. No new UI state or scene settings were applied during verification.\n- Skipped: Build, aggregate functional checks and performance measurement, per the narrow change and the user's preference for minimal checks. No new tests mirroring CSS declarations.\n- Risks: No new known issue for this divider; existing renderer zoom diagnosis remains outside scope.\n"
+  },
+  "title": "Decision Trail",
+  "request": {
+    "text": "«сделай под шапкой полосу тонкую как при скролле появляется».",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [],
+  "risks": [
+    "No new known issue for this divider; existing renderer zoom diagnosis remains outside scope.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

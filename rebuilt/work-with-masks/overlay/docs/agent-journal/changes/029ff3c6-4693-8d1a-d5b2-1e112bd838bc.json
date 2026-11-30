@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "029ff3c6-4693-8d1a-d5b2-1e112bd838bc",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.812Z",
+  "updatedAt": "2026-11-30T10:58:29.812Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 252,
+    "endLine": 267,
+    "occurredAt": null,
+    "text": "### Decision Trail\n\n- Request: «ври здесь при зуме все также тормозит и волна уезжает» at `http://127.0.0.1:3005/`.\n- Task type: Localized zoom performance and visual-correctness complaint following an insufficient previous fix. No production edits in this diagnostic step.\n- Source/reference checked: The live embedded app, HeroCanvas/HeroRenderer, Three postprocessing allocation, runtime wheel/pinch subscriptions, and a separate headless diagnostic using the real default 2826×1080 wave with 310 ribs and DPR 2. Diagnostic source is `.toolcraft/browser-artifacts/diagnose-wave-zoom.mjs`.\n- Reference inputs: None added.\n- Docs/contracts read: Active local AGENTS, systematic-debugging and writing-plans skills, workflow, decision-contract, runtime-boundary, core/performance. No implementation-phase edits or broad verification were started.\n- Diagnosis: At zoom 40/50/60/70%, requested and actual drawing buffers agree: 4522×1728, 5652×2160, 6782×2592, 7913×3024. At 80%, canvas attributes request 9043×3456 but the actual WebGL buffer is 8192×3456; at 90%, 10174×3888 is requested but the actual buffer is 8192×3888. This browser reports an 8192 texture/viewport limit and emits 42 GPU allocation/framebuffer errors in the bounded zoom sequence. The previous test checked canvas attributes only, used a 320×180 paused fixture, and therefore did not catch actual GPU-buffer truncation. These diagnostic numbers describe headless Chromium, not a claimed device-limit measurement of the embedded browser.\n- Decision pending: The user was asked whether the preview must retain editable live 3D or may use a prerecorded video loop. The former needs a bounded rendering architecture retaining visible pixel density; the latter removes live 3D recalculation but changes control semantics and therefore requires a user choice. No silent quality cap, asset substitution or control removal was applied.\n- View interaction intent / interaction ownership: Existing camera, viewport and panel ownership remain unchanged pending that choice.\n- State/output mapping: Current zoom multiplies the entire offscreen wave frame by DPR and render scale, reallocating all full-size postprocessing targets. CSS still scales the scene as a unit, while actual GPU truncation can crop/distort its content.\n- Alternatives rejected: Claiming the previous small fixture established large-wave correctness; treating canvas.width as actual WebGL buffer evidence; silently reducing selected quality; replacing editable 3D with video without confirmation.\n- Performance intent: The complaint is localized to zoom. No measured iteration or canonical path authority has been executed while the implementation choice is pending; no full audit is authorized.\n- Verification: Diagnosis only, no new product-success claim. The separate diagnostic browser was closed; the embedded preview remains available at port 3005. No full test/build/performance suite was run.\n- Risks: The reported behavior remains unresolved. Exact embedded-device limits may differ from the reproduced headless failure. A fixed-resolution video cannot retain the wave's live 3D editing behavior.\n"
+  },
+  "title": "Decision Trail",
+  "request": {
+    "text": "«ври здесь при зуме все также тормозит и волна уезжает» at `http://127.0.0.1:3005/`.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [
+    "Diagnosis only, no new product-success claim. The separate diagnostic browser was closed; the embedded preview remains available at port 3005. No full test/build/performance suite was run."
+  ],
+  "risks": [
+    "The reported behavior remains unresolved. Exact embedded-device limits may differ from the reproduced headless failure. A fixed-resolution video cannot retain the wave's live 3D editing behavior.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

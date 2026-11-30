@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "changeId": "debbc44d-b2cd-14fb-39ad-98fabfb915d7",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.810Z",
+  "updatedAt": "2026-11-30T10:58:29.810Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 210,
+    "endLine": 226,
+    "occurredAt": null,
+    "text": "### Decision Trail\n\n- Request: «логотипы сделай реальных брендов и цветные как были примерно».\n- Task type: Later focused default-media replacement in the existing native hero.\n- User-visible result: The 24 real reference brands return with their original SVG geometry/colors and previous ordering. Looplane, all rewritten copy, the replacement video, grid dimensions and rotation remain unchanged.\n- Source/reference checked: Previous hero-section source in `/Users/kusnizza/Projects/percents-next`; all 24 original SVGs and their SHA-256 records in `/Users/kusnizza/.Trash/percent-hero-content.2fOJAz`. No new external source or motion reference.\n- Docs/contracts read: Local brainstorming, writing-plans and browser skills; workflow; media route Plan (setup-export, media-upload), Implementation (schema-reference, component-rules), Verification (acceptance-testing, performance).\n- Contract rules applied: Existing native product scene and immutable host/runtime boundaries preserved; later-edit focused verification only.\n- View interaction intent and interaction ownership: Unchanged camera, mask manipulation and panel ownership; logos remain ordinary native hero content, not new editor controls.\n- Decision: Restore the exact local brand assets rather than redraw or recolor logos. Real-brand names map to original local paths and the existing 245×80 cell model; retained logo-grid code owns responsive slots and rotation.\n- Alternatives rejected: More fictional logos, approximations of trademarks, grayscale conversion, remote asset/CDN dependencies, changes to the header identity or other content.\n- Renderer/timeline/layers/controls/export/persistence: No changes. No new state targets, schema sections, media upload controls, export actions or renderer paths.\n- Asset scope: Exactly 27 shipped files remain: 24 reference logos, one shopping MP4 and two fonts. The unused concept-logo directory and prior manifest were moved recoverably to `/Users/kusnizza/.Trash/percent-hero-concept-logos.QxjsHz`. Original source projects and original backup remain untouched.\n- Performance intent: No measured performance authority; preserve the existing rendering quality and animation lifecycle.\n- Verification tier: Tier 3, later focused media replacement. Three content/asset unit tests and the build passed. Embedded visual inspection confirms the colored real brands in the retained grid. `TOOLCRAFT_BROWSER_SERVER_MODE=preview pnpm test:feature -- hero.native-section` passed its one case with protected evidence, restored logo paths, no image color filter and local image loading. No control, reload, export, full-suite or performance checks.\n- Risks: Marks are demo/reference content and do not establish a real partnership or endorsement. No claim of full framework or performance certification.\n"
+  },
+  "title": "Decision Trail",
+  "request": {
+    "text": "«логотипы сделай реальных брендов и цветные как были примерно».",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Restore the exact local brand assets rather than redraw or recolor logos. Real-brand names map to original local paths and the existing 245×80 cell model; retained logo-grid code owns responsive slots and rotation.",
+  "result": "The 24 real reference brands return with their original SVG geometry/colors and previous ordering. Looplane, all rewritten copy, the replacement video, grid dimensions and rotation remain unchanged.",
+  "checks": [],
+  "risks": [
+    "Marks are demo/reference content and do not establish a real partnership or endorsement. No claim of full framework or performance certification.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

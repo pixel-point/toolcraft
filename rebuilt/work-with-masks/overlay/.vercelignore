@@ -1,0 +1,9 @@
+node_modules
+dist
+.toolcraft
+.agents
+.env*
+test-results
+playwright-report
+coverage
+*.log

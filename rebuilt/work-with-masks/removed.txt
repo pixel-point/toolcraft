@@ -1,0 +1,2 @@
+# Starter files the rebuilt app deletes, one path per line (relative to the app root).
+# None so far: the starter's neutral src/app/app-schema.test.ts is replaced by the product's own test of the same name in overlay/.

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "changeId": "f594448c-1b70-d694-770c-1673eddb8c88",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.820Z",
+  "updatedAt": "2026-11-30T10:58:29.820Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 390,
+    "endLine": 405,
+    "occurredAt": null,
+    "text": "### Decision Trail\n\n- Request: «сделай эти настрйоки дефолотными без лишних проверок», with `/Users/kusnizza/Downloads/hero-settings.json`.\n- Task type: Later focused defaults update in the native hero project serving port 3005.\n- User-visible result: The first mask defaults to 100% opacity and 1.8 stretch; new timelines default to 8 seconds. All other supplied control values and canvas dimensions already match. The live editable wave and existing foreground remain unchanged.\n- Source/reference checked: Supplied settings retained as `reference/settings/hero-settings-2026-09-09.json`; earlier reference retained. No new motion reference inputs.\n- Docs/contracts read: writing-plans skill; workflow; control-selection, layout, timeline-animation, core/performance, schema-reference, component-rules, decision-contract and acceptance-testing. Plan: `docs/plans/2026-09-09-settings-defaults.md`.\n- Contract rules applied: runtime-shell-required, controls-product-coverage, timeline-mode-choice, timeline-enabled-behavior, persistence-policy-explicit, workflow-required.\n- Decision: Change canonical product defaults only; preserve legacy motion fields absent from the supplied file and keep duration metadata aligned. Writing-plans confined this batch to the three differing defaults and directly related regression assertions.\n- View interaction intent / interaction ownership: Existing editable wave, camera, mask and panel ownership remain unchanged. No renderer, viewport, schema target, control layout, layer policy or export behavior change.\n- State/output mapping: Fresh control state and Controls Reset resolve all 76 supplied values through the existing runtime normalization. The first mask uses the new opacity/stretch; fresh playback maps the same forward Flow to an 8-second cycle. Existing workspace persistence still wins on restore.\n- Alternatives rejected: Importing settings on mount, writing browser storage, resetting the user's current scene, replacing the live wave, or patching the signed runtime. Captured cursor time and play/pause status are session state; the timeline schema exposes only duration as an initial transport setting, so those captured session fields were not promoted to defaults.\n- Performance intent: No new performance iteration or measurement; no renderer lifecycle or workload envelope changes.\n- Verification tier: Tier 2, later focused. One filtered Vitest invocation passed four exact defaults/reset/timeline assertions. The defaults test covers all supplied values and the new duration. No full suite, build, browser/GPU, reload, aggregate delivery or performance checks, following the user's explicit minimal-check request. No browser certification claimed.\n- Risks: Existing saved sessions keep their own settings; this edit intentionally does not overwrite them. Runtime-owned initial playback remains unchanged.\n"
+  },
+  "title": "Decision Trail",
+  "request": {
+    "text": "«сделай эти настрйоки дефолотными без лишних проверок», with `/Users/kusnizza/Downloads/hero-settings.json`.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Change canonical product defaults only; preserve legacy motion fields absent from the supplied file and keep duration metadata aligned. Writing-plans confined this batch to the three differing defaults and directly related regression assertions.",
+  "result": "The first mask defaults to 100% opacity and 1.8 stretch; new timelines default to 8 seconds. All other supplied control values and canvas dimensions already match. The live editable wave and existing foreground remain unchanged.",
+  "checks": [],
+  "risks": [
+    "Existing saved sessions keep their own settings; this edit intentionally does not overwrite them. Runtime-owned initial playback remains unchanged.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

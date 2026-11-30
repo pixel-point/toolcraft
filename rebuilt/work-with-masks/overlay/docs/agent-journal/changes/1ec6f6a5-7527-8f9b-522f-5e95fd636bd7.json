@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "1ec6f6a5-7527-8f9b-522f-5e95fd636bd7",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.804Z",
+  "updatedAt": "2026-11-30T10:58:29.804Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 46,
+    "endLine": 63,
+    "occurredAt": null,
+    "text": "### Iteration 1 — Percents hero typography and spacing editor\n\n- Request: \"сделай возможность изменять здесь кегль стандартным компонентом тулкрафта. расстояние между 1 и 2 строками.менять расстояния что указаны на скриншоте во второй картинке. менять положение по вертикали правого блока. менять настрйоки шрифта правого блока по отдельности и расстояние между ними а также двигать правый блок по вертикали\"\n- Task type: Generated-product schema, live iframe renderer bridge, typography, layout, persistence, and browser acceptance.\n- User-visible result: Toolcraft exposes separate standard Font pickers for the two-line heading, right lead, and right body, plus live sliders for the top inset, copy-to-logos gap, logos-to-media gap, right-block vertical offset, and right paragraph gap. Every edit updates the iframe immediately.\n- Source/reference checked: The shared Percents `Header`, `HeroSection`, `HeroVideoReveal`, and `PauseableVideo`; the generated Toolcraft runtime and standard `fontPicker`/`slider` components; the existing Recraft iframe pattern; and the three supplied screenshots marking the requested text and spacing regions.\n- Reference inputs: `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-27bcfd92-d103-45b0-bc59-d008854f5c77.png`, `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-bde4b889-9b96-43ad-b548-ab1dc3703710.png`, and `/var/folders/59/s44c8y816ss64d4trvkqybsm0000gn/T/codex-clipboard-d1a87755-afac-4087-b956-515c41f27c0b.png`.\n- Docs/contracts read: `workflow.md`, `core/control-selection.md`, `core/layout.md`, `core/runtime-boundary.md`, `core/performance.md`, `assembly-workflow.md`, `schema-reference.md`, `component-rules.md`, `decision-contract.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`.\n- Contract rules applied: `controls-product-coverage`, `controls-section-inventory-required`, `controls-component-layout-invariants`, `interaction-surface-ownership`, `canvas-surface-preserved`, `acceptance-product-observable`, `persistence-policy-explicit`, and `workflow-required`.\n- View interaction intent: The hero is a non-spatial two-dimensional website layout with no camera or orientation target.\n- Interaction ownership: The controls panel owns all eight global precise-value edits. The iframe canvas is preview-only and does not duplicate these operations with direct manipulation.\n- Decision: Use three built-in `fontPicker` controls so family, weight, size, letter spacing, line height, case, color, and opacity stay cohesive; use five continuous built-in sliders for spatial values; serialize canonical values into a versioned origin-checked local `postMessage`; and keep one fixed 2400×1200 canvas so unused canvas-mode controls cannot remount or blank the iframe.\n- Alternatives rejected: Custom typography rows, separate size/weight/color controls, DOM cloning inside Toolcraft, direct source writes, an Apply action, artifact export, modifying signed Toolcraft host configuration, duplicating production hero markup, and retaining a user-unneeded Infinity mode that could remount the iframe.\n- State/output mapping: Toolcraft values serialize into `percents.hero-preview.settings/v1`; the Next.js bridge validates and clamps the payload, installs requested Google fonts, and maps it to desktop-only CSS custom properties consumed by the shared hero. Toolcraft local storage remains canonical for editor state; no value writes application source. The preview route freezes only its media playback so visual acceptance remains deterministic; the website route retains normal video behavior.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The live preview requires the Percents Next.js development server on port 3000. Controls intentionally affect the desktop `xl` presentation only, and the canvas is intentionally locked to the supplied 2400×1200 desktop working frame.\n"
+  },
+  "title": "Iteration 1 — Percents hero typography and spacing editor",
+  "request": {
+    "text": "\"сделай возможность изменять здесь кегль стандартным компонентом тулкрафта. расстояние между 1 и 2 строками.менять расстояния что указаны на скриншоте во второй картинке. менять положение по вертикали правого блока. менять настрйоки шрифта правого блока по отдельности и расстояние между ними а также двигать правый блок по вертикали\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Use three built-in `fontPicker` controls so family, weight, size, letter spacing, line height, case, color, and opacity stay cohesive; use five continuous built-in sliders for spatial values; serialize canonical values into a versioned origin-checked local `postMessage`; and keep one fixed 2400×1200 canvas so unused canvas-mode controls cannot remount or blank the iframe.",
+  "result": "Toolcraft exposes separate standard Font pickers for the two-line heading, right lead, and right body, plus live sliders for the top inset, copy-to-logos gap, logos-to-media gap, right-block vertical offset, and right paragraph gap. Every edit updates the iframe immediately.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The live preview requires the Percents Next.js development server on port 3000. Controls intentionally affect the desktop `xl` presentation only, and the canvas is intentionally locked to the supplied 2400×1200 desktop working frame.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

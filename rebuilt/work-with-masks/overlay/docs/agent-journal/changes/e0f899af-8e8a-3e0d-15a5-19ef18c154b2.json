@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "e0f899af-8e8a-3e0d-15a5-19ef18c154b2",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.807Z",
+  "updatedAt": "2026-11-30T10:58:29.807Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 82,
+    "endLine": 101,
+    "occurredAt": null,
+    "text": "### Iteration 3 — Approved hero settings as defaults\n\n- Request: \"сделай эти настройки дефолтными сильные проверки не запускай\"\n- Task type: Focused default-value update in the restored iframe-plus-generator app.\n- User-visible result: New workspaces and Reset controls use the supplied hero typography, spacing, wave placement, lighting, shape, motion, and three-mask composition.\n- Source/reference checked: `/Users/kusnizza/Downloads/hero-settings.json`, exported 2026-09-08; restored app snapshot `2f406f1`.\n- Reference inputs: Settings JSON only; no motion reference.\n- Docs/contracts read: `workflow.md`, `core/control-selection.md`, `core/layout.md`, `schema-reference.md`, `component-rules.md`, `acceptance-testing.md`; existing Setup and performance contracts reused.\n- Contract rules applied: `controls-product-coverage`, `persistence-policy-explicit`, `workflow-required`.\n- View interaction intent: Existing restored camera interaction is outside this defaults-only change.\n- Interaction ownership: Existing panel controls and canvas mask operations retain their current owners.\n- Decision: Update the existing canonical wave defaults, hero preview defaults, and normalized wave-placement defaults. Match the workload declaration to the new default width. Canvas size, render scale, and timeline duration already match the file. The saved playback cursor and play/pause state are session state, not design defaults.\n- Alternatives rejected: Importing settings on every mount, changing persistence keys, overwriting stored user sessions, or editing the website/runtime to seed defaults.\n- State/output mapping: Schema defaultValue → runtime initial/reset values → existing hero iframe message and wave renderer. Normalized placement is converted once into CSS pixels, including its fallback path.\n- Performance intent: ordinary-product-work\n- Plan: Preserve the supplied JSON as a reference; update `wave-default-values.ts`, `hero-preview-controls.ts`, `wave-placement.ts`, and the workload default; align existing focused tests; verify resolved initial/reset values against the JSON and inspect the live preview.\n- Verification tier: Tier 2 — focused default values. Run only the affected defaults/placement/serializer tests and a brief browser check. Skip full tests, build, typecheck, delivery, performance, and broad browser suites by explicit user request.\n- Verification: `pnpm exec vitest run src/app/domain/wave-default-values.test.ts src/app/domain/wave-placement.test.ts src/app/hero-preview-controls.test.ts src/app/hero-preview-settings.test.ts src/app/app-schema.test.ts src/app/domain/hero-params.test.ts` passed all 35 product tests in six files (2.73 seconds). Initial state and Reset controls match all 85 approved values after canonical runtime import normalization. A brief embedded-browser check on the separate `http://localhost:3005/` origin confirmed the rendered wave plus website iframe, white background, spacing 220/180/52, width 2826, and the three mask defaults without replacing the user's saved `127.0.0.1` workspace. No full tests, build, typecheck, delivery, performance, or broad browser suites were run.\n- Risks: Existing persisted sessions override defaults until Reset controls. The restored preview still requires the website server on port 3000.\n"
+  },
+  "title": "Iteration 3 — Approved hero settings as defaults",
+  "request": {
+    "text": "\"сделай эти настройки дефолтными сильные проверки не запускай\"",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Update the existing canonical wave defaults, hero preview defaults, and normalized wave-placement defaults. Match the workload declaration to the new default width. Canvas size, render scale, and timeline duration already match the file. The saved playback cursor and play/pause state are session state, not design defaults.",
+  "result": "New workspaces and Reset controls use the supplied hero typography, spacing, wave placement, lighting, shape, motion, and three-mask composition.",
+  "checks": [
+    "`pnpm exec vitest run src/app/domain/wave-default-values.test.ts src/app/domain/wave-placement.test.ts src/app/hero-preview-controls.test.ts src/app/hero-preview-settings.test.ts src/app/app-schema.test.ts src/app/domain/hero-params.test.ts` passed all 35 product tests in six files (2.73 seconds). Initial state and Reset controls match all 85 approved values after canonical runtime import normalization. A brief embedded-browser check on the separate `http://localhost:3005/` origin confirmed the rendered wave plus website iframe, white background, spacing 220/180/52, width 2826, and the three mask defaults without replacing the user's saved `127.0.0.1` workspace. No full tests, build, typecheck, delivery, performance, or broad browser suites were run."
+  ],
+  "risks": [
+    "Existing persisted sessions override defaults until Reset controls. The restored preview still requires the website server on port 3000.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

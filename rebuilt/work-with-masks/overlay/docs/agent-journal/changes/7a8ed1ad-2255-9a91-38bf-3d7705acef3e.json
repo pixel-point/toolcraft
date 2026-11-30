@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changeId": "7a8ed1ad-2255-9a91-38bf-3d7705acef3e",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.816Z",
+  "updatedAt": "2026-11-30T10:58:29.816Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 300,
+    "endLine": 309,
+    "occurredAt": null,
+    "text": "### Decision Trail\n\n- Request: «разберись что тут за полоска», with the supplied crop pointing to the horizontal line beside the video's top edge.\n- Task type: Focused read-only visual diagnosis, using the Toolcraft systematic-debugging skill. No product edit or scene/settings change.\n- Sources/evidence: Supplied original 3196×386 PNG, live embedded browser DOM/computed styles and a focused screenshot, HeroVideoReveal source and CSS. The PNG has one darker row at y=249 on both sides of the visible video; adjacent rows are white or nearly white. For example x=200 is (242,240,240) on that row and (255,255,255) above/below; x=3100 is (234,232,233) on the row and white above/below. The varying line colors match a media seam rather than a uniform styled divider.\n- Diagnosis: The actual video spans the full 2400px product width. Opaque white side masks conceal its outer portions and create rounded corners. Their vertical extent begins exactly at the video edge (`inset-block: 0`), so independently composited/antialiased edges can leak a one-device-pixel row of the underlying video at fractional scene scaling/placement. This is consistent with the observed one-row seam and live source geometry.\n- Exclusions: Media container, video and masks have zero border and no box shadow. The wave canvas continues below this y-coordinate. The header's separate shadow is at the top of the page, not at the video's top.\n- Follow-up: A minimal correction would overlap the opaque video masks slightly beyond the top/bottom edges so compositing cannot expose the media row; retain their horizontal reveal and corner geometry. No implementation was requested or applied in this diagnostic turn.\n- Verification scope: Read-only browser inspection and original PNG pixel analysis; no tests, build, performance measurements or renderer/settings changes. Existing camera, interaction ownership, timeline, layers and export policy are unchanged.\n"
+  },
+  "title": "Decision Trail",
+  "request": {
+    "text": "«разберись что тут за полоска», with the supplied crop pointing to the horizontal line beside the video's top edge.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

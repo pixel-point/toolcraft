@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "64fe40c2-a381-55b7-86e6-1e306b433acf",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:58:29.805Z",
+  "updatedAt": "2026-11-30T10:58:29.805Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef.md",
+    "sourceHash": "46ad32690b7192b2fadde146cb530abff41f8103e3986a4cb4303a70417237ef",
+    "startLine": 64,
+    "endLine": 81,
+    "occurredAt": null,
+    "text": "### Iteration 2 — Exact Percent Hero wave transfer\n\n- Request: \"найди проект percent-hero... полностью один в один перенести в текущий проект тулкрафта... волнообразный фон кладется на фон хиро секции\"; \"только а тулкрафт\"; \"сохраняем и добавляем\"; \"только параметры волны переносим\"; \"между фоном и всей остальной композицией встает волна как фоновый рисунок\"; \"экспорт делать не надо\".\n- Task type: Reference-runtime clone, retained WebGL renderer transfer, three-layer preview composition, playback timeline, editable masks, presets, schema merge, and performance declaration.\n- User-visible result: The existing Toolcraft hero preview remains intact. A separately sized and positioned 1920×1080 wave renders between its original white base and the complete foreground iframe. All reference wave controls, presets, circle masks, mask handles, and 40-second playback controls remain available.\n- Source/reference checked: The complete runnable `/Users/kusnizza/Projects/percent-hero` Toolcraft application, including its schema, domain modules, Three.js renderer, pipeline, tests, browser scenarios, performance declaration, and worklog; the existing Percents hero Toolcraft app and iframe bridge; and the supplied settings JSON.\n- Reference inputs: `/Users/kusnizza/Projects/percent-hero` and `/Users/kusnizza/Downloads/percent-hero-settings (4).json`. Only the JSON `values` record was used; top-level canvas and timeline state were deliberately excluded.\n- Docs/contracts read: `workflow.md`, `core/reference-study.md`, `core/runtime-boundary.md`, `assembly-workflow.md`, `core/control-selection.md`, `core/layout.md`, `core/performance.md`, `core/timeline-animation.md`, `core/setup-export.md`, `schema-reference.md`, `decision-contract.md`, `component-rules.md`, `renderer-technique.md`, `performance.md`, and `acceptance-testing.md`.\n- Contract rules applied: `reference-runtime-clone`, `controls-product-coverage`, `controls-section-inventory-required`, `controls-component-layout-invariants`, `interaction-surface-ownership`, `canvas-surface-preserved`, `reference-timeline-coverage`, `acceptance-product-observable`, `persistence-policy-explicit`, `renderer-technique-required`, and `workflow-required`.\n- View interaction intent: The transferred wave keeps the inspected reference's authored fixed camera. Camera position, height, yaw, pitch, roll, and FOV remain explicit panel values; no orbit gesture or orientation gizmo is introduced.\n- Interaction ownership: The existing eight exact hero property edits remain panel-owned. Wave width and height are exact panel sliders, wave position is the built-in Toolcraft vector pad, and the transferred circle-mask move/resize/rotate gestures remain canvas-owned.\n- Decision: Preserve the source renderer and domain behavior, merge its control sections after the existing hero controls, initialize all 74 retained wave values from the supplied JSON, add a 1920×1080 center-relative wave frame, and compose base, wave, and foreground as isolated layers inside Toolcraft only.\n- Alternatives rejected: Reimplementing the wave from screenshots, flattening it to an image or video, inserting it into the production homepage, wrapping the source app in an iframe, replacing existing hero controls, importing top-level JSON canvas/timeline state, exporting artifacts, or changing the source renderer's visual math.\n- State/output mapping: Existing hero values continue through `percents.hero-preview.settings/v1` into the transparent preview route. Wave values feed the transferred `readHeroParams` and retained `HeroRenderer`; wave frame values set only the middle canvas rectangle. Toolcraft time feeds the reference motion loop. The iframe remains above the WebGL canvas and the white base remains below it.\n- Performance intent: ordinary-product-work\n- Verification: One bare `npm run verify:delivery` will derive and run the protected proof.\n- Risks: The composed preview requires the Next.js development server at `http://localhost:3000`; maximum wave dimensions at render scale two are GPU-heavy; Three.js lighting can vary slightly between GPU implementations.\n"
+  },
+  "title": "Iteration 2 — Exact Percent Hero wave transfer",
+  "request": {
+    "text": "\"найди проект percent-hero... полностью один в один перенести в текущий проект тулкрафта... волнообразный фон кладется на фон хиро секции\"; \"только а тулкрафт\"; \"сохраняем и добавляем\"; \"только параметры волны переносим\"; \"между фоном и всей остальной композицией встает волна как фоновый рисунок\"; \"экспорт делать не надо\".",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Preserve the source renderer and domain behavior, merge its control sections after the existing hero controls, initialize all 74 retained wave values from the supplied JSON, add a 1920×1080 center-relative wave frame, and compose base, wave, and foreground as isolated layers inside Toolcraft only.",
+  "result": "The existing Toolcraft hero preview remains intact. A separately sized and positioned 1920×1080 wave renders between its original white base and the complete foreground iframe. All reference wave controls, presets, circle masks, mask handles, and 40-second playback controls remain available.",
+  "checks": [
+    "One bare `npm run verify:delivery` will derive and run the protected proof."
+  ],
+  "risks": [
+    "The composed preview requires the Next.js development server at `http://localhost:3000`; maximum wave dimensions at render scale two are GPU-heavy; Three.js lighting can vary slightly between GPU implementations.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}
