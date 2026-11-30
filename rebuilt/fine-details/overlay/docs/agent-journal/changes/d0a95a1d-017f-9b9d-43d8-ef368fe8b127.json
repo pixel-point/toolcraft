@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "d0a95a1d-017f-9b9d-43d8-ef368fe8b127",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:46:37.452Z",
+  "updatedAt": "2026-11-30T10:46:37.452Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+    "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+    "startLine": 14,
+    "endLine": 33,
+    "occurredAt": null,
+    "text": "### Release preparation 2026-09-09 — Lossless font consolidation\n\n- Request: Prepare all current apps for release on docs-new; merge only after the user's later instruction.\n- Task type: Existing-product release preparation with focused packaging and browser checks.\n- User-visible result: Recraft Playground keeps the same typography and imagery with 1,109,592 fewer duplicate font bytes in its production package.\n- Source/reference checked: Current product CSS, both font directories, SHA-256 manifests, runtime media lifecycle, and fresh production output.\n- Reference inputs: Current local app and its existing assets; no new external visual reference.\n- Docs/contracts read: AGENTS.md, workflow.md, core/setup-export.md, core/media-upload.md, schema-reference.md, component-rules.md, acceptance-testing.md, performance.md, and core/performance.md.\n- Contract rules applied: Signed runtime remains immutable; product assets retain exact bytes; media ownership and settings are preserved; verification prose is not delivery authority.\n- View interaction intent: Preserve the existing canvas, gallery gestures and viewport controls.\n- Interaction ownership: Existing product settings and Toolcraft media lifecycle own the output.\n- Decision: Point the ten reference font declarations at their byte-identical abc-gravity files, then remove only those ten duplicate files.\n- Alternatives rejected: Re-encoding, downsampling, deleting mobile assets, and replacing dataUrl defaults with unsupported URL defaults would change fidelity or initialization.\n- State/output mapping: CSS uses the same decoded font bytes. No state or renderer logic changes.\n- Files changed: src/section/reference/reference-styles.module.css and public/fonts/reference duplicates.\n- Verification: SHA-256 comparisons prove all ten replacements identical; public-assets tests pass; a fresh /demos/fine-details/ production build passes; Chromium loads the production app with no HTTP or page errors. Evidence is in the workspace parent output/release-preparation-2026-09-09.\n- Skipped checks: No image compression or measured frame-performance claim. Aggregate delivery remains pending unrelated inherited framework and acceptance repairs.\n- Risks: Existing protected framework/acceptance failures remain under release preparation; no deployment or completed aggregate delivery is claimed.\n\n"
+  },
+  "title": "Release preparation 2026-09-09 — Lossless font consolidation",
+  "request": {
+    "text": "Prepare all current apps for release on docs-new; merge only after the user's later instruction.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Point the ten reference font declarations at their byte-identical abc-gravity files, then remove only those ten duplicate files.",
+  "result": "Recraft Playground keeps the same typography and imagery with 1,109,592 fewer duplicate font bytes in its production package.",
+  "checks": [
+    "SHA-256 comparisons prove all ten replacements identical; public-assets tests pass; a fresh /demos/fine-details/ production build passes; Chromium loads the production app with no HTTP or page errors. Evidence is in the workspace parent output/release-preparation-2026-09-09."
+  ],
+  "risks": [
+    "Existing protected framework/acceptance failures remain under release preparation; no deployment or completed aggregate delivery is claimed.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

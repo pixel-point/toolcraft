@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "bcfc3026-6dd5-a642-c250-4a7e303228d5",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:46:37.455Z",
+  "updatedAt": "2026-11-30T10:46:37.455Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+    "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+    "startLine": 34,
+    "endLine": 54,
+    "occurredAt": null,
+    "text": "### Delivery 2026-09-08 — Lossless asset packaging\n\n- Request: Optimize the three largest apps without losing image quality.\n- Task type: Existing-product media packaging, diagnostic Tier 3; focused checks under the current verification lifecycle.\n- User-visible result: Recraft Playground production distribution decreases from 225,244,222 to 21,956,138 bytes with unchanged source resolution and decoded image pixels.\n- Source/reference checked: Product and built-bundle image references, default-media/carousel/style/trail paths, public asset inventory, and prior size audit.\n- Reference inputs: Current local Playground and its original bundled imagery; no new visual or motion reference.\n- Docs/contracts read: AGENTS.md, workflow.md, core/setup-export.md, core/media-upload.md, schema-reference.md, component-rules.md, acceptance-testing.md, and performance.md. Shared route text was verified equivalent to Hero apart from package-manager spelling.\n- Contract rules applied: Runtime ownership, source fidelity, persistence policy, product asset boundaries, focused existing-product verification, and worklog requirements.\n- View interaction intent: Existing fixed-camera source section and runtime canvas navigation remain unchanged.\n- Interaction ownership: Runtime property/media editing and original section visitor interactions remain unchanged.\n- Decision: Remove unused copied public website sections after reference checks and full SHA-256 backup. Retain home and recraft-fine-details resources. Repack 24 JPEGs with jpegtran -copy all -optimize -progressive after exact decoded RGBA/dimension verification; keep every other used resource byte-identical.\n- Alternatives rejected: Lossy re-encoding, smaller image derivatives, removing optional style/carousel assets, and changing lazy-loading or renderer behavior.\n- State/output mapping: Existing runtime media and value mapping feed the same source components. Production code, defaults, geometry, controls, and output behavior are unchanged.\n- Files changed: JPEG bytes, unused public resource removals, scripts/public-assets.test.mjs, and this worklog.\n- Performance intent: Package-size reduction only; no frame-time or renderer performance claim.\n- Verification: Asset-scope test first failed on unrelated resources and then passed (2/2). Focused defaults/carousel/derivative tests passed 22/22. Production build passed. Chromium checks passed for trail, all four original-resolution carousel images, loading state, reset, reload, and mobile startup, with no page errors or failed resources. All 24 optimized JPEGs have identical decoded pixels and dimensions. Evidence: output/app-size-optimization in the workspace parent.\n- Style resource verification: Opened the actual style selector, decoded all 17 original-resolution thumbnails, selected Minimal Studio Editorial, and verified its visible label and decoded selected image. No page errors or failed HTTP resources occurred.\n- Skipped checks: Full performance refresh, broad inherited acceptance suite, and signed runtime regeneration are outside this focused existing-product change.\n- Risks: Native source/controls retain their existing behavior; the work does not claim new whole-product certification or a deployment.\n"
+  },
+  "title": "Delivery 2026-09-08 — Lossless asset packaging",
+  "request": {
+    "text": "Optimize the three largest apps without losing image quality.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Remove unused copied public website sections after reference checks and full SHA-256 backup. Retain home and recraft-fine-details resources. Repack 24 JPEGs with jpegtran -copy all -optimize -progressive after exact decoded RGBA/dimension verification; keep every other used resource byte-identical.",
+  "result": "Recraft Playground production distribution decreases from 225,244,222 to 21,956,138 bytes with unchanged source resolution and decoded image pixels.",
+  "checks": [
+    "Asset-scope test first failed on unrelated resources and then passed (2/2). Focused defaults/carousel/derivative tests passed 22/22. Production build passed. Chromium checks passed for trail, all four original-resolution carousel images, loading state, reset, reload, and mobile startup, with no page errors or failed resources. All 24 optimized JPEGs have identical decoded pixels and dimensions. Evidence: output/app-size-optimization in the workspace parent."
+  ],
+  "risks": [
+    "Native source/controls retain their existing behavior; the work does not claim new whole-product certification or a deployment.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

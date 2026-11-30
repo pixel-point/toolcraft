@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "679675b2-23fb-c1c9-42fb-0cb2dae8a490",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:46:37.457Z",
+  "updatedAt": "2026-11-30T10:46:37.457Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+    "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+    "startLine": 55,
+    "endLine": 74,
+    "occurredAt": null,
+    "text": "### Iteration 1 — Native standalone section\n\n- Request: Move Hero, Fine Details and Studio Room into separate apps in Projects/recraft-apps, without iframes; preserve current section functionality and layout; do not implement export.\n- Task type: Approved reference-runtime port and standalone app assembly.\n- User-visible result: Original prompt, style/reference controls, typing, image trail, loading wave, carousel, prompt drag and flight. No running Next.js server is required.\n- Source/reference checked: Current source dependency closure, fonts/images/CSS and old Toolcraft schema/default mappings. Source paths and hashes are in docs/reference/source-manifest.json. The original project is unchanged.\n- Reference inputs: Existing local website and Toolcraft apps; no substitute design.\n- Docs/contracts read: AGENTS.md, workflow, reference study, runtime boundary, assembly, controls, layout, media, setup/export, timeline, performance, schema, decision contract, renderer technique, component rules and acceptance testing.\n- Contract rules applied: Product output in canvasContent; signed runtime/bootstrap/host unchanged; built-in controls, history, upload lifecycle, local persistence and settings transfer retained; no new Layers/Timeline.\n- View interaction intent: Fixed camera with original visitor interactions. Canvas dimensions replace iframe viewport, and editor zoom is removed from section-local coordinate calculations.\n- Interaction ownership: Panel owns authored properties and image order/transforms. Section owns native visitor interaction. Apply/Reset now operate locally rather than writing another project's source.\n- Decision: Copy actual source; replace only Next primitives, transport, asset base paths and viewport/coordinate boundary. Keep original animation/layout functions and release preview media resources on unmount/removal.\n- Alternatives rejected: Screenshots, iframe wrappers, source symlinks, hardcoded cross-app URLs, visual redesign, new animation engines or artifact export.\n- State/output mapping: Existing value mappers feed original normalized section props; runtime presentation resources feed local media stores. History and persistence remain runtime-owned.\n- Export: Image user-removed; SVG/video not-requested. No artifact renderer/actions mounted. Standard JSON settings transfer is configuration portability.\n- Performance intent: ordinary-product-work\n- Verification: `pnpm verify:delivery`\n- Risks: Copied source/template has inherited signed-file drift and stale iframe tests. Those are reported without bypassing signed validators. Outbound and cross-section anchors retain original targets.\n\n"
+  },
+  "title": "Iteration 1 — Native standalone section",
+  "request": {
+    "text": "Move Hero, Fine Details and Studio Room into separate apps in Projects/recraft-apps, without iframes; preserve current section functionality and layout; do not implement export.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": "Copy actual source; replace only Next primitives, transport, asset base paths and viewport/coordinate boundary. Keep original animation/layout functions and release preview media resources on unmount/removal.",
+  "result": "Original prompt, style/reference controls, typing, image trail, loading wave, carousel, prompt drag and flight. No running Next.js server is required.",
+  "checks": [
+    "`pnpm verify:delivery`"
+  ],
+  "risks": [
+    "Copied source/template has inherited signed-file drift and stale iframe tests. Those are reported without bypassing signed validators. Outbound and cross-section anchors retain original targets.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

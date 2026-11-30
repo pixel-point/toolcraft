@@ -1,0 +1,5 @@
+# Starter files the rebuilt fine-details app deletes: none.
+#
+# The starter's neutral src/app/app-schema.test.ts is not deleted but REPLACED:
+# fine-details ships its own product test at that path (describe "Recraft Fine
+# Details schema"), so the overlay overwrites the starter's file.

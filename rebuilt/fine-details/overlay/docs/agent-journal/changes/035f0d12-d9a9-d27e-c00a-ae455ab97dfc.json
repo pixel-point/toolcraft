@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "changeId": "035f0d12-d9a9-d27e-c00a-ae455ab97dfc",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:46:37.460Z",
+  "updatedAt": "2026-11-30T10:46:37.460Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+    "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+    "startLine": 250,
+    "endLine": 258,
+    "occurredAt": null,
+    "text": "### Authorized binary-media runtime synchronization — 2026-09-10\n\n- Request: User approved updating runtime copies in Hero and Fine Details only, with no CLI or production changes. This explicitly resolves the preceding scope blocker; it does not authorize other apps or a full latest-starter migration.\n- Decision/source: Synchronize the exact committed upstream `source-asset-binary-media-hydrator.ts` from 87d241d9. The pending-work map shares hydration across overlapping callers and current-asset guards prevent stale completion. Existing key/decoder/repository operations are compatible. Shared owner source, UI, host, dependencies and other runtime modules remain unchanged.\n- Regeneration: `examples/gallery-runtime-repair-patch.mjs` first validates the complete signed source and portable release, then emits only the exact owner bytes plus that one manifest hash and the enclosing signature. Unexpected revisions or unrelated drift fail closed. All remaining manifest fields and `toolcraft-release.json` remain byte-identical. This is source-backed maintenance, not fabricated verification evidence.\n- Focused unit: The overlap regression failed before synchronization (two repository leases, expected one); after synchronization all three hydration cases passed, including 60 defaults, repository restoration, retry and reset. Final run of hydration plus media metadata passed 6/6 (563ms total). No aggregate framework suite.\n- Browser result: Fresh PNG import now works. The first post-sync media run passed upload, native image cycle/aspect and reorder, then timed out clicking Select because its center is covered by the drag handle. The scenario now verifies an actually exposed point in the thumbnail below the handles before an ordinary click, then asserts selection. No forced click, shared UI edit or expectation removal. Final exact `test:feature -- trail.images` passed 22.0s with uploads, order, aspect, transform matrices/geometry, sibling preservation, removal and restored defaults. All 22 new Trail IDs have now passed; independent review remains pending, not retroactively approved.\n- Integrity/scope: Complete CLI template admission valid after synchronization; portable accepted-gallery record remains unchanged. No build, global typecheck/tests, delivery/performance, commit, push, CLI release or deployment. Full-gallery and other-app claims remain outside this focused result.\n"
+  },
+  "title": "Authorized binary-media runtime synchronization — 2026-09-10",
+  "request": {
+    "text": "User approved updating runtime copies in Hero and Fine Details only, with no CLI or production changes. This explicitly resolves the preceding scope blocker; it does not authorize other apps or a full latest-starter migration.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": null,
+  "checks": [],
+  "risks": [
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "importedAt": "2026-11-30T10:46:37.461Z",
+  "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+  "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+  "chronology": "unknown; source order is preserved, not inferred as time order",
+  "changes": [
+    {
+      "changeId": "d0a95a1d-017f-9b9d-43d8-ef368fe8b127",
+      "title": "Release preparation 2026-09-09 — Lossless font consolidation",
+      "startLine": 14,
+      "endLine": 33
+    },
+    {
+      "changeId": "bcfc3026-6dd5-a642-c250-4a7e303228d5",
+      "title": "Delivery 2026-09-08 — Lossless asset packaging",
+      "startLine": 34,
+      "endLine": 54
+    },
+    {
+      "changeId": "679675b2-23fb-c1c9-42fb-0cb2dae8a490",
+      "title": "Iteration 1 — Native standalone section",
+      "startLine": 55,
+      "endLine": 74
+    },
+    {
+      "changeId": "5abaa420-c5dd-48d9-c827-bb9b9c9e4785",
+      "title": "Template release repair — 2026-09-09",
+      "startLine": 75,
+      "endLine": 84
+    },
+    {
+      "changeId": "035f0d12-d9a9-d27e-c00a-ae455ab97dfc",
+      "title": "Authorized binary-media runtime synchronization — 2026-09-10",
+      "startLine": 250,
+      "endLine": 258
+    }
+  ]
+}

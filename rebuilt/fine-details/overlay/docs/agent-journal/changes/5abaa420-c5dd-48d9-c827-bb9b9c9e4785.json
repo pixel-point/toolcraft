@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "changeId": "5abaa420-c5dd-48d9-c827-bb9b9c9e4785",
+  "revision": 1,
+  "createdAt": "2026-11-30T10:46:37.458Z",
+  "updatedAt": "2026-11-30T10:46:37.458Z",
+  "legacy": {
+    "archive": "docs/agent-journal/archive/b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2.md",
+    "sourceHash": "b7a4ba602a651f031174b0a9f85ec8f5fca76168044f655860a4579ee1573ca2",
+    "startLine": 75,
+    "endLine": 84,
+    "occurredAt": null,
+    "text": "### Template release repair — 2026-09-09\n\n- Change ID: template-release-2026-09-09\n- Entry type: focused\n- Request: Make every gallery app cloneable through the published Toolcraft CLI and verify installation/startup.\n- Changed owner: Upstream example snapshot packaging, integrity restoration, and public distribution metadata.\n- User-visible result: The `fine-details` template is admitted as a complete standalone snapshot; original framework hashes remain authoritative. Canonical identity regeneration, where needed, uses the upstream identity generator.\n- Verification: Source template admission passed. Published dependency installation and browser startup results are recorded in the upstream `docs/template-release-report.md`; these smoke checks do not claim renderer or export certification.\n- Risks: Historical templates retain their original runtime and workflow versions.\n"
+  },
+  "title": "Template release repair — 2026-09-09",
+  "request": {
+    "text": "Make every gallery app cloneable through the published Toolcraft CLI and verify installation/startup.",
+    "messageRef": null
+  },
+  "owners": [],
+  "decision": null,
+  "result": "The `fine-details` template is admitted as a complete standalone snapshot; original framework hashes remain authoritative. Canonical identity regeneration, where needed, uses the upstream identity generator.",
+  "checks": [
+    "Source template admission passed. Published dependency installation and browser startup results are recorded in the upstream `docs/template-release-report.md`; these smoke checks do not claim renderer or export certification."
+  ],
+  "risks": [
+    "Historical templates retain their original runtime and workflow versions.",
+    "Original event time, source revision and message reference are unknown."
+  ],
+  "status": "imported"
+}
