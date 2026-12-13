@@ -6,21 +6,11 @@ import { fetchLatestRendererProviderRelease } from "./renderer-provider-registry
 import { parseRendererProviderExactVersion } from "./renderer-provider-release-codec.mjs";
 import { inspectRendererProvider } from "../src/toolcraft/renderer-providers/provider-config.mjs";
 import { parseRendererProviderResolution, rendererProviderActivationChecks } from "../src/toolcraft/renderer-providers/provider-resolution.mjs";
-import { assertInstalledActivationTuple, readActivationSourceHash, runActivationProcess, verifyActivationCandidate } from "./toolcraft-renderer-activation-proof.mjs";
+import { assertInstalledActivationTuple, readActivationSourceHash, readLegacyActivationSourceHash, resolveRendererProviderPackageManager, runActivationProcess, verifyActivationCandidate } from "./toolcraft-renderer-activation-proof.mjs";
 
 const json = (value) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
 async function optionalRead(file) {
   try { return await fs.readFile(file); } catch (error) { if (error.code === "ENOENT") return null; throw error; }
-}
-async function packageManager(appRoot, packageJson) {
-  const pnpmLock = await optionalRead(path.join(appRoot, "pnpm-lock.yaml"));
-  const npmLock = await optionalRead(path.join(appRoot, "package-lock.json"));
-  if (pnpmLock && npmLock) throw new Error("Multiple package-manager lockfiles found. Keep the app's authoritative lockfile and retry VGPU activation.");
-  if (pnpmLock) return "pnpm";
-  if (npmLock) return "npm";
-  const declared = packageJson.packageManager?.split("@", 1)[0];
-  if (declared === "pnpm" || declared === "npm") return declared;
-  return process.env.npm_config_user_agent?.startsWith("pnpm/") ? "pnpm" : "npm";
 }
 async function replaceFile(file, bytes) {
   const temporary = `${file}.vgpu-${randomUUID()}`;
@@ -44,6 +34,7 @@ export async function activateLatestRendererProvider({
   appRoot, catalog, discover = fetchLatestRendererProviderRelease,
   verify = verifyActivationCandidate, execute = runActivationProcess,
   sourceHash = readActivationSourceHash, inspectInstalled = assertInstalledActivationTuple,
+  legacySourceHash = readLegacyActivationSourceHash,
 }) {
   const lockRoot = path.join(appRoot, ".toolcraft");
   await fs.mkdir(lockRoot, { recursive: true });
@@ -56,15 +47,17 @@ export async function activateLatestRendererProvider({
     const original = await fs.readFile(packagePath);
     const packageJson = JSON.parse(original);
     const inspection = inspectRendererProvider({ catalog, packageJson, providerId: "vgpu" });
-    const currentHash = await sourceHash(appRoot);
-    const manager = await packageManager(appRoot, packageJson);
+    const legacy = packageJson.toolcraft?.rendererProviders?.vgpu?.schemaVersion === 1;
+    const currentHash = await (legacy ? legacySourceHash : sourceHash)(appRoot);
+    const manager = await resolveRendererProviderPackageManager(appRoot, packageJson);
     const lockName = manager === "pnpm" ? "pnpm-lock.yaml" : "package-lock.json";
     const lockPath = path.join(appRoot, lockName);
     const originalLock = await optionalRead(lockPath);
     if (inspection.status === "drifted") throw new Error(inspection.errors.join("\n"));
     if (inspection.status === "exact") {
       const saved = parseRendererProviderResolution(packageJson.toolcraft.rendererProviders.vgpu);
-      if (saved.compatibilitySourceHash !== currentHash) throw new Error("VGPU adapter source changed after activation. Regenerate from the corrected Toolcraft source and verify the same app version; do not silently upgrade.");
+      const savedHash = saved.schemaVersion === 1 ? saved.compatibilitySourceHash : saved.activationSourceHash;
+      if (savedHash !== currentHash) throw new Error("VGPU adapter source changed after activation. Regenerate from the corrected Toolcraft source and verify the same app version; do not silently upgrade.");
       await execute({ cwd: appRoot, command: manager, args: manager === "pnpm" ? ["install", "--frozen-lockfile"] : ["ci", "--no-audit", "--no-fund"], label: "restore-exact-install" });
       await inspectInstalled(appRoot, saved.dependencies);
       return { changed: false, version: saved.dependencies[0].version, installCommand: null };
@@ -72,7 +65,7 @@ export async function activateLatestRendererProvider({
     const latest = await discover({ packageName: "vgpu" });
     const version = latest.providerDependencies[0].version;
     if (parseRendererProviderExactVersion(version).prerelease.length) throw new Error("npm latest is a prerelease; stable VGPU activation is unavailable.");
-    const resolution = parseRendererProviderResolution({ schemaVersion: 1, resolvedAt: new Date().toISOString(), compatibilitySourceHash: currentHash, dependencies: latest.providerDependencies, checks: rendererProviderActivationChecks });
+    const resolution = parseRendererProviderResolution({ schemaVersion: 2, resolvedAt: new Date().toISOString(), activationSourceHash: currentHash, dependencies: latest.providerDependencies, checks: rendererProviderActivationChecks });
     const candidate = { ...packageJson,
       dependencies: { ...packageJson.dependencies, ...Object.fromEntries(resolution.dependencies.map(({ name, version }) => [name, version])) },
       toolcraft: { ...packageJson.toolcraft, rendererProviders: { ...packageJson.toolcraft?.rendererProviders, vgpu: resolution } },
@@ -86,7 +79,7 @@ export async function activateLatestRendererProvider({
     await inspectInstalled(stage, resolution.dependencies);
     await verify({ appRoot: stage, manager, execute });
     if (await sourceHash(appRoot) !== currentHash || !(await fs.readFile(packagePath)).equals(original)) {
-      throw new Error("App or adapter changed during VGPU compatibility checks; retry activation.");
+      throw new Error("App or adapter changed during VGPU activation checks; retry activation.");
     }
     const currentLock = await optionalRead(lockPath);
     if (currentLock?.toString() !== originalLock?.toString()) throw new Error("Lockfile changed during VGPU checks; retry activation.");

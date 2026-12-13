@@ -357,7 +357,7 @@ export function TimelinePanel({
       : unconstrainedTimelinePanelWidth;
   const timelinePanelOffsetX =
     isExpanded && responsiveLayout !== null ? responsiveLayout.offsetX : 0;
-  const timelinePanelLayoutStyle: CSSProperties = {
+  const timelinePanelLayoutStyle: Pick<CSSProperties, 'transform'> = {
     transform: timelinePanelOffsetX !== 0 ? `translateX(${timelinePanelOffsetX}px)` : undefined,
   };
   const timelinePanelAnimation = {

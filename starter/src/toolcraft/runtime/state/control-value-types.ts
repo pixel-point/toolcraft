@@ -35,7 +35,6 @@ export type ToolcraftBuiltInControlValueMap = {
   aspectRatio: never;
   channelMixer: ToolcraftChannelMixerValue;
   checkbox: boolean;
-  code: string;
   collectionActions: unknown[];
   color: string;
   colorOpacity: ToolcraftColorOpacityValue;
@@ -57,5 +56,6 @@ export type ToolcraftBuiltInControlValueMap = {
   switch: boolean;
   tabs: string;
   text: string;
+  textarea: string;
   vector: ToolcraftVectorValue;
 };

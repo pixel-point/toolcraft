@@ -73,7 +73,11 @@ export function ControlsPanelCollectionItems({
   onSelectItem,
   selectedIndex,
   withFieldKeyframeAction,
-}: ControlsPanelCollectionItemsProps): React.JSX.Element {
+}: ControlsPanelCollectionItemsProps): React.JSX.Element | null {
+  if (items.length === 0) {
+    return null;
+  }
+
   const itemControls = control.itemControls;
 
   if (itemControls) {

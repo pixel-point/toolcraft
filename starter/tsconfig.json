@@ -20,6 +20,8 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "node_modules/.cache/toolcraft-tsc.tsbuildinfo",
     "types": [
       "vite/client",
       "node"

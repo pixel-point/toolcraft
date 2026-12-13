@@ -28,6 +28,11 @@ type BuiltInFields = Omit<ToolcraftInputControlFields, "text" | "select"> & Tool
 type BuiltInBranches = {
   [K in ToolcraftBuiltInControlType]: ToolcraftControlSchemaBase & BuiltInFields[K] & { type: K };
 }[ToolcraftBuiltInControlType];
+type LegacyCodeBranch = ToolcraftControlSchemaBase &
+  ToolcraftInputControlFields["textarea"] & {
+    /** @deprecated Use textarea with textValueKind. */
+    type: "code";
+  };
 type CustomBranch = ToolcraftControlSchemaBase & {
   assetKind?: ToolcraftMediaAssetKind;
   defaultValue?: unknown;
@@ -38,11 +43,24 @@ type CustomBranch = ToolcraftControlSchemaBase & {
   type: ToolcraftCustomControlType;
 };
 
-export type ToolcraftControlSchema = StrictControlUnion<BuiltInBranches | CustomBranch>;
+export type ToolcraftControlSchema = StrictControlUnion<
+  BuiltInBranches | LegacyCodeBranch | CustomBranch
+>;
+export type ToolcraftLegacyCodeControlSchema = Extract<
+  ToolcraftControlSchema,
+  { type: "code" }
+>;
+export type ToolcraftCanonicalControlSchema = Exclude<
+  ToolcraftControlSchema,
+  ToolcraftLegacyCodeControlSchema
+>;
 export type ToolcraftBuiltInControlSchema = Extract<ToolcraftControlSchema, { type: ToolcraftBuiltInControlType }>;
 export type ToolcraftCustomControlSchema = Extract<ToolcraftControlSchema, { type: ToolcraftCustomControlType }>;
 export type ToolcraftModelFileDropSchema = Extract<ToolcraftControlSchema, { assetKind: "model" }>;
-export type ToolcraftNonModelControlSchema = Exclude<ToolcraftControlSchema, ToolcraftModelFileDropSchema>;
+export type ToolcraftNonModelControlSchema = Exclude<
+  ToolcraftCanonicalControlSchema,
+  ToolcraftModelFileDropSchema
+>;
 
 type ResolvedApplicability<T> = DistributiveOmit<T, "applicability" | "visibleWhen"> & {
   applicability: ToolcraftResolvedControlApplicabilitySchema;

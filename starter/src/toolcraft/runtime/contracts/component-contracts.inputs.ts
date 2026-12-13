@@ -24,13 +24,13 @@ export const TOOLCRAFT_INPUT_COMPONENT_CONTRACTS = {
         "AspectRatio belongs to the mandatory runtime Setup block before Canvas width and Canvas height.",
       ],
       requiredAcceptance: [
-        "Prove presets resize the canvas, pixel edits preserve the selected proportion and update the other side, and Custom reveals editable ratio fields distinct from pixel dimensions.",
+        "Prove presets resize the canvas and lock proportion on pixel edits, while Custom allows editing Canvas width and Canvas height independently alongside editable ratio fields.",
       ],
     }),
     aiUsageRules: [
       "AspectRatio is runtime-owned Setup UI and is not authored as a product control.",
-      "Canvas dimension edits retain the selected preset or custom ratio and recalculate the opposite side with integer pixel rounding.",
-      "Custom exposes positive-integer Ratio W and Ratio H; Canvas width and Canvas height edit pixel dimensions under that ratio. Invalid ratio input reverts and Escape cancels.",
+      "Canvas dimension edits preserve the selected preset ratio by recalculating the opposite side with integer pixel rounding, while Custom mode lets Canvas width and Canvas height change independently and updates the custom ratio to match.",
+      "Custom exposes positive-integer Ratio W and Ratio H for optional proportion presets while keeping Canvas width and Canvas height freely editable. Invalid ratio input reverts and Escape cancels.",
     ],
   },
   slider: {
@@ -165,10 +165,10 @@ export const TOOLCRAFT_INPUT_COMPONENT_CONTRACTS = {
         "Use commitMode content for real product content and commitMode setting for configuration-like values.",
       ],
       doNotReplaceWith: [
-        "Do not use TextInput for long multiline content; use CodeTextarea.",
+        "Do not use TextInput for long multiline content; use TextareaControl.",
       ],
       acceptableAlternatives: [
-        "Use CodeTextarea for multiline or long structured content.",
+        "Use TextareaControl for multiline or long structured content.",
         "Use Select for finite choices.",
       ],
       layoutConstraints: [
@@ -216,8 +216,8 @@ export const TOOLCRAFT_INPUT_COMPONENT_CONTRACTS = {
       "Do not accept a range input test that edits only the first field or only checks runtime state.",
     ],
   },
-  code: {
-    ...control("code", "CodeTextarea", "standalone", "required"),
+  textarea: {
+    ...control("textarea", "TextareaControl", "standalone", "required"),
     decisionCatalog: decisionCatalog({
       strictness: "best-fit",
       ownsValueModel: [
@@ -230,28 +230,28 @@ export const TOOLCRAFT_INPUT_COMPONENT_CONTRACTS = {
         "shader code",
       ],
       useWhen: [
-        "Use CodeTextarea for potentially long, multiline, or structured text values.",
+        "Use TextareaControl for potentially long, multiline, or structured text values.",
       ],
       doNotReplaceWith: [
         "Do not use repeated TextInput controls for one long content value.",
       ],
       acceptableAlternatives: ["Use TextInput for short single-line values."],
       layoutConstraints: [
-        "CodeTextarea is capped at 12 visible lines and scrolls internally.",
+        "TextareaControl is capped at 12 visible lines and scrolls internally.",
       ],
       requiredAcceptance: [
         "Prove long text edits affect product content while typing.",
       ],
     }),
     aiUsageRules: [
-      "CodeTextarea is the multiline text input for any potentially long value, not only source code.",
-      'Every CodeTextarea declares textValueKind: "multiline" or "structured". Control selection must not be inferred from English labels or a short default value.',
-      "Do not use CodeTextarea for short single-line canvas text, button labels, names, titles, captions, badges, or short tokens; use TextInput.",
+      "TextareaControl is the multiline text input for any potentially long value, including source code.",
+      'Every TextareaControl declares textValueKind: "multiline" or "structured". Control selection must not be inferred from English labels or a short default value.',
+      "Do not use TextareaControl for short single-line canvas text, button labels, names, titles, captions, badges, or short tokens; use TextInput.",
       "Use text for short single-line strings such as names, button labels, small numeric values, compact prompts, titles, captions, and short tokens.",
-      "Use code only when the user may enter long prompts, multiline text, instructions, JSON, CSS, shader code, scripts, templates, or other long structured data.",
-      "If CodeTextarea has a short single-line default value, the schema description must make the long, multiline, or structured-content reason explicit.",
-      "CodeTextarea is a content editor and applies values while typing; do not wait for blur, Enter, or Cmd/Ctrl+Enter to update runtime state.",
-      "CodeTextarea height is capped at 12 visible text lines; long content scrolls inside the textarea instead of making the controls panel taller.",
+      "Use textarea only when the user may enter long prompts, multiline text, instructions, JSON, CSS, shader code, scripts, templates, or other long structured data.",
+      "If TextareaControl has a short single-line default value, the schema description must make the long, multiline, or structured-content reason explicit.",
+      "TextareaControl is a content editor and applies values while typing; do not wait for blur, Enter, or Cmd/Ctrl+Enter to update runtime state.",
+      "TextareaControl height is capped at 12 visible text lines; long content scrolls inside the textarea instead of making the controls panel taller.",
       "Do not name a section Code unless the product value is actually code; use the product role such as Prompt, Instructions, Template, JSON, Shader, or CSS.",
     ],
   },

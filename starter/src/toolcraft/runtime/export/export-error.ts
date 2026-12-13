@@ -2,6 +2,7 @@ import { ToolcraftSceneExportError } from "./export-frame";
 
 export type ToolcraftArtifactExportFailure = Readonly<{
   code:
+    | "artifact-clipboard-failed"
     | "artifact-download-failed"
     | "canvas-context-unavailable"
     | "export-owner-disposed"

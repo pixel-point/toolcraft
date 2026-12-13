@@ -8,8 +8,12 @@ import {
   type ToolcraftArtifactDownloadResult,
   type ToolcraftArtifactFileExtension,
 } from "./artifact-download";
+import { writeToolcraftPngToClipboard } from "./artifact-clipboard";
 import type { ToolcraftArtifactExportRequest } from "./artifact-export-request";
-import { resolveToolcraftImageExportSettings } from "./artifact-export-settings";
+import {
+  resolveToolcraftImageExportResolution,
+  resolveToolcraftImageExportSettings,
+} from "./artifact-export-settings";
 import { renderToolcraftArtifactFrame } from "./artifact-frame-renderer";
 import { resolveToolcraftStillArtifactContentFrame } from "./still-artifact-content-frame";
 import { createToolcraftArtifactFrameState } from "./artifact-frame-state";
@@ -35,6 +39,20 @@ export type ToolcraftImageArtifactExportRequest = ToolcraftArtifactExportRequest
       request: ToolcraftArtifactDownloadRequest,
     ) => ToolcraftArtifactDownloadResult;
   }>;
+
+export type ToolcraftImageArtifactCopyRequest = ToolcraftArtifactExportRequest &
+  Readonly<{
+    canvasFactory?: () => HTMLCanvasElement;
+    copyArtifact?: (blobPromise: Promise<Blob>) => Promise<void>;
+  }>;
+
+type RenderedImageArtifact = Readonly<{
+  blob: Blob;
+  extension: ".jpg" | ".png";
+  height: number;
+  mediaType: "image/jpeg" | "image/png";
+  width: number;
+}>;
 
 function encodeCanvas(
   canvas: HTMLCanvasElement,
@@ -72,11 +90,17 @@ function encodeCanvas(
   });
 }
 
-export async function exportToolcraftImageArtifact(
-  request: ToolcraftImageArtifactExportRequest,
-): Promise<ToolcraftImageArtifactExportResult> {
+async function renderToolcraftImageArtifactBlob(
+  request: ToolcraftArtifactExportRequest &
+    Readonly<{ canvasFactory?: () => HTMLCanvasElement }>,
+  forcedFormat?: "png",
+): Promise<RenderedImageArtifact> {
   request.signal.throwIfAborted();
-  const settings = resolveToolcraftImageExportSettings(request.state);
+  const format =
+    forcedFormat ?? resolveToolcraftImageExportSettings(request.state).format;
+  const resolution = forcedFormat
+    ? resolveToolcraftImageExportResolution(request.state)
+    : resolveToolcraftImageExportSettings(request.state).resolution;
   const frameState = createToolcraftArtifactFrameState(
     request.state,
     request.state.timeline.currentTimeSeconds,
@@ -92,7 +116,7 @@ export async function exportToolcraftImageArtifact(
   });
   const size = getToolcraftImageExportSize({
     frame: scenePlan.outputFrame,
-    resolution: settings.resolution,
+    resolution,
     state: frameState,
   });
   const sizeValidation = validateToolcraftArtifactSize(size);
@@ -101,9 +125,9 @@ export async function exportToolcraftImageArtifact(
   }
 
   const canvas = (request.canvasFactory ?? (() => document.createElement("canvas")))();
-  const mediaType = settings.format === "jpg" ? "image/jpeg" : "image/png";
+  const mediaType = format === "jpg" ? "image/jpeg" : "image/png";
   const extension: ToolcraftArtifactFileExtension =
-    settings.format === "jpg" ? ".jpg" : ".png";
+    format === "jpg" ? ".jpg" : ".png";
   const includeBackground =
     mediaType === "image/jpeg" || isToolcraftRuntimeBackgroundEnabled(frameState);
   try {
@@ -132,16 +156,9 @@ export async function exportToolcraftImageArtifact(
     request.signal.throwIfAborted();
     request.reportProgress(0.9);
     request.signal.throwIfAborted();
-    (request.downloadArtifact ?? downloadToolcraftArtifact)({
-      blob,
-      extension,
-      rawBaseFileName:
-        request.exportRenderer?.baseFileName ?? "toolcraft-export",
-    });
-    request.reportProgress(1);
 
     return {
-      byteLength: blob.size,
+      blob,
       extension,
       height: size.height,
       mediaType,
@@ -151,4 +168,48 @@ export async function exportToolcraftImageArtifact(
     canvas.width = 1;
     canvas.height = 1;
   }
+}
+
+export async function exportToolcraftImageArtifact(
+  request: ToolcraftImageArtifactExportRequest,
+): Promise<ToolcraftImageArtifactExportResult> {
+  const rendered = await renderToolcraftImageArtifactBlob(request);
+  (request.downloadArtifact ?? downloadToolcraftArtifact)({
+    blob: rendered.blob,
+    extension: rendered.extension,
+    rawBaseFileName:
+      request.exportRenderer?.baseFileName ?? "toolcraft-export",
+  });
+  request.reportProgress(1);
+
+  return {
+    byteLength: rendered.blob.size,
+    extension: rendered.extension,
+    height: rendered.height,
+    mediaType: rendered.mediaType,
+    width: rendered.width,
+  };
+}
+
+export async function copyToolcraftImageArtifact(
+  request: ToolcraftImageArtifactCopyRequest,
+): Promise<ToolcraftImageArtifactExportResult> {
+  request.signal.throwIfAborted();
+  const renderPromise = renderToolcraftImageArtifactBlob(request, "png");
+  const blobPromise = renderPromise.then((rendered) => rendered.blob);
+  const copyPromise = (request.copyArtifact ?? writeToolcraftPngToClipboard)(
+    blobPromise,
+  );
+  await copyPromise;
+  const rendered = await renderPromise;
+  request.signal.throwIfAborted();
+  request.reportProgress(1);
+
+  return {
+    byteLength: rendered.blob.size,
+    extension: ".png",
+    height: rendered.height,
+    mediaType: "image/png",
+    width: rendered.width,
+  };
 }

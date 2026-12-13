@@ -14,6 +14,10 @@ import {
   getVisibleCanvasImageAssets,
 } from "./canvas-default-media-layer";
 import { CanvasViewportWorld } from "./canvas-viewport-world";
+import {
+  CanvasViewportSizeProvider,
+  useCanvasViewportSize,
+} from "./canvas-viewport-frame";
 import { CanvasWorkspaceBackground } from "./canvas-workspace-background";
 import { CanvasSceneSurface } from "./canvas-scene-surface";
 import {
@@ -32,6 +36,7 @@ import {
 } from "../app-shell/use-toolcraft";
 import { hasToolcraftProductSceneContent } from "../app-shell/product-scene-requirement";
 import { ToolcraftCanvasHandleLayers } from "../canvas-handles/canvas-handle-layer-registry";
+import { ToolcraftCanvasMasksLayer } from "../masks/masks-overlay";
 import {
   getVisibleCanvasModelAssets,
   ToolcraftModelCanvasLayers,
@@ -194,6 +199,7 @@ export function CanvasShell({
     draggable: canvasSchema.draggable,
     store,
   });
+  const viewportSize = useCanvasViewportSize(viewportRef);
   const handleDrop = useCanvasDropImport({
     coordinator: sourceAssetCoordinator,
     onPresentationChange: setUploadPresentation,
@@ -252,48 +258,51 @@ export function CanvasShell({
           : undefined
       }
     >
-      <CanvasWorkspaceBackground />
-      {canvasFrame.kind === "infinite" && infiniteCanvasContent ? (
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          data-toolcraft-infinite-canvas-content=""
-        >
-          {infiniteCanvasContent}
-        </div>
-      ) : null}
-      <CanvasViewportWorld>
-        {renderEditableCanvas ? (
-          <CanvasSceneSurface frame={canvasFrame}>
-            {finiteCanvasBackgroundColor && canvasFrame.kind === "finite" ? (
-              <FiniteCanvasBackgroundLayer
-                color={finiteCanvasBackgroundColor}
-                size={canvasFrame.size}
-              />
-            ) : null}
-            <ToolcraftModelCanvasLayers
-              dispatch={dispatch}
-              operationTargets={directCanvasModelOperationTargets}
-              operationSource={sourceAssetCoordinator}
-              suppressedTargets={suppressedModelTargets}
-            />
-            {renderDefaultMedia
-              ? visibleMediaAssets.map((mediaAsset) => (
-                  <CanvasDefaultMediaLayer
-                    dispatch={dispatch}
-                    key={mediaAsset.id}
-                    mediaAsset={mediaAsset}
-                    selected={selectedLayerId === mediaAsset.layerId}
-                  />
-                ))
-              : null}
-            {children ? (
-              <ToolcraftProductSceneSurface frame={canvasFrame}>
-                {children}
-              </ToolcraftProductSceneSurface>
-            ) : null}
-          </CanvasSceneSurface>
+      <CanvasViewportSizeProvider size={viewportSize}>
+        <CanvasWorkspaceBackground />
+        {canvasFrame.kind === "infinite" && infiniteCanvasContent ? (
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            data-toolcraft-infinite-canvas-content=""
+          >
+            {infiniteCanvasContent}
+          </div>
         ) : null}
-      </CanvasViewportWorld>
+        <CanvasViewportWorld>
+          {renderEditableCanvas ? (
+            <CanvasSceneSurface frame={canvasFrame}>
+              {finiteCanvasBackgroundColor && canvasFrame.kind === "finite" ? (
+                <FiniteCanvasBackgroundLayer
+                  color={finiteCanvasBackgroundColor}
+                  size={canvasFrame.size}
+                />
+              ) : null}
+              <ToolcraftModelCanvasLayers
+                dispatch={dispatch}
+                operationTargets={directCanvasModelOperationTargets}
+                operationSource={sourceAssetCoordinator}
+                suppressedTargets={suppressedModelTargets}
+              />
+              {renderDefaultMedia
+                ? visibleMediaAssets.map((mediaAsset) => (
+                    <CanvasDefaultMediaLayer
+                      dispatch={dispatch}
+                      key={mediaAsset.id}
+                      mediaAsset={mediaAsset}
+                      selected={selectedLayerId === mediaAsset.layerId}
+                    />
+                  ))
+                : null}
+              {children ? (
+                <ToolcraftProductSceneSurface frame={canvasFrame}>
+                  {children}
+                  <ToolcraftCanvasMasksLayer />
+                </ToolcraftProductSceneSurface>
+              ) : null}
+            </CanvasSceneSurface>
+          ) : null}
+        </CanvasViewportWorld>
+      </CanvasViewportSizeProvider>
       <ToolcraftCanvasHandleLayers />
       {uploadStatus || uploadFeedback ? (
         <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 flex max-w-[min(32rem,calc(100%-1.5rem))] -translate-x-1/2 flex-col gap-1 border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-2 text-center text-xs leading-snug shadow-sm">

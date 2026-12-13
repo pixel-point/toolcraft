@@ -33,7 +33,7 @@ export type ToolcraftInputControlFields = {
   segmented: ChoiceFields & { variant?: "default" | "dots" };
   tabs: ChoiceFields;
   text: TextFields;
-  code: TextFields;
+  textarea: TextFields;
   anchorGrid: { defaultValue?: string };
   vector: {
     coordinateMode?: ToolcraftVectorCoordinateMode;

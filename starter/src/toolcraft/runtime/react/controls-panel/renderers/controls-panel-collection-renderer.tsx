@@ -80,7 +80,10 @@ function CollectionActionsControl({
   });
 
   return (
-    <div className="min-w-0 space-y-3" data-slot="collection-actions-control">
+    <div
+      className={items.length > 0 ? "min-w-0 space-y-3" : "min-w-0"}
+      data-slot="collection-actions-control"
+    >
       <CollectionActions
         addLabel={control.addLabel ?? `Add ${getCollectionItemBaseLabel(control)}`}
         canAdd={canAdd}
@@ -110,45 +113,47 @@ function CollectionActionsControl({
           control.removeLabel ?? `Remove ${getCollectionItemBaseLabel(control)}`
         }
       />
-      <ControlsPanelCollectionItems
-        control={control}
-        items={items}
-        onItemChange={(index, nextValue, meta, fieldName, fieldId, fieldValue) => {
-          if (fieldId === undefined) {
-            updateCollectionItem({
-              control,
-              fieldName,
-              index,
-              items,
-              meta,
-              name,
-              nextValue,
-              setControlValue,
+      {items.length > 0 ? (
+        <ControlsPanelCollectionItems
+          control={control}
+          items={items}
+          onItemChange={(index, nextValue, meta, fieldName, fieldId, fieldValue) => {
+            if (fieldId === undefined) {
+              updateCollectionItem({
+                control,
+                fieldName,
+                index,
+                items,
+                meta,
+                name,
+                nextValue,
+                setControlValue,
+              });
+              return;
+            }
+            dispatchCommand({
+              fieldId,
+              history: meta?.history,
+              historyGroup: meta?.historyGroup,
+              ...(control.identityField ? { itemId: getToolcraftCollectionItemIdentity(control, items[index], index) as string } : { itemIndex: index }),
+              label: fieldName,
+              target: control.target,
+              type: "controls.setCollectionItemField",
+              value: fieldValue,
             });
-            return;
+          }}
+          onSelectItem={(index) =>
+            dispatchCommand({
+              ...(control.identityField ? { itemId: getToolcraftCollectionItemIdentity(control, items[index], index) as string } : { itemIndex: index }),
+              target: control.target,
+              type: "controls.selectCollectionItem",
+            })
           }
-          dispatchCommand({
-            fieldId,
-            history: meta?.history,
-            historyGroup: meta?.historyGroup,
-            ...(control.identityField ? { itemId: getToolcraftCollectionItemIdentity(control, items[index], index) as string } : { itemIndex: index }),
-            label: fieldName,
-            target: control.target,
-            type: "controls.setCollectionItemField",
-            value: fieldValue,
-          });
-        }}
-        onSelectItem={(index) =>
-          dispatchCommand({
-            ...(control.identityField ? { itemId: getToolcraftCollectionItemIdentity(control, items[index], index) as string } : { itemIndex: index }),
-            target: control.target,
-            type: "controls.selectCollectionItem",
-          })
-        }
-        selectedIndex={typeof selectedItemIndex === "number" ? selectedItemIndex : null}
-        slotPrefix="collection-actions"
-        withFieldKeyframeAction={withFieldKeyframeAction}
-      />
+          selectedIndex={typeof selectedItemIndex === "number" ? selectedItemIndex : null}
+          slotPrefix="collection-actions"
+          withFieldKeyframeAction={withFieldKeyframeAction}
+        />
+      ) : null}
     </div>
   );
 }

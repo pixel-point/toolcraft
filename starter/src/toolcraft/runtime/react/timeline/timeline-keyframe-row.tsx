@@ -59,7 +59,7 @@ function formatTimelineSeconds(value: number): string {
 function getTimelineKeyframePositionStyle(
   timeSeconds: number,
   durationSeconds: number,
-): CSSProperties {
+): Pick<CSSProperties, 'left'> {
   const ratio = Math.max(0, Math.min(1, timeSeconds / durationSeconds));
 
   return getTimelineCalcPositionStyle(ratio, timelineTrackStartVisualOffsetPx * (1 - ratio));

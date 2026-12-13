@@ -1,26 +1,16 @@
 #!/usr/bin/env node
 
-import { execFile } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { promisify } from "node:util";
 
 import { activateLatestRendererProvider } from "./toolcraft-renderer-activation.mjs";
+import { assertRendererProviderPlatformIntegrity } from "./toolcraft-renderer-activation-proof.mjs";
 
 import { enableRendererProvider } from "../src/toolcraft/renderer-providers/provider-config.mjs";
 
-const execFileAsync = promisify(execFile);
 const defaultAppRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
-
-async function runPlatformIntegrity(appRoot) {
-  await execFileAsync(
-    process.execPath,
-    [path.join(appRoot, "scripts/check-toolcraft-integrity.mjs"), "--platform-only"],
-    { cwd: appRoot },
-  );
-}
 
 function createStagingPath(packageJsonPath) {
   return path.join(
@@ -36,7 +26,7 @@ export async function configureRendererProvider({
   providerId,
 }) {
   const resolvedAppRoot = path.resolve(appRoot);
-  await runPlatformIntegrity(resolvedAppRoot);
+  await assertRendererProviderPlatformIntegrity(resolvedAppRoot);
 
   const catalogPath = path.join(
     resolvedAppRoot,
@@ -133,7 +123,7 @@ async function runCli() {
       ? 'Renderer provider "vgpu" enabled.'
       : 'Renderer provider "vgpu" already enabled.',
   );
-  if (result.version) console.log(`VGPU ${result.version}: exact dependencies installed and compatibility verified.`);
+  if (result.version) console.log(`VGPU ${result.version}: exact dependencies installed; adapter types verified.`);
   if (result.installCommand) console.log(result.installCommand);
 }
 

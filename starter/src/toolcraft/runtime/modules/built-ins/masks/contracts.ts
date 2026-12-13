@@ -13,7 +13,7 @@ export type ToolcraftMaskItem = Readonly<{
   rotation: number;
   feather: number;
   opacity: number;
-  enabled: boolean;
+  enabled?: boolean;
   edgeMetric: ToolcraftMaskEdgeMetric;
 }>;
 /** Evaluated mathematical output, never a second authored document. */

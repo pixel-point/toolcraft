@@ -3,7 +3,6 @@ import * as React from "react";
 import {
   AnchorGrid,
   Checkbox,
-  CodeTextarea,
   RangeInput,
   RangeSlider,
   Segmented,
@@ -11,6 +10,7 @@ import {
   Slider,
   Switch,
   TabsControl,
+  TextareaControl,
   TextInput,
   Vector,
   type ControlChangeMeta,
@@ -115,15 +115,20 @@ export function renderBasicControl({
         />
       );
 
-    case "code":
+    case "textarea":
       return withKeyframeLabelAction({
         children: (
-          <CodeTextarea
+          <TextareaControl
             defaultValue={asString(control.defaultValue, asString(value))}
             key={id}
             name={name}
             onValueChange={commit}
             showLabel={control.label !== false}
+            textValueKind={
+              control.textValueKind === "structured"
+                ? "structured"
+                : "multiline"
+            }
             value={asString(value)}
           />
         ),

@@ -16,6 +16,7 @@ import {
 } from "./slider-marker-policy";
 import type {
   ResolvedToolcraftControlSchema,
+  ToolcraftCanonicalControlSchema,
   ToolcraftCollectionItemControlSchema,
   ToolcraftControlSchema,
   ToolcraftModelFileDropSchema,
@@ -39,6 +40,22 @@ const modelOnlyControlFieldNames = [
   "modelLimits",
   "topologyProfile",
 ] as const;
+
+function normalizeLegacyCodeControlSchema(
+  control: ToolcraftControlSchema,
+): ToolcraftCanonicalControlSchema {
+  if (control.type !== "code") {
+    return control as ToolcraftCanonicalControlSchema;
+  }
+
+  const { type: _legacyType, ...legacyFields } = control;
+
+  return {
+    ...legacyFields,
+    textValueKind: control.textValueKind ?? "structured",
+    type: "textarea",
+  } as ToolcraftCanonicalControlSchema;
+}
 
 function assertRequiredControlStringField(
   control: ToolcraftControlSchema,
@@ -391,7 +408,10 @@ function normalizeFileDropControlSchema(
 function normalizeControlSchema(
   control: ToolcraftControlSchema,
 ): ResolvedToolcraftControlSchema {
-  const controlSnapshot: ToolcraftControlSchema = { ...control };
+  const authoredControlSnapshot: ToolcraftControlSchema = { ...control };
+  const controlSnapshot = normalizeLegacyCodeControlSchema(
+    authoredControlSnapshot,
+  );
 
   assertRequiredControlStringField(controlSnapshot, "type");
   assertRequiredControlStringField(controlSnapshot, "target");

@@ -693,7 +693,6 @@ export const TOOLCRAFT_CONTROL_VALUE_CODEC_REGISTRY = {
     kind: "codec",
   },
   checkbox: { codec: decodeBoolean, kind: "codec" },
-  code: { codec: decodeString, kind: "codec" },
   collectionActions: { codec: decodeCollection, kind: "codec" },
   color: { codec: decodeColor, kind: "codec" },
   colorOpacity: { codec: decodeColorOpacity, kind: "codec" },
@@ -728,6 +727,7 @@ export const TOOLCRAFT_CONTROL_VALUE_CODEC_REGISTRY = {
   switch: { codec: decodeBoolean, kind: "codec" },
   tabs: { codec: decodeOption, kind: "codec" },
   text: { codec: decodeString, kind: "codec" },
+  textarea: { codec: decodeString, kind: "codec" },
   vector: { codec: decodeVector, kind: "codec" },
 } as const satisfies {
   [K in ToolcraftBuiltInControlType]: ToolcraftControlValueCodecDecision<K>;

@@ -10,20 +10,24 @@ import {
   type ControlValueChangeHandler,
 } from "../control-types";
 
-export type CodeTextareaControlProps = {
+export type TextareaControlValueKind = "multiline" | "structured";
+
+export type TextareaControlProps = {
   defaultValue?: string;
   name: string;
   onValueChange?: ControlValueChangeHandler<string>;
   showLabel?: boolean;
+  textValueKind?: TextareaControlValueKind;
   value: string;
 };
 
-export function CodeTextareaControl({
+export function TextareaControl({
   name,
   onValueChange,
   showLabel = true,
+  textValueKind = "multiline",
   value,
-}: CodeTextareaControlProps): React.JSX.Element {
+}: TextareaControlProps): React.JSX.Element {
   const [currentValue, setCurrentValue] = React.useState(value);
   const valueRef = React.useRef(value);
   const liveHistoryGroupRef = React.useRef<string | null>(null);
@@ -34,7 +38,9 @@ export function CodeTextareaControl({
   }, [value]);
 
   function getLiveHistoryMeta(): ControlChangeMeta {
-    liveHistoryGroupRef.current ??= createControlHistoryGroupId(`code:${name}`);
+    liveHistoryGroupRef.current ??= createControlHistoryGroupId(
+      `textarea:${name}`,
+    );
 
     return {
       history: "merge",
@@ -70,7 +76,10 @@ export function CodeTextareaControl({
       ) : null}
       <Textarea
         aria-label={name}
-        className="max-h-[calc(12lh+12px)] min-h-[84px] overflow-y-auto font-mono"
+        className={`max-h-[calc(12lh+12px)] min-h-[84px] overflow-y-auto${
+          textValueKind === "structured" ? " font-mono" : ""
+        }`}
+        data-text-value-kind={textValueKind}
         onBlur={finishLiveHistoryGroup}
         onChange={(event) => updateValue(event.target.value)}
         onKeyDown={(event) => {
@@ -90,5 +99,20 @@ export function CodeTextareaControl({
         value={currentValue}
       />
     </Field>
+  );
+}
+
+/** @deprecated Use TextareaControlProps. */
+export type CodeTextareaControlProps = TextareaControlProps;
+
+/** @deprecated Use TextareaControl with textValueKind="structured". */
+export function CodeTextareaControl(
+  props: CodeTextareaControlProps,
+): React.JSX.Element {
+  return (
+    <TextareaControl
+      {...props}
+      textValueKind={props.textValueKind ?? "structured"}
+    />
   );
 }

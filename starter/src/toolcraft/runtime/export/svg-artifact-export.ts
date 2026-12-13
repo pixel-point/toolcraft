@@ -14,6 +14,10 @@ import {
   type ToolcraftArtifactDownloadResult,
 } from "./artifact-download";
 import {
+  stripToolcraftSvgXmlDeclaration,
+  writeToolcraftSvgToClipboard,
+} from "./artifact-clipboard";
+import {
   createToolcraftArtifactFrameState,
   getToolcraftArtifactTimelineProgress,
 } from "./artifact-frame-state";
@@ -52,9 +56,35 @@ export type ToolcraftSvgArtifactExportRequest = Readonly<{
   visibility: ToolcraftRuntimeSceneVisibility;
 }>;
 
-export async function exportToolcraftSvgArtifact(
-  request: ToolcraftSvgArtifactExportRequest,
-): Promise<ToolcraftSvgArtifactExportResult> {
+export type ToolcraftSvgArtifactCopyRequest = Readonly<{
+  boundsProvider: ToolcraftProductSceneBoundsProvider | undefined;
+  copyArtifact?: (sourcePromise: Promise<string>) => Promise<void>;
+  rendererPipeline: ToolcraftRendererPipelineClient | null;
+  reportProgress: (progress: number) => void;
+  signal: AbortSignal;
+  state: ReadonlyToolcraftState;
+  svgExportRenderer: ToolcraftProductSvgExportRenderer;
+  visibility: ToolcraftRuntimeSceneVisibility;
+}>;
+
+type RenderedSvgArtifact = Readonly<{
+  height: number;
+  source: string;
+  vectorElementCount: number;
+  width: number;
+}>;
+
+async function renderToolcraftSvgArtifact(
+  request: Readonly<{
+    boundsProvider: ToolcraftProductSceneBoundsProvider | undefined;
+    rendererPipeline: ToolcraftRendererPipelineClient | null;
+    reportProgress: (progress: number) => void;
+    signal: AbortSignal;
+    state: ReadonlyToolcraftState;
+    svgExportRenderer: ToolcraftProductSvgExportRenderer;
+    visibility: ToolcraftRuntimeSceneVisibility;
+  }>,
+): Promise<RenderedSvgArtifact> {
   request.signal.throwIfAborted();
   const frameState = createToolcraftArtifactFrameState(
     request.state,
@@ -110,11 +140,24 @@ export async function exportToolcraftSvgArtifact(
     document: svgDocument,
     frame: scenePlan.outputFrame,
   });
-  const blob = new Blob([serialized.source], {
-    type: "image/svg+xml;charset=utf-8",
-  });
   request.reportProgress(0.9);
   request.signal.throwIfAborted();
+
+  return {
+    height: scenePlan.outputFrame.height,
+    source: serialized.source,
+    vectorElementCount: serialized.vectorElementCount,
+    width: scenePlan.outputFrame.width,
+  };
+}
+
+export async function exportToolcraftSvgArtifact(
+  request: ToolcraftSvgArtifactExportRequest,
+): Promise<ToolcraftSvgArtifactExportResult> {
+  const rendered = await renderToolcraftSvgArtifact(request);
+  const blob = new Blob([rendered.source], {
+    type: "image/svg+xml;charset=utf-8",
+  });
   (request.downloadArtifact ?? downloadToolcraftArtifact)({
     blob,
     extension: ".svg",
@@ -125,9 +168,38 @@ export async function exportToolcraftSvgArtifact(
   return Object.freeze({
     byteLength: blob.size,
     extension: ".svg",
-    height: scenePlan.outputFrame.height,
+    height: rendered.height,
     mediaType: "image/svg+xml",
-    vectorElementCount: serialized.vectorElementCount,
-    width: scenePlan.outputFrame.width,
+    vectorElementCount: rendered.vectorElementCount,
+    width: rendered.width,
+  });
+}
+
+export async function copyToolcraftSvgArtifact(
+  request: ToolcraftSvgArtifactCopyRequest,
+): Promise<ToolcraftSvgArtifactExportResult> {
+  request.signal.throwIfAborted();
+  const renderPromise = renderToolcraftSvgArtifact(request);
+  const sourcePromise = renderPromise.then((rendered) => rendered.source);
+  const copyPromise = (request.copyArtifact ?? writeToolcraftSvgToClipboard)(
+    sourcePromise,
+  );
+  await copyPromise;
+  const rendered = await renderPromise;
+  request.signal.throwIfAborted();
+  request.reportProgress(1);
+
+  const copiedSource = stripToolcraftSvgXmlDeclaration(rendered.source);
+  const byteLength = new Blob([copiedSource], {
+    type: "image/svg+xml;charset=utf-8",
+  }).size;
+
+  return Object.freeze({
+    byteLength,
+    extension: ".svg",
+    height: rendered.height,
+    mediaType: "image/svg+xml",
+    vectorElementCount: rendered.vectorElementCount,
+    width: rendered.width,
   });
 }

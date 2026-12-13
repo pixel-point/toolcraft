@@ -9,15 +9,15 @@ type TrimWhitespace = " " | "\t" | "\n" | "\r" | "\v" | "\f" | "\u00a0" | "\u168
   | "\u2007" | "\u2008" | "\u2009" | "\u200a" | "\u2028" | "\u2029" | "\u202f"
   | "\u205f" | "\u3000" | "\ufeff";
 type ValidCustomName<Name extends string> = string extends Name ? never
-  : Name extends ToolcraftBuiltInControlType | "" | `${TrimWhitespace}${string}` | `${string}${TrimWhitespace}`
+  : Name extends ToolcraftBuiltInControlType | "code" | "" | `${TrimWhitespace}${string}` | `${string}${TrimWhitespace}`
     ? never : Name;
 
 /** Source registration only: the exact renderer key and persisted targets are unchanged. */
 export function defineToolcraftCustomControlType<const Name extends string>(
   name: Name & ValidCustomName<Name>,
 ): ToolcraftCustomControlType<Name> {
-  if (typeof name !== "string" || !name.trim() || name.trim() !== name || isToolcraftBuiltInControlType(name)) {
-    throw new Error("Custom control name must be nonempty, trimmed and not built-in.");
+  if (typeof name !== "string" || !name.trim() || name.trim() !== name || name === "code" || isToolcraftBuiltInControlType(name)) {
+    throw new Error("Custom control name must be nonempty, trimmed and not reserved.");
   }
   const validatedName: Name = name;
   return validatedName as ToolcraftCustomControlType<Name>;

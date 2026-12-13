@@ -1,4 +1,11 @@
 "use client";
 
-export { CodeTextareaControl } from "./code-textarea-control";
-export type { CodeTextareaControlProps } from "./code-textarea-control";
+export {
+  CodeTextareaControl,
+  TextareaControl,
+} from "./code-textarea-control";
+export type {
+  CodeTextareaControlProps,
+  TextareaControlProps,
+  TextareaControlValueKind,
+} from "./code-textarea-control";

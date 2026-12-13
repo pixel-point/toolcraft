@@ -243,7 +243,7 @@ export function inspectRendererProvider(input) {
 export function enableRendererProvider(input) {
   const inspection = inspectRendererProvider(input);
   if (inspection.provider.resolutionPolicy === "latest-stable" && inspection.provider.dependencies.length === 0) {
-    throw new TypeError("VGPU activation requires automatic latest-stable resolution and compatibility checks.");
+    throw new TypeError("VGPU activation requires automatic latest-stable resolution and adapter type checking.");
   }
   const conflict = inspection.mismatchedDependencies[0];
   if (conflict) {

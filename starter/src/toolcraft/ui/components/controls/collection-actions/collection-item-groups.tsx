@@ -8,8 +8,12 @@ export type CollectionItemGroupsProps = {
 
 export function CollectionItemGroups({
   children,
-}: CollectionItemGroupsProps): React.JSX.Element {
+}: CollectionItemGroupsProps): React.JSX.Element | null {
   const groups = React.Children.toArray(children);
+
+  if (groups.length === 0) {
+    return null;
+  }
 
   return (
     <div className="min-w-0" data-slot="collection-item-groups">

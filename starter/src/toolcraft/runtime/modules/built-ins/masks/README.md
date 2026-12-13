@@ -1,9 +1,19 @@
 # Soft ellipse masks
 
-`masksModule({ spatialFields: "read-only" })` opts a product into the trusted
-`foreground.soft-ellipses` capability. It contributes one `product-settings`
-section before artifact settings. It does not register a renderer, enable
-Layers, or affect products that omit the module.
+`masksModule({ guideSurface: "canvas" })` (for standalone apps with interactive
+canvas guides) or `masksModule({ spatialFields: "read-only" })` (for embedded
+host interaction) opts a product into the trusted `foreground.soft-ellipses`
+capability. It contributes one `product-settings` section before artifact
+settings: `Masks` (`masks.items`) appears first, and the inline `Apply` / `Show`
+toggles (the only switches in the section — per-item `Active` is omitted) render
+at the bottom only when at least one mask has been added. When `guideSurface: "canvas"`
+is enabled, `CanvasShell` automatically mounts `ToolcraftMasksOverlay` inside
+`ToolcraftProductSceneSurface` for outline-only guides (no background tint fill)
+with draggable ellipse body movement (so dragging over an ellipse moves that mask
+without clicking through to the scene) and independent Move / Width / Height / Rotate
+handles (width and height handles resize their own axis without proportional
+constraint). It does not register a renderer, enable Layers, or affect products
+that omit the module.
 
 The common collection owns `masks.items` with `identityField: "id"`, up to 16
 items. Add creates identity in the command facade before reduction. Select,

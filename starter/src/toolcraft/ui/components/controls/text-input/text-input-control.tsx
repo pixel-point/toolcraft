@@ -113,7 +113,7 @@ function TextInputControlField({
         id={inputId}
         disabled={disabled}
         aria-label={showLabel ? undefined : name}
-        className="font-mono"
+        className="font-sans"
         onBlur={commitOnBlur ? () => commitValue() : finishLiveHistoryGroup}
         onChange={(event) => updateValue(event.target.value)}
         onKeyDown={

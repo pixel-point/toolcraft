@@ -3,7 +3,7 @@ import type { ToolcraftAuthoredEdit } from "../../../../state/authored-edit";
 import type { ToolcraftCommand, ToolcraftState } from "../../../../state/types";
 import { toolcraftMaskTargets, type ToolcraftMaskReferenceFrame } from "../contracts";
 import { getToolcraftEvaluatedMasks, readToolcraftMaskItems } from "./geometry";
-import { maskHandleId, maskHandles, maskHandleValue, type ToolcraftMaskHandleOperation } from "./handles";
+import { maskHandleFieldUpdates, maskHandleId, maskHandles, type ToolcraftMaskHandleOperation } from "./handles";
 
 /** App-owned command binding; the host receives only neutral geometry and never mask values. */
 export function createToolcraftMaskInteraction(port: {
@@ -52,8 +52,20 @@ export function createToolcraftMaskInteraction(port: {
         port.dispatch({ type: "controls.setValue", target: toolcraftMaskTargets.selection, value: item.id, history: "skip" });
         const edit = port.beginEdit();
         gesture = { id: event.gestureId, handleId: event.handleId, sequence: event.sequence, edit, apply(point) {
-          const { field, value } = maskHandleValue(operation, item, ellipse, reference, event.point, point);
-          edit.update({ type: "controls.setCollectionItemField", target: toolcraftMaskTargets.items, itemId: item.id, fieldId: field, value, label: `Edit mask ${field}` });
+          const updates = maskHandleFieldUpdates(operation, item, ellipse, reference, event.point, point);
+          if (updates.length === 1) {
+            const { field, value } = updates[0]!;
+            edit.update({ type: "controls.setCollectionItemField", target: toolcraftMaskTargets.items, itemId: item.id, fieldId: field, value, label: `Edit mask ${field}` });
+            return;
+          }
+          const currentItems = readToolcraftMaskItems(port.readLive().values[toolcraftMaskTargets.items]);
+          const nextItems = currentItems.map(existing => {
+            if (existing.id !== item.id) return existing;
+            const patched: Record<string, unknown> = { ...existing };
+            for (const u of updates) patched[u.field] = u.value;
+            return patched;
+          });
+          edit.update({ type: "controls.setValue", target: toolcraftMaskTargets.items, value: nextItems, label: "Resize mask width" });
         } };
         return;
       }

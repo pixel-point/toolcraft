@@ -12,6 +12,7 @@ import type {
   ToolcraftActionSchema,
 } from "../../../schema/types";
 import { isToolcraftArtifactExportAction } from "../../../schema/artifact-export-actions";
+import { isToolcraftRuntimeClipboardAction } from "../../../export/still-export-actions";
 import type {
   ToolcraftCommand,
   ToolcraftState,
@@ -199,7 +200,7 @@ export function useControlsPanelActions({
 
   function runAction(
     action: ToolcraftActionSchema,
-    options: { trackFooterPending?: boolean } = {},
+    options: { onCompleted?: () => void; trackFooterPending?: boolean } = {},
   ): void {
     const actionId = nextActionIdRef.current;
     nextActionIdRef.current += 1;
@@ -210,7 +211,9 @@ export function useControlsPanelActions({
         setPanelActionFeedback(feedback);
       }
     };
-    const runtimeOwnsExport = isToolcraftArtifactExportAction(action);
+    const runtimeOwnsExport =
+      isToolcraftArtifactExportAction(action) ||
+      isToolcraftRuntimeClipboardAction(action);
     const command = runtimeOwnsExport
       ? null
       : action.command ?? (onPanelAction ? null : getActionCommand(action));
@@ -272,13 +275,25 @@ export function useControlsPanelActions({
     if (footerActionProgressTracker) {
       footerActionProgressTracker.trackResult(result);
     } else if (isPromiseLike(result)) {
-      void Promise.resolve(result).catch((error: unknown) => {
-        if (error instanceof ToolcraftSceneExportError || error instanceof ToolcraftArtifactExportError) {
-          reportFeedback(error.feedback);
-        } else {
-          console.error("Toolcraft panel action failed.", error);
-        }
-      });
+      void Promise.resolve(result)
+        .then((outcome) => {
+          if (
+            runtimeOwnsExport &&
+            typeof outcome === "object" &&
+            outcome !== null &&
+            "status" in outcome &&
+            (outcome as { status?: unknown }).status === "completed"
+          ) {
+            options.onCompleted?.();
+          }
+        })
+        .catch((error: unknown) => {
+          if (error instanceof ToolcraftSceneExportError || error instanceof ToolcraftArtifactExportError) {
+            reportFeedback(error.feedback);
+          } else {
+            console.error("Toolcraft panel action failed.", error);
+          }
+        });
     }
   }
 

@@ -36,7 +36,6 @@ export const TOOLCRAFT_CONTROL_RENDERER_REGISTRY = {
   aspectRatio: "basic",
   channelMixer: "compound",
   checkbox: "basic",
-  code: "basic",
   collectionActions: "collection",
   sourceCollection: "collection",
   color: "compound",
@@ -58,6 +57,7 @@ export const TOOLCRAFT_CONTROL_RENDERER_REGISTRY = {
   switch: "basic",
   tabs: "basic",
   text: "basic",
+  textarea: "basic",
   vector: "basic",
 } as const satisfies Record<
   ToolcraftBuiltInControlType,

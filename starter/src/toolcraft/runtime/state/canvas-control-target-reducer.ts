@@ -12,6 +12,7 @@ import {
 import {
   applyToolcraftCanvasAspectRatioToSize,
   asToolcraftCanvasSizeDimension,
+  getToolcraftCanvasAspectRatioFromSize,
   getToolcraftCanvasAspectRatioPresetSize,
   getToolcraftResetCanvasSize,
   normalizeToolcraftCanvasAspectRatioValue,
@@ -224,7 +225,9 @@ function reduceCanvasDimensionControlValue(
     state.values[toolcraftCanvasAspectRatioTarget],
     state.canvas.size,
   );
-  const size = hasAspectRatioControl
+  const preservesPresetAspectRatio =
+    hasAspectRatioControl && aspectRatio.mode === "preset";
+  const size = preservesPresetAspectRatio
     ? applyToolcraftCanvasAspectRatioToSize({
         anchor: dimension,
         ratio: aspectRatio,
@@ -232,6 +235,9 @@ function reduceCanvasDimensionControlValue(
         value: dimensionValue,
       })
     : { ...state.canvas.size, [dimension]: dimensionValue };
+  const nextAspectRatio = preservesPresetAspectRatio
+    ? aspectRatio
+    : getToolcraftCanvasAspectRatioFromSize(size);
   const otherTarget =
     dimension === "width"
       ? toolcraftCanvasSizeHeightTarget
@@ -241,7 +247,12 @@ function reduceCanvasDimensionControlValue(
   if (
     toolcraftCanvasSizesEqual(state.canvas.size, size) &&
     state.values[command.target] === size[dimension] &&
-    state.values[otherTarget] === otherValue
+    state.values[otherTarget] === otherValue &&
+    (!hasAspectRatioControl ||
+      toolcraftCanvasAspectRatioValuesEqual(
+        state.values[toolcraftCanvasAspectRatioTarget],
+        nextAspectRatio,
+      ))
   ) {
     return { handled: true, state };
   }
@@ -251,7 +262,7 @@ function reduceCanvasDimensionControlValue(
     state: commitCanvasControlPatch(state, command, {
       after: {
         ...(hasAspectRatioControl
-          ? { [toolcraftCanvasAspectRatioTarget]: aspectRatio }
+          ? { [toolcraftCanvasAspectRatioTarget]: nextAspectRatio }
           : {}),
         "canvas.size": size,
         [command.target]: size[dimension],

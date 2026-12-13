@@ -52,7 +52,7 @@ export function readToolcraftStillExportFormat(
   return value === "svg" || value === "png" || value === "jpg" ? value : null;
 }
 
-function resolveImageResolution(
+export function resolveToolcraftImageExportResolution(
   state: ReadonlyToolcraftState,
 ): ToolcraftImageExportPresetResolution {
   const value = getSettingValue(
@@ -92,7 +92,7 @@ export function resolveToolcraftImageExportSettings(
     format:
       readToolcraftImageExportFormat(state) ??
       invalidSetting(toolcraftImageExportFormatTarget),
-    resolution: resolveImageResolution(state),
+    resolution: resolveToolcraftImageExportResolution(state),
   });
 }
 

@@ -1,6 +1,11 @@
 import { parseRendererProviderExactVersion } from "./release-codec.mjs";
 
-export const rendererProviderActivationChecks = Object.freeze([
+export const rendererProviderActivationChecks = Object.freeze(["adapter-types"]);
+// Schema-v1 history is independent of future diagnostic check additions.
+export const rendererProviderLegacyCompatibilityChecks = Object.freeze([
+  "wgsl-check", "adapter-types", "adapter-tests", "surface-browser",
+]);
+export const rendererProviderCompatibilityChecks = Object.freeze([
   "wgsl-check", "adapter-types", "adapter-tests", "surface-browser",
 ]);
 export const rendererProviderDependencyNames = Object.freeze(["vgpu", "@vgpu/wgsl"]);
@@ -24,11 +29,14 @@ export function parseVersionlessRendererProvider(value) {
 }
 
 export function parseRendererProviderResolution(value) {
-  closedRecord(value, ["schemaVersion", "resolvedAt", "compatibilitySourceHash", "dependencies", "checks"], "app renderer resolution");
-  if (value.schemaVersion !== 1 || !/^[a-f0-9]{64}$/u.test(value.compatibilitySourceHash) ||
+  const legacy = value?.schemaVersion === 1;
+  const hashKey = legacy ? "compatibilitySourceHash" : "activationSourceHash";
+  const checks = legacy ? rendererProviderLegacyCompatibilityChecks : rendererProviderActivationChecks;
+  closedRecord(value, ["schemaVersion", "resolvedAt", hashKey, "dependencies", "checks"], "app renderer resolution");
+  if (value.schemaVersion !== (legacy ? 1 : 2) || !/^[a-f0-9]{64}$/u.test(value[hashKey]) ||
       !Number.isFinite(Date.parse(value.resolvedAt)) || new Date(value.resolvedAt).toISOString() !== value.resolvedAt ||
-      JSON.stringify(value.checks) !== JSON.stringify(rendererProviderActivationChecks)) {
-    throw new TypeError("Invalid app renderer compatibility record.");
+      JSON.stringify(value.checks) !== JSON.stringify(checks)) {
+    throw new TypeError("Invalid app renderer activation record.");
   }
   if (!Array.isArray(value.dependencies) || value.dependencies.length !== 2) {
     throw new TypeError("App renderer resolution requires both dependency roles.");
@@ -43,7 +51,7 @@ export function parseRendererProviderResolution(value) {
     return Object.freeze({ ...entry });
   });
   if (dependencies[0].version !== dependencies[1].version) throw new TypeError("VGPU dependency roles must be aligned.");
-  return Object.freeze({ ...value, dependencies: Object.freeze(dependencies), checks: rendererProviderActivationChecks });
+  return Object.freeze({ ...value, dependencies: Object.freeze(dependencies), checks });
 }
 
 export function resolveRendererProviderDefinition(provider, packageJson) {

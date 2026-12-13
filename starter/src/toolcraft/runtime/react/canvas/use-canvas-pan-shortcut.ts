@@ -2,8 +2,20 @@
 
 import * as React from "react";
 
+const nonTextInputTypes = [
+  "range",
+  "checkbox",
+  "radio",
+  "button",
+  "submit",
+  "reset",
+  "color",
+  "file",
+  "image",
+] as const;
+const sliderControlSelector = 'input[type="range"],[role="slider"]';
 const keyboardEditorSelector = [
-  "input",
+  `input${nonTextInputTypes.map((type) => `:not([type="${type}"])`).join("")}`,
   "textarea",
   "select",
   '[contenteditable]:not([contenteditable="false"])',
@@ -12,6 +24,7 @@ const keyboardEditorSelector = [
 const keyboardControlSelector = [
   "button",
   "a[href]",
+  ...nonTextInputTypes.map((type) => `input[type="${type}"]`),
   '[role="button"]',
   '[role="slider"]',
   '[role="combobox"]',
@@ -50,9 +63,15 @@ export function useCanvasPanShortcut({
       const control = target instanceof Element
         ? target.closest(keyboardControlSelector)
         : null;
+      const isSliderControl = target instanceof Element
+        ? target.closest(sliderControlSelector) !== null
+        : false;
       // Keyboard navigation takes priority even if the parked pointer happens
       // to be over the canvas. A pointer-focused button is not a keyboard claim.
-      if (control && keyboardNavigation) return false;
+      // Range sliders do not activate on Space, so hovering the canvas yields Space immediately.
+      if (control && keyboardNavigation && !(isSliderControl && viewport.matches(":hover"))) {
+        return false;
+      }
       // A clicked panel button may keep focus after the pointer returns to the
       // scene. The hand tool must not require an extra canvas click in that case.
       if (viewport.matches(":hover")) return true;

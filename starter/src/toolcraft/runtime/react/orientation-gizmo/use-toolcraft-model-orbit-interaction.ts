@@ -20,7 +20,7 @@ export type ToolcraftModelOrbitHitTest = (
 
 export type ToolcraftModelOrbitInteractionOptions = {
   enabled?: boolean;
-  hitTest: ToolcraftModelOrbitHitTest;
+  hitTest?: ToolcraftModelOrbitHitTest;
   historyLabel?: string;
   target: string;
 };
@@ -163,7 +163,7 @@ export function useToolcraftModelOrbitInteraction<
       if (
         !enabled ||
         !isUnmodifiedPrimaryPointer(event) ||
-        !hitTest(event.clientX, event.clientY)
+        (hitTest !== undefined && !hitTest(event.clientX, event.clientY))
       ) {
         return;
       }
@@ -189,6 +189,13 @@ export function useToolcraftModelOrbitInteraction<
       });
       if (!interaction) {
         return;
+      }
+      const activeElement = event.currentTarget.ownerDocument.activeElement;
+      if (
+        activeElement instanceof HTMLElement &&
+        !event.currentTarget.contains(activeElement)
+      ) {
+        activeElement.blur();
       }
       event.preventDefault();
       event.stopPropagation();

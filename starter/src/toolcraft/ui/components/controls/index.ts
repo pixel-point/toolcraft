@@ -32,11 +32,14 @@ export type {
 } from "./boolean";
 export {
   CodeTextareaControl,
+  TextareaControl,
   CodeTextareaControl as CodeTextarea,
 } from "./code-textarea";
 export type {
   CodeTextareaControlProps,
+  TextareaControlProps,
   CodeTextareaControlProps as CodeTextareaProps,
+  TextareaControlValueKind,
 } from "./code-textarea";
 export {
   ColorControl,

@@ -20,7 +20,7 @@ export const timelineKeyframePresenceTransition = {
 export function getTimelineCalcPositionStyle(
   ratio: number,
   pixelOffset: number,
-): CSSProperties {
+): Pick<CSSProperties, 'left'> {
   const roundedPixelOffset = Number.parseFloat(pixelOffset.toFixed(3));
   const offsetOperator = roundedPixelOffset < 0 ? '-' : '+';
 

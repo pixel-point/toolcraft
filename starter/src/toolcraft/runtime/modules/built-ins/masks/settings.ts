@@ -1,7 +1,17 @@
-import type { ToolcraftControlSchema, ToolcraftControlSectionSchema, ResolvedToolcraftControlSectionSchema } from "../../../schema/types";
+import type {
+  ToolcraftControlLayoutGroupSchema,
+  ToolcraftControlSchema,
+  ToolcraftControlSectionSchema,
+  ResolvedToolcraftControlSectionSchema,
+} from "../../../schema/types";
 import { TOOLCRAFT_MAX_MASKS, toolcraftMaskTargets, type ToolcraftMasksModuleOptions } from "./contracts";
 
-const guideDescription = "Show editing guides without changing the masked output.";
+const applyDescription = "Cuts foreground output to the masks; off keeps masks editable without cutting.";
+const guideDescription = "Show mask outlines and draggable canvas handles without changing the masked output.";
+const hasMasksApplicability = {
+  all: [{ notEquals: [], target: toolcraftMaskTargets.items }],
+  mode: "conditional",
+} as const;
 
 /** Keep one authored schema; the embedded canvas owns these spatial operations. */
 export function withToolcraftMaskCanvasInteraction(section: ResolvedToolcraftControlSectionSchema): ResolvedToolcraftControlSectionSchema {
@@ -15,15 +25,13 @@ export function withToolcraftMaskCanvasInteraction(section: ResolvedToolcraftCon
   })) };
 }
 
-export function createToolcraftMasksSettings(options: ToolcraftMasksModuleOptions = {}): Omit<ToolcraftControlSectionSchema, "id"> & { title: string; layoutGroups: [] } {
+export function createToolcraftMasksSettings(options: ToolcraftMasksModuleOptions = {}): Omit<ToolcraftControlSectionSchema, "id"> & { title: string; layoutGroups: readonly ToolcraftControlLayoutGroupSchema[] } {
   const spatial = { disabled: options.spatialFields === "read-only", description: options.spatialFields === "read-only" ? "Edit this value using the selected mask's canvas handles." : undefined };
   return {
     title: "Masks",
     layout: "standalone",
-    layoutGroups: [],
+    layoutGroups: [{ columns: 2, controls: ["apply", "show"], layout: "inline" }],
     controls: {
-      apply: { type: "switch", target: toolcraftMaskTargets.apply, label: "Apply", defaultValue: false, applicability: { mode: "always" } },
-      show: { type: "switch", target: toolcraftMaskTargets.show, label: "Show guides", defaultValue: false, disabled: options.guideSurface !== "canvas", description: options.guideSurface === "canvas" ? guideDescription : "Canvas guides are unavailable in this view.", applicability: { mode: "always" } },
       items: {
         type: "collectionActions", target: toolcraftMaskTargets.items, label: "Masks", itemLabel: "Mask", identityField: "id", selectionTarget: toolcraftMaskTargets.selection,
         defaultValue: [], minItems: 0, hardMaxItems: TOOLCRAFT_MAX_MASKS, applicability: { mode: "always" },
@@ -34,10 +42,11 @@ export function createToolcraftMasksSettings(options: ToolcraftMasksModuleOption
           rotation: { type: "slider", label: "Rotation", unit: "°", defaultValue: 0, min: -360, max: 360, step: 0.5, ...spatial },
           feather: { type: "slider", label: "Feather", unit: "%", defaultValue: 20, min: 0, max: 100, step: 1 },
           opacity: { type: "slider", label: "Opacity", unit: "%", defaultValue: 100, min: 0, max: 100, step: 1 },
-          enabled: { type: "switch", label: "Active", defaultValue: true },
           edgeMetric: { type: "select", label: "Edge metric", defaultValue: "ellipse-distance", disabled: true, description: "Preserves the falloff of imported masks.", options: [{ label: "Ellipse distance", value: "ellipse-distance" }, { label: "Normalized radius", value: "normalized-radius" }] },
         },
       } satisfies ToolcraftControlSchema,
+      apply: { type: "switch", target: toolcraftMaskTargets.apply, label: "Apply", defaultValue: false, description: applyDescription, applicability: hasMasksApplicability },
+      show: { type: "switch", target: toolcraftMaskTargets.show, label: "Show", defaultValue: false, disabled: options.guideSurface !== "canvas", description: options.guideSurface === "canvas" ? guideDescription : "Canvas guides are unavailable in this view.", applicability: hasMasksApplicability },
     },
   };
 }

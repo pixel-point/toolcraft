@@ -24,7 +24,7 @@ export function evaluateToolcraftMasks(values: Readonly<Record<string, unknown>>
     items: items.map(item => {
       const radiusX = item.radius * reference.height / 100;
       const evaluated = {
-        id: item.id, enabled: item.enabled,
+        id: item.id, enabled: item.enabled !== false,
         center: { x: reference.x + (item.position.x + 1) * reference.width / 2, y: reference.y + (1 - item.position.y) * reference.height / 2 },
         radiusX, radiusY: radiusX * item.stretch, rotationDegrees: item.rotation, opacity: item.opacity / 100,
         edge: { metric: item.edgeMetric, width: item.edgeMetric === "ellipse-distance" ? Math.max(radiusX * item.feather / 100, 0.75) : item.feather / 100 },

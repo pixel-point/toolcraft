@@ -20,6 +20,7 @@ import {
 } from "../../../export/artifact-export-settings";
 import {
   getToolcraftVisibleExportActions,
+  isToolcraftRuntimeClipboardAction,
   resolveToolcraftStillExportAction,
 } from "../../../export/still-export-actions";
 import { useToolcraftStore } from "../../app-shell/toolcraft-store-context";
@@ -29,7 +30,7 @@ import { useToolcraftDependencySelector } from "../../app-shell/toolcraft-select
 
 export type ActionControlRunAction = (
   action: ToolcraftActionSchema,
-  options?: { trackFooterPending?: boolean },
+  options?: { onCompleted?: () => void; trackFooterPending?: boolean },
 ) => void;
 
 export type ActionControlRenderArgs = {
@@ -99,6 +100,8 @@ function actionLabelsEqual(
     previous.every((label, index) => label === next[index]);
 }
 
+const COPIED_FEEDBACK_DURATION_MS = 1800;
+
 function RuntimePanelActions({
   actions,
   runAction,
@@ -107,6 +110,16 @@ function RuntimePanelActions({
   runAction: ActionControlRunAction;
 }): React.JSX.Element {
   const store = useToolcraftStore();
+  const [copiedActionValue, setCopiedActionValue] = React.useState<string | null>(null);
+  const copiedTimerRef = React.useRef<ReturnType<typeof globalThis.setTimeout> | null>(null);
+  React.useEffect(
+    () => () => {
+      if (copiedTimerRef.current !== null) {
+        globalThis.clearTimeout(copiedTimerRef.current);
+      }
+    },
+    [],
+  );
   const visibleActions = React.useMemo(
     () => getToolcraftVisibleExportActions(actions),
     [actions],
@@ -135,21 +148,45 @@ function RuntimePanelActions({
 
   return (
     <PanelActions
-      actions={visibleActions.map((action, index) => ({
-        icon: getPanelActionIcon(action),
-        name: labels[index]!,
-        value: action.value,
-        variant: getPanelActionButtonVariant(action.variant),
-      }))}
+      actions={visibleActions.map((action, index) => {
+        const isCopied = copiedActionValue === action.value;
+        return {
+          icon: isCopied ? "check" : getPanelActionIcon(action),
+          name: isCopied ? "Copied" : labels[index]!,
+          value: action.value,
+          variant: getPanelActionButtonVariant(action.variant),
+        };
+      })}
       onAction={(actionValue) => {
-        const action = actions.find((item) => item.value === actionValue);
+        const action =
+          visibleActions.find((item) => item.value === actionValue) ??
+          actions.find((item) => item.value === actionValue);
         if (action) {
+          if (copiedTimerRef.current !== null) {
+            globalThis.clearTimeout(copiedTimerRef.current);
+            copiedTimerRef.current = null;
+          }
+          setCopiedActionValue(null);
           const selectedAction = resolveToolcraftStillExportAction(
             action,
             actions,
             readToolcraftStillExportFormat(store.getState()),
           );
-          runAction(selectedAction, { trackFooterPending: true });
+          const isClipboardAction = isToolcraftRuntimeClipboardAction(selectedAction);
+          runAction(selectedAction, {
+            onCompleted: isClipboardAction
+              ? () => {
+                  setCopiedActionValue(selectedAction.value);
+                  copiedTimerRef.current = globalThis.setTimeout(() => {
+                    copiedTimerRef.current = null;
+                    setCopiedActionValue((current) =>
+                      current === selectedAction.value ? null : current,
+                    );
+                  }, COPIED_FEEDBACK_DURATION_MS);
+                }
+              : undefined,
+            trackFooterPending: true,
+          });
         }
       }}
     />

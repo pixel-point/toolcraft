@@ -28,6 +28,7 @@ export {
   Slider,
   Switch,
   TabsControl,
+  TextareaControl,
   TextInput,
   Vector,
 } from "./components/controls";
