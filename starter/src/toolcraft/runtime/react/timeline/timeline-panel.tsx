@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { PanelHoverSurface } from '@/toolcraft/ui/components/panel/internal-panel-hover';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 import type {
   ToolcraftPanelState,
@@ -31,7 +31,10 @@ import {
   timelinePanelExpandedWidthPx,
   useTimelinePanelResponsiveLayout,
 } from './timeline-panel-responsive-layout';
-import { timelineKeyframeRowHeightPx } from './timeline-panel-layout';
+import {
+  timelineKeyframeRowHeightPx,
+  timelinePanelExpandCollapseTransition,
+} from './timeline-panel-layout';
 import { useTimelineClock, useTimelineScrubber } from './timeline-playback-hooks';
 import { PanelContainer } from '../panel-host/panel-host';
 import { useToolcraftPanelBinding } from '../panel-host/use-toolcraft-panel-binding';
@@ -67,12 +70,6 @@ const timelineEmptyStateHeightPx = timelineKeyframeRowHeightPx;
 const maxVisibleTimelineKeyframeRows = 8;
 const timelineKeyframeListMaxHeightPx =
   maxVisibleTimelineKeyframeRows * timelineKeyframeRowHeightPx;
-const timelinePanelExpandCollapseTransition = {
-  damping: 34,
-  mass: 0.85,
-  stiffness: 330,
-  type: 'spring',
-} as const;
 const timelinePanelResizeTransition = {
   duration: 0.16,
   ease: [0.22, 1, 0.36, 1],
@@ -114,6 +111,7 @@ export function TimelinePanel({
   variant = 'extended',
 }: TimelinePanelProps): React.JSX.Element | null {
   const dispatch = useToolcraftDispatch();
+  const reduceMotion = useReducedMotion();
   const panelBinding = useToolcraftPanelBinding({
     onPanelStateChange,
     panelId: 'timeline',
@@ -360,10 +358,15 @@ export function TimelinePanel({
   const timelinePanelLayoutStyle: Pick<CSSProperties, 'transform'> = {
     transform: timelinePanelOffsetX !== 0 ? `translateX(${timelinePanelOffsetX}px)` : undefined,
   };
+  // Matching calc() terms let Motion interpolate to the smaller of the surface
+  // and the expanded panel, instead of spending part of the spring above the cap.
+  const surfaceWidth = isExpanded
+    ? `calc(0px + min(100%, ${timelinePanelWidth}px))`
+    : `calc(${timelinePanelWidth}px + min(0%, 0px))`;
   const timelinePanelAnimation = {
     height: isExpanded ? expandedPanelSize.height : timelinePanelCollapsedSize.height,
     ...(shouldConstrainToContainer
-      ? { maxWidth: timelinePanelWidth }
+      ? { maxWidth: surfaceWidth }
       : { width: timelinePanelWidth }),
   };
 
@@ -389,13 +392,13 @@ export function TimelinePanel({
       initial={false}
       ref={timelineSurfaceRef}
       style={timelinePanelLayoutStyle}
-      transition={timelinePanelTransition}
+      transition={reduceMotion ? { duration: 0 } : timelinePanelTransition}
     >
       <PanelHoverSurface
         className={cn(
           'group/timeline-panel-surface relative flex h-full w-full flex-col rounded-t-lg rounded-b-lg',
-          isExpanded ? 'overflow-hidden' : 'overflow-visible p-1',
-          !isCompact && !isExpanded && !keyframesEnabled && 'pr-3',
+          isExpanded ? 'overflow-hidden' : 'overflow-visible',
+          isCompact && 'p-1',
         )}
         data-panel-id="timeline"
         onPointerEnter={() => setIsHoverPaused(true)}
@@ -448,27 +451,29 @@ export function TimelinePanel({
           stripRef={scrubber.stripRef}
           variant={variant}
         />
-        {isExpanded && keyframesEnabled ? (
-          <TimelineExpandedContent
-            currentTimeSeconds={currentTimeSeconds}
-            durationSeconds={durationSeconds}
-            isScrubbing={scrubber.isScrubbing}
-            keyframeGroups={keyframeGroups}
-            onChangeKeyframeEasing={changeKeyframeEasing}
-            onDeleteControlKeyframes={deleteControlKeyframes}
-            onDeleteKeyframe={deleteKeyframe}
-            onKeyframeDragStart={() => setIsPlaying(false)}
-            onKeyDown={scrubber.handleScrubKeyDown}
-            onLostPointerCapture={scrubber.handleScrubLostPointerCapture}
-            onMoveKeyframe={moveKeyframe}
-            onPointerDown={scrubber.handleScrubPointerDown}
-            onPointerMove={scrubber.handleScrubPointerMove}
-            onPointerUp={scrubber.handleScrubPointerUp}
-            onSelectedKeyframeChange={setSelectedKeyframeId}
-            selectedKeyframeId={selectedKeyframeId}
-            stripRef={scrubber.stripRef}
-          />
-        ) : null}
+        <AnimatePresence initial={false}>
+          {isExpanded ? (
+            <TimelineExpandedContent
+              currentTimeSeconds={currentTimeSeconds}
+              durationSeconds={durationSeconds}
+              isScrubbing={scrubber.isScrubbing}
+              keyframeGroups={keyframeGroups}
+              onChangeKeyframeEasing={changeKeyframeEasing}
+              onDeleteControlKeyframes={deleteControlKeyframes}
+              onDeleteKeyframe={deleteKeyframe}
+              onKeyframeDragStart={() => setIsPlaying(false)}
+              onKeyDown={scrubber.handleScrubKeyDown}
+              onLostPointerCapture={scrubber.handleScrubLostPointerCapture}
+              onMoveKeyframe={moveKeyframe}
+              onPointerDown={scrubber.handleScrubPointerDown}
+              onPointerMove={scrubber.handleScrubPointerMove}
+              onPointerUp={scrubber.handleScrubPointerUp}
+              onSelectedKeyframeChange={setSelectedKeyframeId}
+              selectedKeyframeId={selectedKeyframeId}
+              stripRef={scrubber.stripRef}
+            />
+          ) : null}
+        </AnimatePresence>
       </PanelHoverSurface>
     </motion.div>
   );

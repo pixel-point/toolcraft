@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import type { CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useIsPresent } from 'motion/react';
 
 import type {
   ToolcraftTimelineKeyframeEasing,
@@ -25,6 +25,7 @@ import {
   timelineExpandedTrackEndOffsetPx,
   timelineExpandedTrackStartOffsetPx,
   timelineKeyframePresenceTransition,
+  timelinePanelExpandCollapseTransition,
   timelineRulerLeftInsetPx,
   timelineRulerRightInsetPx,
   timelineTrackColumnBorderWidthPx,
@@ -101,6 +102,7 @@ export function TimelineExpandedContent({
   selectedKeyframeId,
   stripRef,
 }: TimelineExpandedContentProps): React.JSX.Element {
+  const isPresent = useIsPresent();
   const trackPlayheadStyle = getTimelineTrackPositionStyle(currentTimeSeconds, durationSeconds);
   const selectedKeyframe = findTimelineKeyframe(keyframeGroups, selectedKeyframeId);
   const deleteSelectedKeyframe = (): void => {
@@ -183,7 +185,15 @@ export function TimelineExpandedContent({
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col" data-slot="timeline-expanded">
+    <motion.div
+      animate={{ opacity: 1 }}
+      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-lg"
+      data-slot="timeline-expanded"
+      exit={{ opacity: 0 }}
+      inert={!isPresent}
+      initial={{ opacity: 0 }}
+      transition={timelinePanelExpandCollapseTransition}
+    >
       <div className="relative grid h-9 min-w-0 shrink-0 grid-cols-[164px_minmax(0,1fr)_36px] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-[color:color-mix(in_oklab,var(--border)_20%,transparent)]">
         <div className="flex min-w-0 items-center px-3 text-[11px] leading-4 text-[color:color-mix(in_oklab,var(--foreground)_75%,transparent)] select-none">
           <span className="min-w-0 truncate opacity-60">Properties</span>
@@ -243,7 +253,7 @@ export function TimelineExpandedContent({
         onPointerDown={handleExpandedPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        ref={stripRef}
+        ref={isPresent ? stripRef : undefined}
         role="slider"
         tabIndex={0}
       >
@@ -297,6 +307,6 @@ export function TimelineExpandedContent({
           ))}
         </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 }

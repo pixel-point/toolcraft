@@ -173,7 +173,7 @@ function TimelinePlaybackStrip({
       aria-valuemin={0}
       aria-valuenow={Number(formatTimelineSeconds(currentTimeSeconds))}
       className={cn(
-        'group/timeline-strip absolute right-[-11px] bottom-[-5px] left-[-5px] z-0 h-2 cursor-ew-resize touch-none outline-none',
+        'group/timeline-strip absolute right-[-7px] bottom-[-1px] left-[-1px] z-0 h-2 cursor-ew-resize touch-none outline-none',
         isScrubbing && 'cursor-grabbing',
       )}
       data-dragging={isScrubbing ? 'true' : undefined}
@@ -340,10 +340,9 @@ export function TimelinePanelHeader({
   return (
     <div
       className={cn(
-        'group/timeline-panel-header relative flex min-w-0 shrink-0 items-center gap-1',
-        isExpanded
-          ? 'h-9 border-b border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] p-1'
-          : 'h-full',
+        'group/timeline-panel-header flex h-9 max-h-full min-w-0 shrink-0 items-center gap-1 p-1',
+        isExpanded && 'border-b border-[color:color-mix(in_oklab,var(--border)_8%,transparent)]',
+        !canExpand && 'pr-3',
       )}
       data-slot="timeline-panel-header"
     >
@@ -367,17 +366,25 @@ export function TimelinePanelHeader({
       </div>
       <TimelinePanelDivider />
       <div className="ml-2 inline-flex shrink-0 items-center gap-1 text-xs leading-5 text-[color:color-mix(in_oklab,var(--foreground)_90%,transparent)]">
-        <span>{isExpanded ? 'Duration:' : 'Dur:'}</span>
+        <span className="inline-flex">
+          Dur
+          <span
+            className={cn(
+              'grid motion-safe:transition-[grid-template-columns,opacity] motion-safe:duration-150 motion-safe:ease-out',
+              isExpanded ? 'grid-cols-[1fr]' : 'grid-cols-[0fr] opacity-0',
+            )}
+          >
+            <span className="overflow-hidden">ation</span>
+          </span>
+          :
+        </span>
         <TimelineDurationValue
           durationSeconds={durationSeconds}
           onCommit={onDurationCommit}
         />
       </div>
       <span
-        className={cn(
-          'flex-1 cursor-default overflow-hidden text-right font-sans text-[11px] leading-5 whitespace-nowrap text-[color:var(--muted-foreground)] tabular-nums [contain:paint] select-none',
-          isExpanded ? 'min-w-[5.5rem]' : 'min-w-0',
-        )}
+        className="min-w-0 flex-1 cursor-default overflow-hidden text-right font-sans text-[11px] leading-5 whitespace-nowrap text-[color:var(--muted-foreground)] tabular-nums [contain:paint] select-none"
       >
         {formatTimelineHeaderTimeLabel({ currentTimeSeconds, durationSeconds })}
       </span>
