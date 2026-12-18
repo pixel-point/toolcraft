@@ -138,12 +138,13 @@ export function useTimelinePanelResponsiveLayout(enabled: boolean): {
   }, [measureResponsiveLayout]);
 
   useLayoutEffect(() => {
-    measureImmediately();
-
+    // Keep the last expanded measurement while closed. On reopening we
+    // remeasure against the host before the first frame of the width spring.
     if (!enabled) {
       return undefined;
     }
 
+    measureImmediately();
     window.addEventListener('resize', measureImmediately);
     document.addEventListener('pointermove', scheduleMeasure, { capture: true });
     document.addEventListener('pointerup', measureImmediately, { capture: true });

@@ -1,9 +1,17 @@
 'use client';
 
 import * as React from 'react';
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PanelHoverSurface } from '@/toolcraft/ui/components/panel/internal-panel-hover';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 
 import type {
   ToolcraftPanelState,
@@ -101,6 +109,63 @@ function getTimelinePanelExpandedSize(keyframeGroups: readonly ToolcraftTimeline
   };
 }
 
+// Follow an existing size spring, not a second clock. Capture both coordinates
+// again on reversal or a change of destination (row count or side collision).
+function usePanelTravel({
+  size,
+  targetSize,
+  target,
+  expanded,
+  reduced,
+  fallbackProgress,
+}: {
+  size: MotionValue<number>;
+  targetSize: number;
+  target: number;
+  expanded: boolean;
+  reduced: boolean;
+  fallbackProgress?: MotionValue<number>;
+}): MotionValue<number> {
+  const value = useMotionValue(target);
+  const wasExpanded = useRef(expanded);
+  const travel = useRef<(() => void) | null>(null);
+
+  React.useLayoutEffect(() => {
+    const toggling = wasExpanded.current !== expanded || travel.current !== null;
+    wasExpanded.current = expanded;
+    const followProgress = fallbackProgress && size.get() === targetSize;
+    const source = followProgress ? fallbackProgress : size;
+    const from = source.get();
+    const distance = (followProgress ? Number(expanded) : targetSize) - from;
+
+    // Initial layout, drag and ordinary resizes should track their targets directly.
+    if (!toggling || reduced || distance === 0) {
+      travel.current = null;
+      value.jump(target);
+      return;
+    }
+
+    const initial = value.get();
+    let stopFollowing: (() => void) | undefined;
+    const update = (): void => {
+      const fraction = Math.max(0, Math.min(1, (source.get() - from) / distance));
+      value.set(initial + (target - initial) * fraction);
+      if (fraction === 1) {
+        travel.current = null;
+        stopFollowing?.();
+      }
+    };
+    travel.current = update;
+    if (followProgress) {
+      stopFollowing = source.on('change', update);
+      return stopFollowing;
+    }
+  }, [expanded, fallbackProgress, reduced, size, target, targetSize, value]);
+
+  useMotionValueEvent(size, 'change', () => travel.current?.());
+  return value;
+}
+
 export function TimelinePanel({
   className,
   defaultExpanded = false,
@@ -111,7 +176,7 @@ export function TimelinePanel({
   variant = 'extended',
 }: TimelinePanelProps): React.JSX.Element | null {
   const dispatch = useToolcraftDispatch();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() === true;
   const panelBinding = useToolcraftPanelBinding({
     onPanelStateChange,
     panelId: 'timeline',
@@ -344,35 +409,70 @@ export function TimelinePanel({
   const { panelRef: timelineSurfaceRef, responsiveLayout } = useTimelinePanelResponsiveLayout(
     isExpanded && !shouldConstrainToContainer,
   );
+  const expandedLayout = shouldConstrainToContainer ? null : responsiveLayout;
   const unconstrainedTimelinePanelWidth = isCompact
     ? timelinePanelCompactWidthPx
     : isExpanded
     ? expandedPanelSize.width
     : timelinePanelCollapsedWidthPx;
   const timelinePanelWidth =
-    isExpanded && responsiveLayout !== null
-      ? Math.min(unconstrainedTimelinePanelWidth, responsiveLayout.width)
+    isExpanded && expandedLayout !== null
+      ? Math.min(unconstrainedTimelinePanelWidth, expandedLayout.width)
       : unconstrainedTimelinePanelWidth;
   const timelinePanelOffsetX =
-    isExpanded && responsiveLayout !== null ? responsiveLayout.offsetX : 0;
-  const timelinePanelLayoutStyle: Pick<CSSProperties, 'transform'> = {
-    transform: timelinePanelOffsetX !== 0 ? `translateX(${timelinePanelOffsetX}px)` : undefined,
-  };
+    isExpanded && expandedLayout !== null ? expandedLayout.offsetX : 0;
+  const targetHeight = isExpanded ? expandedPanelSize.height : timelinePanelCollapsedSize.height;
+  const height = useMotionValue(targetHeight);
+  const width = useMotionValue(timelinePanelWidth);
+  React.useLayoutEffect(() => {
+    if (reduceMotion) {
+      height.jump(targetHeight);
+      width.jump(timelinePanelWidth);
+    }
+  }, [height, reduceMotion, targetHeight, timelinePanelWidth, width]);
+
+  const expansionProgress = usePanelTravel({
+    size: height,
+    targetSize: targetHeight,
+    target: Number(isExpanded),
+    expanded: isExpanded,
+    reduced: reduceMotion,
+  });
+  const offset = usePanelTravel({
+    size: width,
+    targetSize: timelinePanelWidth,
+    target: timelinePanelOffsetX,
+    expanded: isExpanded,
+    reduced: reduceMotion,
+    fallbackProgress: shouldConstrainToContainer ? undefined : expansionProgress,
+  });
+
+  const progressOpacity = useTransform(expansionProgress, [0, 0.3], [1, 0]);
+  const collapsedOpacity = reduceMotion ? Number(!isExpanded) : progressOpacity;
+  const transform = useTransform(offset, (x) => `translateX(${x}px)`);
+
   // Matching calc() terms let Motion interpolate to the smaller of the surface
   // and the expanded panel, instead of spending part of the spring above the cap.
   const surfaceWidth = isExpanded
     ? `calc(0px + min(100%, ${timelinePanelWidth}px))`
     : `calc(${timelinePanelWidth}px + min(0%, 0px))`;
   const timelinePanelAnimation = {
-    height: isExpanded ? expandedPanelSize.height : timelinePanelCollapsedSize.height,
+    height: targetHeight,
     ...(shouldConstrainToContainer
       ? { maxWidth: surfaceWidth }
       : { width: timelinePanelWidth }),
   };
 
+  const timelinePanelLayoutStyle = reduceMotion
+    ? {
+        ...timelinePanelAnimation,
+        transform: shouldConstrainToContainer ? undefined : `translateX(${timelinePanelOffsetX}px)`,
+      }
+    : { height, ...(!shouldConstrainToContainer && { width, transform }) };
+
   const timelineSurface = (
     <motion.div
-      animate={timelinePanelAnimation}
+      animate={reduceMotion ? undefined : timelinePanelAnimation}
       className={cn(
         'pointer-events-auto origin-top',
         shouldConstrainToContainer ? 'w-full' : 'max-w-full',
@@ -392,7 +492,7 @@ export function TimelinePanel({
       initial={false}
       ref={timelineSurfaceRef}
       style={timelinePanelLayoutStyle}
-      transition={reduceMotion ? { duration: 0 } : timelinePanelTransition}
+      transition={timelinePanelTransition}
     >
       <PanelHoverSurface
         className={cn(
@@ -412,15 +512,19 @@ export function TimelinePanel({
           setIsHoverPaused(false);
         }}
       >
-        {!isCompact && !isExpanded ? (
+        {!isCompact ? (
           <TimelinePanelMask
+            opacity={collapsedOpacity}
             currentTimeSeconds={currentTimeSeconds}
             durationSeconds={durationSeconds}
             isHandleVisible={isHoverPaused || scrubber.isScrubbing}
           />
         ) : null}
         <TimelinePanelHeader
+          collapsedOpacity={collapsedOpacity}
           canExpand={keyframesEnabled}
+          expansionProgress={expansionProgress}
+          reduceMotion={reduceMotion}
           currentTimeSeconds={currentTimeSeconds}
           durationSeconds={durationSeconds}
           isExpanded={isExpanded}
@@ -454,6 +558,7 @@ export function TimelinePanel({
         <AnimatePresence initial={false}>
           {isExpanded ? (
             <TimelineExpandedContent
+              reduceMotion={reduceMotion}
               currentTimeSeconds={currentTimeSeconds}
               durationSeconds={durationSeconds}
               isScrubbing={scrubber.isScrubbing}

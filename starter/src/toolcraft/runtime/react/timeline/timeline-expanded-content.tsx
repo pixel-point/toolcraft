@@ -36,6 +36,7 @@ const timelinePlayheadHitAreaWidthPx =
   timelineTrackColumnBorderWidthPx + timelinePlayheadSafeZonePx * 2;
 
 type TimelineExpandedContentProps = {
+  reduceMotion: boolean;
   currentTimeSeconds: number;
   durationSeconds: number;
   isScrubbing: boolean;
@@ -84,6 +85,7 @@ function getTimelineTrackPositionStyle(
 }
 
 export function TimelineExpandedContent({
+  reduceMotion,
   currentTimeSeconds,
   durationSeconds,
   isScrubbing,
@@ -189,10 +191,14 @@ export function TimelineExpandedContent({
       animate={{ opacity: 1 }}
       className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-lg"
       data-slot="timeline-expanded"
-      exit={{ opacity: 0 }}
+      exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
       inert={!isPresent}
       initial={{ opacity: 0 }}
-      transition={timelinePanelExpandCollapseTransition}
+      transition={
+        reduceMotion
+          ? { duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }
+          : timelinePanelExpandCollapseTransition
+      }
     >
       <div className="relative grid h-9 min-w-0 shrink-0 grid-cols-[164px_minmax(0,1fr)_36px] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-[color:color-mix(in_oklab,var(--border)_20%,transparent)]">
         <div className="flex min-w-0 items-center px-3 text-[11px] leading-4 text-[color:color-mix(in_oklab,var(--foreground)_75%,transparent)] select-none">
