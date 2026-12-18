@@ -3,7 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 import { findAvailablePort, readPreferredPort } from "./scripts/toolcraft-port.mjs";
 
 const preferredPort = readPreferredPort(["TOOLCRAFT_TEST_PORT", "TOOLCRAFT_PORT", "PORT"]);
-const testPort = await findAvailablePort(preferredPort);
+// Workers reload this config after Vite has bound the chosen port.
+const testPort =
+  Number(process.env.TOOLCRAFT_PLAYWRIGHT_SERVER_PORT) || (await findAvailablePort(preferredPort));
+process.env.TOOLCRAFT_PLAYWRIGHT_SERVER_PORT = String(testPort);
 const testBaseUrl = `http://127.0.0.1:${testPort}`;
 
 export default defineConfig({
