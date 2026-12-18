@@ -65,6 +65,11 @@
     outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 
+  /* Portal wrappers must not add a grid row or flex item when an overlay opens. */
+  [data-toolcraft-portal-root] > [data-base-ui-portal] {
+    display: contents;
+  }
+
   html {
     font-family: var(--font-sans);
   }
