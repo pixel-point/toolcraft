@@ -12,6 +12,12 @@ export const timelineRulerRightInsetPx = timelineTrackColumnBorderWidthPx / 2;
 export const timelineRowActionColumnWidthPx = 36;
 export const timelineExpandedTrackEndOffsetPx =
   timelineTrackEndInsetPx + timelineRowActionColumnWidthPx + timelineTrackColumnBorderWidthPx;
+export const timelinePanelExpandCollapseTransition = {
+  damping: 34,
+  mass: 0.85,
+  stiffness: 330,
+  type: 'spring',
+} as const;
 export const timelineKeyframePresenceTransition = {
   duration: 0.14,
   ease: [0.22, 1, 0.36, 1],

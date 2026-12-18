@@ -4,12 +4,16 @@ import * as React from 'react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { PrimitiveArrowIcon } from '@/toolcraft/ui';
 import { Pause, Play, Repeat, Repeat1 } from 'lucide-react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
 
 import { clampToolcraftTimelineTime } from '../../state/timeline-values';
 import { TimelineIconButton } from './timeline-icon-button';
 
 type TimelinePanelHeaderProps = {
   canExpand: boolean;
+  collapsedOpacity: MotionValue<number> | number;
+  expansionProgress: MotionValue<number>;
+  reduceMotion: boolean;
   currentTimeSeconds: number;
   durationSeconds: number;
   isExpanded: boolean;
@@ -34,6 +38,7 @@ type TimelinePanelMaskProps = {
   currentTimeSeconds: number;
   durationSeconds: number;
   isHandleVisible: boolean;
+  opacity: MotionValue<number> | number;
 };
 
 function cn(...classNames: Array<string | false | null | undefined>): string {
@@ -110,6 +115,7 @@ export function TimelinePanelMask({
   currentTimeSeconds,
   durationSeconds,
   isHandleVisible,
+  opacity,
 }: TimelinePanelMaskProps): React.JSX.Element {
   const progressRatio = getTimelineProgressRatio(currentTimeSeconds, durationSeconds);
   const progressPercent = getTimelineProgressPercent(currentTimeSeconds, durationSeconds);
@@ -119,7 +125,8 @@ export function TimelinePanelMask({
       : 'linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)';
 
   return (
-    <div
+    <motion.div
+      style={{ opacity }}
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 inset-y-[-1px] overflow-hidden rounded-t-lg rounded-b-lg"
       data-slot="timeline-panel-mask"
@@ -139,11 +146,12 @@ export function TimelinePanelMask({
           style={{ width: progressRatio <= 0 ? '0px' : progressPercent }}
         />
       </span>
-    </div>
+    </motion.div>
   );
 }
 
 function TimelinePlaybackStrip({
+  collapsedOpacity,
   currentTimeSeconds,
   durationSeconds,
   isScrubbing,
@@ -154,6 +162,7 @@ function TimelinePlaybackStrip({
   onPointerUp,
   stripRef,
 }: {
+  collapsedOpacity: TimelinePanelHeaderProps['collapsedOpacity'];
   currentTimeSeconds: number;
   durationSeconds: number;
   isScrubbing: boolean;
@@ -173,7 +182,7 @@ function TimelinePlaybackStrip({
       aria-valuemin={0}
       aria-valuenow={Number(formatTimelineSeconds(currentTimeSeconds))}
       className={cn(
-        'group/timeline-strip absolute right-[-11px] bottom-[-5px] left-[-5px] z-0 h-2 cursor-ew-resize touch-none outline-none',
+        'group/timeline-strip absolute right-[-7px] bottom-[-1px] left-[-1px] z-0 h-2 cursor-ew-resize touch-none outline-none',
         isScrubbing && 'cursor-grabbing',
       )}
       data-dragging={isScrubbing ? 'true' : undefined}
@@ -187,15 +196,16 @@ function TimelinePlaybackStrip({
       role="slider"
       tabIndex={0}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          'absolute bottom-px size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-[color:var(--link)] opacity-0 shadow-[0_2px_2px_color-mix(in_oklab,var(--background)_70%,transparent)] transition-[opacity,transform] duration-[120ms] ease-out before:absolute before:inset-[-4px] before:content-[""] group-hover/timeline-panel-surface:opacity-100 group-hover/timeline-strip:opacity-100 group-focus-visible/timeline-strip:opacity-100',
-          isScrubbing && 'scale-110 opacity-100',
-        )}
-        data-slot="timeline-playback-handle"
-        style={{ left: handlePosition }}
-      />
+      <motion.span aria-hidden="true" style={{ opacity: isScrubbing ? 1 : collapsedOpacity }}>
+        <span
+          className={cn(
+            'absolute bottom-px size-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-[color:var(--link)] opacity-0 shadow-[0_2px_2px_color-mix(in_oklab,var(--background)_70%,transparent)] transition-[opacity,transform] duration-[120ms] ease-out before:absolute before:inset-[-4px] before:content-[""] group-hover/timeline-panel-surface:opacity-100 group-hover/timeline-strip:opacity-100 group-focus-visible/timeline-strip:opacity-100',
+            isScrubbing && 'scale-110 opacity-100',
+          )}
+          data-slot="timeline-playback-handle"
+          style={{ left: handlePosition }}
+        />
+      </motion.span>
     </div>
   );
 }
@@ -211,6 +221,61 @@ function selectTimelineEditableText(node: HTMLElement): void {
   range.selectNodeContents(node);
   selection.removeAllRanges();
   selection.addRange(range);
+}
+
+function TimelineDurationLabel({
+  expansionProgress,
+  isExpanded,
+  reduceMotion,
+}: Pick<TimelinePanelHeaderProps, 'expansionProgress' | 'isExpanded' | 'reduceMotion'>): React.JSX.Element {
+  const colonRef = useRef<HTMLSpanElement>(null);
+  const endingRef = useRef<HTMLSpanElement>(null);
+  const [[shortWidth, longWidth], setWidths] = useState([0, 0]);
+  const width = useTransform(expansionProgress, [0, 1], [shortWidth, longWidth]);
+  const shortOpacity = useTransform(expansionProgress, [0.65, 0.8], [1, 0]);
+  const longOpacity = useTransform(expansionProgress, [0.8, 1], [0, 1]);
+
+  React.useLayoutEffect(() => {
+    const colon = colonRef.current;
+    const ending = endingRef.current;
+    if (!colon || !ending) return;
+
+    const measure = (): void => {
+      setWidths([colon.getBoundingClientRect().width, ending.getBoundingClientRect().width]);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(colon);
+    observer.observe(ending);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span className="inline-flex">
+      <span className="sr-only">Duration:</span>
+      <span aria-hidden="true">Dur</span>
+      <motion.span
+        aria-hidden="true"
+        className="relative whitespace-nowrap"
+        style={{ width: reduceMotion ? (isExpanded ? longWidth : shortWidth) : width }}
+      >
+        <motion.span
+          className="absolute top-0 left-0 w-max"
+          ref={colonRef}
+          style={{ opacity: reduceMotion ? Number(!isExpanded) : shortOpacity }}
+        >
+          :
+        </motion.span>
+        <motion.span
+          className="absolute top-0 left-0 w-max"
+          ref={endingRef}
+          style={{ opacity: reduceMotion ? Number(isExpanded) : longOpacity }}
+        >
+          ation:
+        </motion.span>
+      </motion.span>
+    </span>
+  );
 }
 
 function TimelineDurationValue({
@@ -295,6 +360,9 @@ function TimelineDurationValue({
 
 export function TimelinePanelHeader({
   canExpand,
+  collapsedOpacity,
+  expansionProgress,
+  reduceMotion,
   currentTimeSeconds,
   durationSeconds,
   isExpanded,
@@ -314,6 +382,9 @@ export function TimelinePanelHeader({
   stripRef,
   variant,
 }: TimelinePanelHeaderProps): React.JSX.Element {
+  const rotation = useTransform(expansionProgress, [0, 1], ['rotate(0deg)', 'rotate(180deg)']);
+  const arrowTransform = reduceMotion ? (isExpanded ? 'rotate(180deg)' : 'rotate(0deg)') : rotation;
+
   if (variant === 'compact') {
     return (
       <div
@@ -340,13 +411,17 @@ export function TimelinePanelHeader({
   return (
     <div
       className={cn(
-        'group/timeline-panel-header relative flex min-w-0 shrink-0 items-center gap-1',
-        isExpanded
-          ? 'h-9 border-b border-[color:color-mix(in_oklab,var(--border)_8%,transparent)] p-1'
-          : 'h-full',
+        'group/timeline-panel-header flex h-9 max-h-full min-w-0 shrink-0 items-center gap-1 p-1',
+        !canExpand && 'pr-3',
       )}
       data-slot="timeline-panel-header"
     >
+      <motion.span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[35px] h-px bg-[color:color-mix(in_oklab,var(--border)_8%,transparent)]"
+        data-slot="timeline-header-divider"
+        style={{ opacity: reduceMotion ? Number(isExpanded) : expansionProgress }}
+      />
       <div
         className="relative z-10 inline-flex shrink-0 items-center gap-1"
         data-slot="timeline-transport-controls"
@@ -367,17 +442,18 @@ export function TimelinePanelHeader({
       </div>
       <TimelinePanelDivider />
       <div className="ml-2 inline-flex shrink-0 items-center gap-1 text-xs leading-5 text-[color:color-mix(in_oklab,var(--foreground)_90%,transparent)]">
-        <span>{isExpanded ? 'Duration:' : 'Dur:'}</span>
+        <TimelineDurationLabel
+          expansionProgress={expansionProgress}
+          isExpanded={isExpanded}
+          reduceMotion={reduceMotion}
+        />
         <TimelineDurationValue
           durationSeconds={durationSeconds}
           onCommit={onDurationCommit}
         />
       </div>
       <span
-        className={cn(
-          'flex-1 cursor-default overflow-hidden text-right font-sans text-[11px] leading-5 whitespace-nowrap text-[color:var(--muted-foreground)] tabular-nums [contain:paint] select-none',
-          isExpanded ? 'min-w-[5.5rem]' : 'min-w-0',
-        )}
+        className="min-w-0 flex-1 cursor-default overflow-hidden text-right font-sans text-[11px] leading-5 whitespace-nowrap text-[color:var(--muted-foreground)] tabular-nums [contain:paint] select-none"
       >
         {formatTimelineHeaderTimeLabel({ currentTimeSeconds, durationSeconds })}
       </span>
@@ -388,12 +464,19 @@ export function TimelinePanelHeader({
             onClick={onToggleExpanded}
             tooltipSide="top"
           >
-            <PrimitiveArrowIcon direction={isExpanded ? 'up' : 'down'} />
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none inline-flex origin-center"
+              style={{ transform: arrowTransform }}
+            >
+              <PrimitiveArrowIcon className="transition-none" direction="down" />
+            </motion.span>
           </TimelineIconButton>
         </span>
       ) : null}
       {isExpanded ? null : (
         <TimelinePlaybackStrip
+          collapsedOpacity={collapsedOpacity}
           currentTimeSeconds={currentTimeSeconds}
           durationSeconds={durationSeconds}
           isScrubbing={isScrubbing}
